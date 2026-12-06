@@ -1,0 +1,8 @@
+# Your own data stays on your PC
+sounds.json
+.update_status
+sounds/*
+!sounds/pack/
+!sounds/Put sound files here.txt
+__pycache__/
+*.part

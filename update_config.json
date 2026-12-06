@@ -1,0 +1,5 @@
+{
+  "repo": "lennonjonesm-dev/WINDUP-BOARD",
+  "branch": "main",
+  "_help": "Where WindUP-Board checks for updates (GitHub owner/name). Leave repo empty to turn auto-update off."
+}

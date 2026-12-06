@@ -1,0 +1,2396 @@
+[
+{
+"cat": "Hype",
+"name": "Air Horn",
+"icon": "\ud83d\udcef",
+"file": "pack/hype/air-horn.mp3",
+"dur": 1.35
+},
+{
+"cat": "Hype",
+"name": "Air Horn Triple",
+"icon": "\ud83d\udcef",
+"file": "pack/hype/air-horn-triple.mp3",
+"dur": 2.04
+},
+{
+"cat": "Hype",
+"name": "Air Horn Long",
+"icon": "\ud83d\udcef",
+"file": "pack/hype/air-horn-long.mp3",
+"dur": 2.4
+},
+{
+"cat": "Hype",
+"name": "Air Horn Low",
+"icon": "\ud83d\udcef",
+"file": "pack/hype/air-horn-low.mp3",
+"dur": 1.35
+},
+{
+"cat": "Hype",
+"name": "Air Horn High",
+"icon": "\ud83d\udcef",
+"file": "pack/hype/air-horn-high.mp3",
+"dur": 1.35
+},
+{
+"cat": "Hype",
+"name": "Air Horn Stutter",
+"icon": "\ud83d\udcef",
+"file": "pack/hype/air-horn-stutter.mp3",
+"dur": 2.24
+},
+{
+"cat": "Hype",
+"name": "Air Horn Wobble",
+"icon": "\ud83d\udcef",
+"file": "pack/hype/air-horn-wobble.mp3",
+"dur": 2.0
+},
+{
+"cat": "Hype",
+"name": "Air Horn Double",
+"icon": "\ud83d\udcef",
+"file": "pack/hype/air-horn-double.mp3",
+"dur": 1.94
+},
+{
+"cat": "Hype",
+"name": "Air Horn Spam",
+"icon": "\ud83d\udcef",
+"file": "pack/hype/air-horn-spam.mp3",
+"dur": 2.68
+},
+{
+"cat": "Hype",
+"name": "Air Horn Mega",
+"icon": "\ud83d\udcef",
+"file": "pack/hype/air-horn-mega.mp3",
+"dur": 2.98
+},
+{
+"cat": "Hype",
+"name": "Bass Drop 1",
+"icon": "\ud83d\udd0a",
+"file": "pack/hype/bass-drop-1.mp3",
+"dur": 5.04
+},
+{
+"cat": "Hype",
+"name": "Bass Drop 2",
+"icon": "\ud83d\udd0a",
+"file": "pack/hype/bass-drop-2.mp3",
+"dur": 4.13
+},
+{
+"cat": "Hype",
+"name": "Bass Drop 3",
+"icon": "\ud83d\udd0a",
+"file": "pack/hype/bass-drop-3.mp3",
+"dur": 5.99
+},
+{
+"cat": "Hype",
+"name": "Bass Drop 4",
+"icon": "\ud83d\udd0a",
+"file": "pack/hype/bass-drop-4.mp3",
+"dur": 4.59
+},
+{
+"cat": "Hype",
+"name": "Bass Drop 5",
+"icon": "\ud83d\udd0a",
+"file": "pack/hype/bass-drop-5.mp3",
+"dur": 3.66
+},
+{
+"cat": "Hype",
+"name": "Bass Drop 6",
+"icon": "\ud83d\udd0a",
+"file": "pack/hype/bass-drop-6.mp3",
+"dur": 6.45
+},
+{
+"cat": "Hype",
+"name": "Riser 1",
+"icon": "\ud83d\udcc8",
+"file": "pack/hype/riser-1.mp3",
+"dur": 3.71
+},
+{
+"cat": "Hype",
+"name": "Riser 2",
+"icon": "\ud83d\udcc8",
+"file": "pack/hype/riser-2.mp3",
+"dur": 1.87
+},
+{
+"cat": "Hype",
+"name": "Riser 3",
+"icon": "\ud83d\udcc8",
+"file": "pack/hype/riser-3.mp3",
+"dur": 7.44
+},
+{
+"cat": "Hype",
+"name": "Riser 4",
+"icon": "\ud83d\udcc8",
+"file": "pack/hype/riser-4.mp3",
+"dur": 5.58
+},
+{
+"cat": "Hype",
+"name": "Downlifter",
+"icon": "\ud83d\udcc9",
+"file": "pack/hype/downlifter.mp3",
+"dur": 2.84
+},
+{
+"cat": "Hype",
+"name": "Impact Boom",
+"icon": "\ud83d\udca5",
+"file": "pack/hype/impact-boom.mp3",
+"dur": 2.93
+},
+{
+"cat": "Hype",
+"name": "Stadium Horn",
+"icon": "\ud83c\udfdf\ufe0f",
+"file": "pack/hype/stadium-horn.mp3",
+"dur": 4.7
+},
+{
+"cat": "Hype",
+"name": "Stadium Horn Low",
+"icon": "\ud83c\udfdf\ufe0f",
+"file": "pack/hype/stadium-horn-low.mp3",
+"dur": 5.04
+},
+{
+"cat": "Hype",
+"name": "Foghorn",
+"icon": "\ud83d\udea2",
+"file": "pack/hype/foghorn.mp3",
+"dur": 4.86
+},
+{
+"cat": "Hype",
+"name": "Hype Siren",
+"icon": "\ud83d\udea8",
+"file": "pack/hype/hype-siren.mp3",
+"dur": 2.0
+},
+{
+"cat": "Hype",
+"name": "Hype Siren Fast",
+"icon": "\ud83d\udea8",
+"file": "pack/hype/hype-siren-fast.mp3",
+"dur": 2.0
+},
+{
+"cat": "Hype",
+"name": "DJ Scratch 1",
+"icon": "\ud83d\udcbf",
+"file": "pack/hype/dj-scratch-1.mp3",
+"dur": 0.7
+},
+{
+"cat": "Hype",
+"name": "DJ Scratch 2",
+"icon": "\ud83d\udcbf",
+"file": "pack/hype/dj-scratch-2.mp3",
+"dur": 0.4
+},
+{
+"cat": "Hype",
+"name": "DJ Scratch 3",
+"icon": "\ud83d\udcbf",
+"file": "pack/hype/dj-scratch-3.mp3",
+"dur": 1.2
+},
+{
+"cat": "Hype",
+"name": "DJ Scratch 4",
+"icon": "\ud83d\udcbf",
+"file": "pack/hype/dj-scratch-4.mp3",
+"dur": 0.9
+},
+{
+"cat": "Hype",
+"name": "Rewind",
+"icon": "\u23ea",
+"file": "pack/hype/rewind.mp3",
+"dur": 1.6
+},
+{
+"cat": "Comedy",
+"name": "Sad Trombone",
+"icon": "\ud83c\udfba",
+"file": "pack/comedy/sad-trombone.mp3",
+"dur": 3.44
+},
+{
+"cat": "Comedy",
+"name": "Ba Dum Tss",
+"icon": "\ud83e\udd41",
+"file": "pack/comedy/ba-dum-tss.mp3",
+"dur": 1.96
+},
+{
+"cat": "Comedy",
+"name": "Slide Whistle Up",
+"icon": "\u2b06\ufe0f",
+"file": "pack/comedy/slide-whistle-up.mp3",
+"dur": 0.8
+},
+{
+"cat": "Comedy",
+"name": "Slide Whistle Down",
+"icon": "\u2b07\ufe0f",
+"file": "pack/comedy/slide-whistle-down.mp3",
+"dur": 0.8
+},
+{
+"cat": "Comedy",
+"name": "Slide Whistle Up Down",
+"icon": "\u2195\ufe0f",
+"file": "pack/comedy/slide-whistle-up-down.mp3",
+"dur": 1.1
+},
+{
+"cat": "Comedy",
+"name": "Falling",
+"icon": "\ud83e\ude82",
+"file": "pack/comedy/falling.mp3",
+"dur": 2.2
+},
+{
+"cat": "Comedy",
+"name": "Boing 1",
+"icon": "\ud83c\udf00",
+"file": "pack/comedy/boing-1.mp3",
+"dur": 0.9
+},
+{
+"cat": "Comedy",
+"name": "Boing 2",
+"icon": "\ud83c\udf00",
+"file": "pack/comedy/boing-2.mp3",
+"dur": 1.2
+},
+{
+"cat": "Comedy",
+"name": "Boing 3",
+"icon": "\ud83c\udf00",
+"file": "pack/comedy/boing-3.mp3",
+"dur": 0.9
+},
+{
+"cat": "Comedy",
+"name": "Boing 4",
+"icon": "\ud83c\udf00",
+"file": "pack/comedy/boing-4.mp3",
+"dur": 1.4
+},
+{
+"cat": "Comedy",
+"name": "Boing 5",
+"icon": "\ud83c\udf00",
+"file": "pack/comedy/boing-5.mp3",
+"dur": 0.5
+},
+{
+"cat": "Comedy",
+"name": "Pop 1",
+"icon": "\ud83e\udee7",
+"file": "pack/comedy/pop-1.mp3",
+"dur": 0.08
+},
+{
+"cat": "Comedy",
+"name": "Pop 2",
+"icon": "\ud83e\udee7",
+"file": "pack/comedy/pop-2.mp3",
+"dur": 0.08
+},
+{
+"cat": "Comedy",
+"name": "Pop 3",
+"icon": "\ud83e\udee7",
+"file": "pack/comedy/pop-3.mp3",
+"dur": 0.08
+},
+{
+"cat": "Comedy",
+"name": "Pop 4",
+"icon": "\ud83e\udee7",
+"file": "pack/comedy/pop-4.mp3",
+"dur": 0.08
+},
+{
+"cat": "Comedy",
+"name": "Pop 5",
+"icon": "\ud83e\udee7",
+"file": "pack/comedy/pop-5.mp3",
+"dur": 0.08
+},
+{
+"cat": "Comedy",
+"name": "Bubble Pops",
+"icon": "\ud83e\udee7",
+"file": "pack/comedy/bubble-pops.mp3",
+"dur": 1.06
+},
+{
+"cat": "Comedy",
+"name": "Bonk",
+"icon": "\ud83d\udd28",
+"file": "pack/comedy/bonk.mp3",
+"dur": 0.31
+},
+{
+"cat": "Comedy",
+"name": "Bonk Heavy",
+"icon": "\ud83d\udd28",
+"file": "pack/comedy/bonk-heavy.mp3",
+"dur": 0.35
+},
+{
+"cat": "Comedy",
+"name": "Wood Block",
+"icon": "\ud83e\udeb5",
+"file": "pack/comedy/wood-block.mp3",
+"dur": 0.32
+},
+{
+"cat": "Comedy",
+"name": "Clown Honk",
+"icon": "\ud83e\udd21",
+"file": "pack/comedy/clown-honk.mp3",
+"dur": 0.35
+},
+{
+"cat": "Comedy",
+"name": "Clown Honk Double",
+"icon": "\ud83e\udd21",
+"file": "pack/comedy/clown-honk-double.mp3",
+"dur": 0.59
+},
+{
+"cat": "Comedy",
+"name": "Bike Horn",
+"icon": "\ud83d\udeb2",
+"file": "pack/comedy/bike-horn.mp3",
+"dur": 0.5
+},
+{
+"cat": "Comedy",
+"name": "Squeak",
+"icon": "\ud83d\udc2d",
+"file": "pack/comedy/squeak.mp3",
+"dur": 0.25
+},
+{
+"cat": "Comedy",
+"name": "Squeaky Toy",
+"icon": "\ud83e\uddf8",
+"file": "pack/comedy/squeaky-toy.mp3",
+"dur": 0.52
+},
+{
+"cat": "Comedy",
+"name": "Wrong Buzzer",
+"icon": "\u274c",
+"file": "pack/comedy/wrong-buzzer.mp3",
+"dur": 0.9
+},
+{
+"cat": "Comedy",
+"name": "Wrong Buzzer Long",
+"icon": "\u274c",
+"file": "pack/comedy/wrong-buzzer-long.mp3",
+"dur": 2.0
+},
+{
+"cat": "Comedy",
+"name": "Wrong Double Buzz",
+"icon": "\u274c",
+"file": "pack/comedy/wrong-double-buzz.mp3",
+"dur": 0.92
+},
+{
+"cat": "Comedy",
+"name": "Crickets",
+"icon": "\ud83e\udd97",
+"file": "pack/comedy/crickets.mp3",
+"dur": 4.0
+},
+{
+"cat": "Comedy",
+"name": "Awkward Silence",
+"icon": "\ud83e\udd97",
+"file": "pack/comedy/awkward-silence.mp3",
+"dur": 7.0
+},
+{
+"cat": "Comedy",
+"name": "Dun Dun Dunnn",
+"icon": "\ud83d\ude31",
+"file": "pack/comedy/dun-dun-dunnn.mp3",
+"dur": 4.97
+},
+{
+"cat": "Comedy",
+"name": "Dun Dun Dunnn Low",
+"icon": "\ud83d\ude31",
+"file": "pack/comedy/dun-dun-dunnn-low.mp3",
+"dur": 4.98
+},
+{
+"cat": "Comedy",
+"name": "Ta-Da",
+"icon": "\ud83c\udf89",
+"file": "pack/comedy/ta-da.mp3",
+"dur": 2.71
+},
+{
+"cat": "Comedy",
+"name": "Drumroll",
+"icon": "\ud83e\udd41",
+"file": "pack/comedy/drumroll.mp3",
+"dur": 4.36
+},
+{
+"cat": "Comedy",
+"name": "Drumroll Long",
+"icon": "\ud83e\udd41",
+"file": "pack/comedy/drumroll-long.mp3",
+"dur": 6.86
+},
+{
+"cat": "Comedy",
+"name": "Drumroll No Ending",
+"icon": "\ud83e\udd41",
+"file": "pack/comedy/drumroll-no-ending.mp3",
+"dur": 3.87
+},
+{
+"cat": "Comedy",
+"name": "Raspberry",
+"icon": "\ud83d\ude1b",
+"file": "pack/comedy/raspberry.mp3",
+"dur": 0.7
+},
+{
+"cat": "Comedy",
+"name": "Raspberry Long",
+"icon": "\ud83d\ude1b",
+"file": "pack/comedy/raspberry-long.mp3",
+"dur": 1.6
+},
+{
+"cat": "Comedy",
+"name": "Raspberry Squeaky",
+"icon": "\ud83d\ude1b",
+"file": "pack/comedy/raspberry-squeaky.mp3",
+"dur": 0.5
+},
+{
+"cat": "Comedy",
+"name": "Cartoon Run",
+"icon": "\ud83c\udfc3",
+"file": "pack/comedy/cartoon-run.mp3",
+"dur": 1.56
+},
+{
+"cat": "Comedy",
+"name": "Zip Away",
+"icon": "\ud83d\udca8",
+"file": "pack/comedy/zip-away.mp3",
+"dur": 0.45
+},
+{
+"cat": "Comedy",
+"name": "Tiptoe",
+"icon": "\ud83e\uddb6",
+"file": "pack/comedy/tiptoe.mp3",
+"dur": 2.15
+},
+{
+"cat": "Comedy",
+"name": "Ha Ha Horn",
+"icon": "\ud83d\ude02",
+"file": "pack/comedy/ha-ha-horn.mp3",
+"dur": 0.98
+},
+{
+"cat": "Comedy",
+"name": "Kazoo Fail",
+"icon": "\ud83c\udfb6",
+"file": "pack/comedy/kazoo-fail.mp3",
+"dur": 1.24
+},
+{
+"cat": "Comedy",
+"name": "Kazoo Win",
+"icon": "\ud83c\udfb6",
+"file": "pack/comedy/kazoo-win.mp3",
+"dur": 0.89
+},
+{
+"cat": "Comedy",
+"name": "Applause",
+"icon": "\ud83d\udc4f",
+"file": "pack/comedy/applause.mp3",
+"dur": 4.86
+},
+{
+"cat": "Comedy",
+"name": "Applause Small",
+"icon": "\ud83d\udc4f",
+"file": "pack/comedy/applause-small.mp3",
+"dur": 3.78
+},
+{
+"cat": "Comedy",
+"name": "Slow Clap",
+"icon": "\ud83d\udc4f",
+"file": "pack/comedy/slow-clap.mp3",
+"dur": 6.73
+},
+{
+"cat": "Game",
+"name": "Coin 1",
+"icon": "\ud83e\ude99",
+"file": "pack/game/coin-1.mp3",
+"dur": 0.41
+},
+{
+"cat": "Game",
+"name": "Coin 2",
+"icon": "\ud83e\ude99",
+"file": "pack/game/coin-2.mp3",
+"dur": 0.41
+},
+{
+"cat": "Game",
+"name": "Coin 3",
+"icon": "\ud83e\ude99",
+"file": "pack/game/coin-3.mp3",
+"dur": 0.41
+},
+{
+"cat": "Game",
+"name": "Coin 4",
+"icon": "\ud83e\ude99",
+"file": "pack/game/coin-4.mp3",
+"dur": 0.41
+},
+{
+"cat": "Game",
+"name": "Coin 5",
+"icon": "\ud83e\ude99",
+"file": "pack/game/coin-5.mp3",
+"dur": 0.41
+},
+{
+"cat": "Game",
+"name": "Coin 6",
+"icon": "\ud83e\ude99",
+"file": "pack/game/coin-6.mp3",
+"dur": 0.41
+},
+{
+"cat": "Game",
+"name": "Jump 1",
+"icon": "\ud83e\udd98",
+"file": "pack/game/jump-1.mp3",
+"dur": 0.25
+},
+{
+"cat": "Game",
+"name": "Jump 2",
+"icon": "\ud83e\udd98",
+"file": "pack/game/jump-2.mp3",
+"dur": 0.25
+},
+{
+"cat": "Game",
+"name": "Jump 3",
+"icon": "\ud83e\udd98",
+"file": "pack/game/jump-3.mp3",
+"dur": 0.18
+},
+{
+"cat": "Game",
+"name": "Jump 4",
+"icon": "\ud83e\udd98",
+"file": "pack/game/jump-4.mp3",
+"dur": 0.25
+},
+{
+"cat": "Game",
+"name": "Jump 5",
+"icon": "\ud83e\udd98",
+"file": "pack/game/jump-5.mp3",
+"dur": 0.35
+},
+{
+"cat": "Game",
+"name": "Power Up 1",
+"icon": "\u2b50",
+"file": "pack/game/power-up-1.mp3",
+"dur": 0.52
+},
+{
+"cat": "Game",
+"name": "Power Up 2",
+"icon": "\u2b50",
+"file": "pack/game/power-up-2.mp3",
+"dur": 0.53
+},
+{
+"cat": "Game",
+"name": "Power Up 3",
+"icon": "\u2b50",
+"file": "pack/game/power-up-3.mp3",
+"dur": 0.55
+},
+{
+"cat": "Game",
+"name": "Power Up 4",
+"icon": "\u2b50",
+"file": "pack/game/power-up-4.mp3",
+"dur": 0.53
+},
+{
+"cat": "Game",
+"name": "Power Up 5",
+"icon": "\u2b50",
+"file": "pack/game/power-up-5.mp3",
+"dur": 0.5
+},
+{
+"cat": "Game",
+"name": "Power Up 6",
+"icon": "\u2b50",
+"file": "pack/game/power-up-6.mp3",
+"dur": 0.6
+},
+{
+"cat": "Game",
+"name": "Extra Life",
+"icon": "\ud83d\udc9a",
+"file": "pack/game/extra-life.mp3",
+"dur": 0.75
+},
+{
+"cat": "Game",
+"name": "Level Up",
+"icon": "\ud83c\udd99",
+"file": "pack/game/level-up.mp3",
+"dur": 1.66
+},
+{
+"cat": "Game",
+"name": "Game Over",
+"icon": "\ud83d\udc80",
+"file": "pack/game/game-over.mp3",
+"dur": 1.86
+},
+{
+"cat": "Game",
+"name": "Game Over 2",
+"icon": "\ud83d\udc80",
+"file": "pack/game/game-over-2.mp3",
+"dur": 2.19
+},
+{
+"cat": "Game",
+"name": "Level Complete",
+"icon": "\ud83c\udfc1",
+"file": "pack/game/level-complete.mp3",
+"dur": 1.15
+},
+{
+"cat": "Game",
+"name": "Victory Fanfare",
+"icon": "\ud83c\udfc6",
+"file": "pack/game/victory-fanfare.mp3",
+"dur": 2.04
+},
+{
+"cat": "Game",
+"name": "Quest Complete",
+"icon": "\ud83d\udcdc",
+"file": "pack/game/quest-complete.mp3",
+"dur": 1.15
+},
+{
+"cat": "Game",
+"name": "Secret Found",
+"icon": "\ud83d\udd13",
+"file": "pack/game/secret-found.mp3",
+"dur": 0.87
+},
+{
+"cat": "Game",
+"name": "Boss Incoming",
+"icon": "\ud83d\udc79",
+"file": "pack/game/boss-incoming.mp3",
+"dur": 1.62
+},
+{
+"cat": "Game",
+"name": "Pew 1",
+"icon": "\ud83d\udd2b",
+"file": "pack/game/pew-1.mp3",
+"dur": 0.22
+},
+{
+"cat": "Game",
+"name": "Pew 2",
+"icon": "\ud83d\udd2b",
+"file": "pack/game/pew-2.mp3",
+"dur": 0.15
+},
+{
+"cat": "Game",
+"name": "Pew 3",
+"icon": "\ud83d\udd2b",
+"file": "pack/game/pew-3.mp3",
+"dur": 0.22
+},
+{
+"cat": "Game",
+"name": "Pew 4",
+"icon": "\ud83d\udd2b",
+"file": "pack/game/pew-4.mp3",
+"dur": 0.4
+},
+{
+"cat": "Game",
+"name": "Pew 5",
+"icon": "\ud83d\udd2b",
+"file": "pack/game/pew-5.mp3",
+"dur": 0.12
+},
+{
+"cat": "Game",
+"name": "Pew 6",
+"icon": "\ud83d\udd2b",
+"file": "pack/game/pew-6.mp3",
+"dur": 0.1
+},
+{
+"cat": "Game",
+"name": "Pew 7",
+"icon": "\ud83d\udd2b",
+"file": "pack/game/pew-7.mp3",
+"dur": 0.3
+},
+{
+"cat": "Game",
+"name": "Pew 8",
+"icon": "\ud83d\udd2b",
+"file": "pack/game/pew-8.mp3",
+"dur": 0.5
+},
+{
+"cat": "Game",
+"name": "Pew Pew Pew",
+"icon": "\ud83d\udd2b",
+"file": "pack/game/pew-pew-pew.mp3",
+"dur": 0.38
+},
+{
+"cat": "Game",
+"name": "8-Bit Explosion 1",
+"icon": "\ud83d\udca3",
+"file": "pack/game/8-bit-explosion-1.mp3",
+"dur": 0.9
+},
+{
+"cat": "Game",
+"name": "8-Bit Explosion 2",
+"icon": "\ud83d\udca3",
+"file": "pack/game/8-bit-explosion-2.mp3",
+"dur": 0.5
+},
+{
+"cat": "Game",
+"name": "8-Bit Explosion 3",
+"icon": "\ud83d\udca3",
+"file": "pack/game/8-bit-explosion-3.mp3",
+"dur": 1.6
+},
+{
+"cat": "Game",
+"name": "8-Bit Explosion 4",
+"icon": "\ud83d\udca3",
+"file": "pack/game/8-bit-explosion-4.mp3",
+"dur": 0.3
+},
+{
+"cat": "Game",
+"name": "Hit",
+"icon": "\ud83e\udd15",
+"file": "pack/game/hit.mp3",
+"dur": 0.12
+},
+{
+"cat": "Game",
+"name": "Hurt",
+"icon": "\ud83d\ude23",
+"file": "pack/game/hurt.mp3",
+"dur": 0.3
+},
+{
+"cat": "Game",
+"name": "Player Down",
+"icon": "\u26b0\ufe0f",
+"file": "pack/game/player-down.mp3",
+"dur": 1.2
+},
+{
+"cat": "Game",
+"name": "Blip 1",
+"icon": "\u25ab\ufe0f",
+"file": "pack/game/blip-1.mp3",
+"dur": 0.05
+},
+{
+"cat": "Game",
+"name": "Blip 2",
+"icon": "\u25ab\ufe0f",
+"file": "pack/game/blip-2.mp3",
+"dur": 0.05
+},
+{
+"cat": "Game",
+"name": "Blip 3",
+"icon": "\u25ab\ufe0f",
+"file": "pack/game/blip-3.mp3",
+"dur": 0.05
+},
+{
+"cat": "Game",
+"name": "Blip 4",
+"icon": "\u25ab\ufe0f",
+"file": "pack/game/blip-4.mp3",
+"dur": 0.05
+},
+{
+"cat": "Game",
+"name": "Menu Select",
+"icon": "\ud83d\udd18",
+"file": "pack/game/menu-select.mp3",
+"dur": 0.12
+},
+{
+"cat": "Game",
+"name": "Menu Back",
+"icon": "\u21a9\ufe0f",
+"file": "pack/game/menu-back.mp3",
+"dur": 0.12
+},
+{
+"cat": "Game",
+"name": "Pause",
+"icon": "\u23f8\ufe0f",
+"file": "pack/game/pause.mp3",
+"dur": 0.3
+},
+{
+"cat": "Game",
+"name": "Error Beep",
+"icon": "\u26d4",
+"file": "pack/game/error-beep.mp3",
+"dur": 0.41
+},
+{
+"cat": "Game",
+"name": "Charge Up",
+"icon": "\ud83d\udd0b",
+"file": "pack/game/charge-up.mp3",
+"dur": 1.4
+},
+{
+"cat": "Game",
+"name": "Teleport",
+"icon": "\ud83c\udf00",
+"file": "pack/game/teleport.mp3",
+"dur": 0.9
+},
+{
+"cat": "Game",
+"name": "Gem Collect",
+"icon": "\ud83d\udc8e",
+"file": "pack/game/gem-collect.mp3",
+"dur": 0.52
+},
+{
+"cat": "Game",
+"name": "Key Get",
+"icon": "\ud83d\udddd\ufe0f",
+"file": "pack/game/key-get.mp3",
+"dur": 0.74
+},
+{
+"cat": "Game",
+"name": "Shield Up",
+"icon": "\ud83d\udee1\ufe0f",
+"file": "pack/game/shield-up.mp3",
+"dur": 0.8
+},
+{
+"cat": "Game",
+"name": "Combo",
+"icon": "\ud83d\udd25",
+"file": "pack/game/combo.mp3",
+"dur": 0.72
+},
+{
+"cat": "Game",
+"name": "Countdown 8-Bit",
+"icon": "\u23f1\ufe0f",
+"file": "pack/game/countdown-8-bit.mp3",
+"dur": 3.7
+},
+{
+"cat": "Game",
+"name": "Start Game",
+"icon": "\ud83c\udfae",
+"file": "pack/game/start-game.mp3",
+"dur": 0.62
+},
+{
+"cat": "Impacts",
+"name": "Explosion",
+"icon": "\ud83d\udca5",
+"file": "pack/impacts/explosion.mp3",
+"dur": 3.83
+},
+{
+"cat": "Impacts",
+"name": "Explosion Big",
+"icon": "\ud83d\udca5",
+"file": "pack/impacts/explosion-big.mp3",
+"dur": 6.03
+},
+{
+"cat": "Impacts",
+"name": "Explosion Small",
+"icon": "\ud83d\udca5",
+"file": "pack/impacts/explosion-small.mp3",
+"dur": 2.81
+},
+{
+"cat": "Impacts",
+"name": "Explosion Distant",
+"icon": "\ud83d\udca5",
+"file": "pack/impacts/explosion-distant.mp3",
+"dur": 5.27
+},
+{
+"cat": "Impacts",
+"name": "Nuke",
+"icon": "\ud83d\udca5",
+"file": "pack/impacts/nuke.mp3",
+"dur": 8.03
+},
+{
+"cat": "Impacts",
+"name": "Whoosh 1",
+"icon": "\ud83d\udca8",
+"file": "pack/impacts/whoosh-1.mp3",
+"dur": 0.76
+},
+{
+"cat": "Impacts",
+"name": "Whoosh 2",
+"icon": "\ud83d\udca8",
+"file": "pack/impacts/whoosh-2.mp3",
+"dur": 0.38
+},
+{
+"cat": "Impacts",
+"name": "Whoosh 3",
+"icon": "\ud83d\udca8",
+"file": "pack/impacts/whoosh-3.mp3",
+"dur": 1.32
+},
+{
+"cat": "Impacts",
+"name": "Whoosh 4",
+"icon": "\ud83d\udca8",
+"file": "pack/impacts/whoosh-4.mp3",
+"dur": 0.58
+},
+{
+"cat": "Impacts",
+"name": "Whoosh 5",
+"icon": "\ud83d\udca8",
+"file": "pack/impacts/whoosh-5.mp3",
+"dur": 0.78
+},
+{
+"cat": "Impacts",
+"name": "Whoosh 6",
+"icon": "\ud83d\udca8",
+"file": "pack/impacts/whoosh-6.mp3",
+"dur": 0.29
+},
+{
+"cat": "Impacts",
+"name": "Whoosh 7",
+"icon": "\ud83d\udca8",
+"file": "pack/impacts/whoosh-7.mp3",
+"dur": 1.89
+},
+{
+"cat": "Impacts",
+"name": "Whoosh 8",
+"icon": "\ud83d\udca8",
+"file": "pack/impacts/whoosh-8.mp3",
+"dur": 0.48
+},
+{
+"cat": "Impacts",
+"name": "Punch 1",
+"icon": "\ud83d\udc4a",
+"file": "pack/impacts/punch-1.mp3",
+"dur": 0.3
+},
+{
+"cat": "Impacts",
+"name": "Punch 2",
+"icon": "\ud83d\udc4a",
+"file": "pack/impacts/punch-2.mp3",
+"dur": 0.3
+},
+{
+"cat": "Impacts",
+"name": "Punch 3",
+"icon": "\ud83d\udc4a",
+"file": "pack/impacts/punch-3.mp3",
+"dur": 0.3
+},
+{
+"cat": "Impacts",
+"name": "Punch 4",
+"icon": "\ud83d\udc4a",
+"file": "pack/impacts/punch-4.mp3",
+"dur": 0.3
+},
+{
+"cat": "Impacts",
+"name": "Combo Punches",
+"icon": "\ud83e\udd4a",
+"file": "pack/impacts/combo-punches.mp3",
+"dur": 0.85
+},
+{
+"cat": "Impacts",
+"name": "Slap",
+"icon": "\ud83d\udd90\ufe0f",
+"file": "pack/impacts/slap.mp3",
+"dur": 0.12
+},
+{
+"cat": "Impacts",
+"name": "Body Slam",
+"icon": "\ud83e\udd3c",
+"file": "pack/impacts/body-slam.mp3",
+"dur": 1.28
+},
+{
+"cat": "Impacts",
+"name": "Door Slam",
+"icon": "\ud83d\udeaa",
+"file": "pack/impacts/door-slam.mp3",
+"dur": 1.22
+},
+{
+"cat": "Impacts",
+"name": "Glass Shatter",
+"icon": "\ud83e\ude9f",
+"file": "pack/impacts/glass-shatter.mp3",
+"dur": 1.41
+},
+{
+"cat": "Impacts",
+"name": "Glass Shatter Big",
+"icon": "\ud83e\ude9f",
+"file": "pack/impacts/glass-shatter-big.mp3",
+"dur": 2.14
+},
+{
+"cat": "Impacts",
+"name": "Thunder",
+"icon": "\u26c8\ufe0f",
+"file": "pack/impacts/thunder.mp3",
+"dur": 7.51
+},
+{
+"cat": "Impacts",
+"name": "Thunder Crack",
+"icon": "\u26a1",
+"file": "pack/impacts/thunder-crack.mp3",
+"dur": 4.59
+},
+{
+"cat": "Impacts",
+"name": "Heavy Thud",
+"icon": "\ud83e\udea8",
+"file": "pack/impacts/heavy-thud.mp3",
+"dur": 1.61
+},
+{
+"cat": "Impacts",
+"name": "Metal Clang",
+"icon": "\ud83d\udd29",
+"file": "pack/impacts/metal-clang.mp3",
+"dur": 1.72
+},
+{
+"cat": "Impacts",
+"name": "Bell Toll",
+"icon": "\ud83d\udd14",
+"file": "pack/impacts/bell-toll.mp3",
+"dur": 6.71
+},
+{
+"cat": "Impacts",
+"name": "Gong",
+"icon": "\ud83e\ude98",
+"file": "pack/impacts/gong.mp3",
+"dur": 6.27
+},
+{
+"cat": "Impacts",
+"name": "Record Stop",
+"icon": "\u23f9\ufe0f",
+"file": "pack/impacts/record-stop.mp3",
+"dur": 1.0
+},
+{
+"cat": "Impacts",
+"name": "Tape Stop",
+"icon": "\ud83d\udcfc",
+"file": "pack/impacts/tape-stop.mp3",
+"dur": 1.5
+},
+{
+"cat": "Impacts",
+"name": "Heartbeat",
+"icon": "\ud83d\udc93",
+"file": "pack/impacts/heartbeat.mp3",
+"dur": 3.09
+},
+{
+"cat": "Impacts",
+"name": "Heartbeat Fast",
+"icon": "\ud83d\udc93",
+"file": "pack/impacts/heartbeat-fast.mp3",
+"dur": 3.52
+},
+{
+"cat": "Impacts",
+"name": "Glitch 1",
+"icon": "\ud83d\udcdf",
+"file": "pack/impacts/glitch-1.mp3",
+"dur": 0.92
+},
+{
+"cat": "Impacts",
+"name": "Glitch 2",
+"icon": "\ud83d\udcdf",
+"file": "pack/impacts/glitch-2.mp3",
+"dur": 1.25
+},
+{
+"cat": "Impacts",
+"name": "Glitch 3",
+"icon": "\ud83d\udcdf",
+"file": "pack/impacts/glitch-3.mp3",
+"dur": 1.5
+},
+{
+"cat": "Impacts",
+"name": "Glitch 4",
+"icon": "\ud83d\udcdf",
+"file": "pack/impacts/glitch-4.mp3",
+"dur": 1.8
+},
+{
+"cat": "Impacts",
+"name": "TV Static",
+"icon": "\ud83d\udcfa",
+"file": "pack/impacts/tv-static.mp3",
+"dur": 2.5
+},
+{
+"cat": "Impacts",
+"name": "Vinyl Crackle",
+"icon": "\ud83c\udf9e\ufe0f",
+"file": "pack/impacts/vinyl-crackle.mp3",
+"dur": 4.0
+},
+{
+"cat": "Impacts",
+"name": "Click",
+"icon": "\ud83d\uddb1\ufe0f",
+"file": "pack/impacts/click.mp3",
+"dur": 0.01
+},
+{
+"cat": "Impacts",
+"name": "Typing",
+"icon": "\u2328\ufe0f",
+"file": "pack/impacts/typing.mp3",
+"dur": 2.93
+},
+{
+"cat": "Impacts",
+"name": "Camera Shutter",
+"icon": "\ud83d\udcf8",
+"file": "pack/impacts/camera-shutter.mp3",
+"dur": 0.14
+},
+{
+"cat": "Impacts",
+"name": "Footsteps",
+"icon": "\ud83d\udc63",
+"file": "pack/impacts/footsteps.mp3",
+"dur": 2.6
+},
+{
+"cat": "Impacts",
+"name": "Knock Knock",
+"icon": "\ud83d\udeaa",
+"file": "pack/impacts/knock-knock.mp3",
+"dur": 1.31
+},
+{
+"cat": "Alerts",
+"name": "Ding",
+"icon": "\ud83d\udece\ufe0f",
+"file": "pack/alerts/ding.mp3",
+"dur": 1.6
+},
+{
+"cat": "Alerts",
+"name": "Ding Ding",
+"icon": "\ud83d\udece\ufe0f",
+"file": "pack/alerts/ding-ding.mp3",
+"dur": 1.62
+},
+{
+"cat": "Alerts",
+"name": "Correct",
+"icon": "\u2705",
+"file": "pack/alerts/correct.mp3",
+"dur": 1.73
+},
+{
+"cat": "Alerts",
+"name": "Correct 2",
+"icon": "\u2705",
+"file": "pack/alerts/correct-2.mp3",
+"dur": 1.4
+},
+{
+"cat": "Alerts",
+"name": "Success",
+"icon": "\ud83c\udfaf",
+"file": "pack/alerts/success.mp3",
+"dur": 1.47
+},
+{
+"cat": "Alerts",
+"name": "Error",
+"icon": "\u26a0\ufe0f",
+"file": "pack/alerts/error.mp3",
+"dur": 1.05
+},
+{
+"cat": "Alerts",
+"name": "Doorbell",
+"icon": "\ud83d\udeaa",
+"file": "pack/alerts/doorbell.mp3",
+"dur": 3.36
+},
+{
+"cat": "Alerts",
+"name": "Cash Register",
+"icon": "\ud83d\udcb0",
+"file": "pack/alerts/cash-register.mp3",
+"dur": 1.28
+},
+{
+"cat": "Alerts",
+"name": "Ka-Ching",
+"icon": "\ud83e\udd11",
+"file": "pack/alerts/ka-ching.mp3",
+"dur": 1.55
+},
+{
+"cat": "Alerts",
+"name": "Chime Up",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-up.mp3",
+"dur": 1.44
+},
+{
+"cat": "Alerts",
+"name": "Chime Down",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-down.mp3",
+"dur": 1.44
+},
+{
+"cat": "Alerts",
+"name": "Chime Bright",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-bright.mp3",
+"dur": 1.58
+},
+{
+"cat": "Alerts",
+"name": "Chime Soft",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-soft.mp3",
+"dur": 1.44
+},
+{
+"cat": "Alerts",
+"name": "Chime Triple",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-triple.mp3",
+"dur": 1.58
+},
+{
+"cat": "Alerts",
+"name": "Chime Message",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-message.mp3",
+"dur": 1.44
+},
+{
+"cat": "Alerts",
+"name": "Chime Pop",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-pop.mp3",
+"dur": 1.44
+},
+{
+"cat": "Alerts",
+"name": "Chime Gentle",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-gentle.mp3",
+"dur": 1.58
+},
+{
+"cat": "Alerts",
+"name": "Chime Sparkle",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-sparkle.mp3",
+"dur": 1.72
+},
+{
+"cat": "Alerts",
+"name": "Chime Minor",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-minor.mp3",
+"dur": 1.58
+},
+{
+"cat": "Alerts",
+"name": "Chime Question",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-question.mp3",
+"dur": 1.44
+},
+{
+"cat": "Alerts",
+"name": "Chime Reminder",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-reminder.mp3",
+"dur": 1.58
+},
+{
+"cat": "Alerts",
+"name": "Chime Calm",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-calm.mp3",
+"dur": 1.58
+},
+{
+"cat": "Alerts",
+"name": "Chime Alert",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-alert.mp3",
+"dur": 1.58
+},
+{
+"cat": "Alerts",
+"name": "Chime Bubble",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-bubble.mp3",
+"dur": 1.58
+},
+{
+"cat": "Alerts",
+"name": "Chime Elevator",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-elevator.mp3",
+"dur": 1.44
+},
+{
+"cat": "Alerts",
+"name": "Chime Pager",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-pager.mp3",
+"dur": 1.44
+},
+{
+"cat": "Alerts",
+"name": "Chime Sweet",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-sweet.mp3",
+"dur": 1.72
+},
+{
+"cat": "Alerts",
+"name": "Chime Mystic",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-mystic.mp3",
+"dur": 1.72
+},
+{
+"cat": "Alerts",
+"name": "Chime Low",
+"icon": "\ud83d\udd14",
+"file": "pack/alerts/chime-low.mp3",
+"dur": 1.44
+},
+{
+"cat": "Alerts",
+"name": "Countdown 3-2-1",
+"icon": "\u23f3",
+"file": "pack/alerts/countdown-3-2-1.mp3",
+"dur": 3.7
+},
+{
+"cat": "Alerts",
+"name": "Countdown 5",
+"icon": "\u23f3",
+"file": "pack/alerts/countdown-5.mp3",
+"dur": 5.7
+},
+{
+"cat": "Alerts",
+"name": "Countdown 10",
+"icon": "\u23f3",
+"file": "pack/alerts/countdown-10.mp3",
+"dur": 10.7
+},
+{
+"cat": "Alerts",
+"name": "Timer Beeps",
+"icon": "\u23f0",
+"file": "pack/alerts/timer-beeps.mp3",
+"dur": 2.43
+},
+{
+"cat": "Alerts",
+"name": "Alarm Clock",
+"icon": "\u23f0",
+"file": "pack/alerts/alarm-clock.mp3",
+"dur": 1.76
+},
+{
+"cat": "Alerts",
+"name": "Alarm",
+"icon": "\ud83d\udea8",
+"file": "pack/alerts/alarm.mp3",
+"dur": 3.0
+},
+{
+"cat": "Alerts",
+"name": "Alarm Fast",
+"icon": "\ud83d\udea8",
+"file": "pack/alerts/alarm-fast.mp3",
+"dur": 2.5
+},
+{
+"cat": "Alerts",
+"name": "Red Alert",
+"icon": "\ud83d\udd34",
+"file": "pack/alerts/red-alert.mp3",
+"dur": 2.4
+},
+{
+"cat": "Alerts",
+"name": "Siren Wail",
+"icon": "\ud83d\ude93",
+"file": "pack/alerts/siren-wail.mp3",
+"dur": 4.95
+},
+{
+"cat": "Alerts",
+"name": "Siren Yelp",
+"icon": "\ud83d\ude93",
+"file": "pack/alerts/siren-yelp.mp3",
+"dur": 4.03
+},
+{
+"cat": "Alerts",
+"name": "Air Raid Siren",
+"icon": "\ud83d\udce2",
+"file": "pack/alerts/air-raid-siren.mp3",
+"dur": 10.47
+},
+{
+"cat": "Alerts",
+"name": "Phone Ring",
+"icon": "\u260e\ufe0f",
+"file": "pack/alerts/phone-ring.mp3",
+"dur": 5.49
+},
+{
+"cat": "Alerts",
+"name": "Retro Phone",
+"icon": "\ud83d\udcde",
+"file": "pack/alerts/retro-phone.mp3",
+"dur": 2.5
+},
+{
+"cat": "Alerts",
+"name": "Beeper",
+"icon": "\ud83d\udcdf",
+"file": "pack/alerts/beeper.mp3",
+"dur": 0.42
+},
+{
+"cat": "Alerts",
+"name": "Truck Reversing",
+"icon": "\ud83d\ude9b",
+"file": "pack/alerts/truck-reversing.mp3",
+"dur": 3.52
+},
+{
+"cat": "Alerts",
+"name": "Microwave Done",
+"icon": "\ud83c\udf7f",
+"file": "pack/alerts/microwave-done.mp3",
+"dur": 1.27
+},
+{
+"cat": "Alerts",
+"name": "Ping",
+"icon": "\ud83d\udccd",
+"file": "pack/alerts/ping.mp3",
+"dur": 0.5
+},
+{
+"cat": "Alerts",
+"name": "Sonar Ping",
+"icon": "\ud83d\udce1",
+"file": "pack/alerts/sonar-ping.mp3",
+"dur": 2.61
+},
+{
+"cat": "Alerts",
+"name": "Wrong Answer",
+"icon": "\ud83d\ude45",
+"file": "pack/alerts/wrong-answer.mp3",
+"dur": 0.75
+},
+{
+"cat": "Drums",
+"name": "Kick",
+"icon": "\ud83e\udd41",
+"file": "pack/drums/kick.mp3",
+"dur": 0.45
+},
+{
+"cat": "Drums",
+"name": "Kick Punchy",
+"icon": "\ud83e\udd41",
+"file": "pack/drums/kick-punchy.mp3",
+"dur": 0.35
+},
+{
+"cat": "Drums",
+"name": "808",
+"icon": "\ud83d\udd08",
+"file": "pack/drums/808.mp3",
+"dur": 1.4
+},
+{
+"cat": "Drums",
+"name": "808 Long",
+"icon": "\ud83d\udd08",
+"file": "pack/drums/808-long.mp3",
+"dur": 2.5
+},
+{
+"cat": "Drums",
+"name": "808 Distorted",
+"icon": "\ud83d\udd08",
+"file": "pack/drums/808-distorted.mp3",
+"dur": 1.6
+},
+{
+"cat": "Drums",
+"name": "Snare",
+"icon": "\ud83e\ude98",
+"file": "pack/drums/snare.mp3",
+"dur": 0.25
+},
+{
+"cat": "Drums",
+"name": "Snare Tight",
+"icon": "\ud83e\ude98",
+"file": "pack/drums/snare-tight.mp3",
+"dur": 0.15
+},
+{
+"cat": "Drums",
+"name": "Snare Big Room",
+"icon": "\ud83e\ude98",
+"file": "pack/drums/snare-big-room.mp3",
+"dur": 1.75
+},
+{
+"cat": "Drums",
+"name": "Clap",
+"icon": "\ud83d\udc4f",
+"file": "pack/drums/clap.mp3",
+"dur": 0.43
+},
+{
+"cat": "Drums",
+"name": "Clap Reverb",
+"icon": "\ud83d\udc4f",
+"file": "pack/drums/clap-reverb.mp3",
+"dur": 1.56
+},
+{
+"cat": "Drums",
+"name": "Hi-Hat",
+"icon": "\ud83c\udfa9",
+"file": "pack/drums/hi-hat.mp3",
+"dur": 0.07
+},
+{
+"cat": "Drums",
+"name": "Hi-Hat Open",
+"icon": "\ud83c\udfa9",
+"file": "pack/drums/hi-hat-open.mp3",
+"dur": 0.4
+},
+{
+"cat": "Drums",
+"name": "Crash",
+"icon": "\ud83d\udcbf",
+"file": "pack/drums/crash.mp3",
+"dur": 2.2
+},
+{
+"cat": "Drums",
+"name": "Ride",
+"icon": "\ud83d\udcbf",
+"file": "pack/drums/ride.mp3",
+"dur": 1.6
+},
+{
+"cat": "Drums",
+"name": "Tom 1",
+"icon": "\ud83e\udd41",
+"file": "pack/drums/tom-1.mp3",
+"dur": 0.5
+},
+{
+"cat": "Drums",
+"name": "Tom 2",
+"icon": "\ud83e\udd41",
+"file": "pack/drums/tom-2.mp3",
+"dur": 0.5
+},
+{
+"cat": "Drums",
+"name": "Tom 3",
+"icon": "\ud83e\udd41",
+"file": "pack/drums/tom-3.mp3",
+"dur": 0.5
+},
+{
+"cat": "Drums",
+"name": "Tom 4",
+"icon": "\ud83e\udd41",
+"file": "pack/drums/tom-4.mp3",
+"dur": 0.5
+},
+{
+"cat": "Drums",
+"name": "Tom Fill",
+"icon": "\ud83e\udd41",
+"file": "pack/drums/tom-fill.mp3",
+"dur": 2.95
+},
+{
+"cat": "Drums",
+"name": "Cowbell",
+"icon": "\ud83d\udc04",
+"file": "pack/drums/cowbell.mp3",
+"dur": 0.5
+},
+{
+"cat": "Drums",
+"name": "Shaker",
+"icon": "\ud83e\uddc2",
+"file": "pack/drums/shaker.mp3",
+"dur": 0.9
+},
+{
+"cat": "Drums",
+"name": "Rimshot",
+"icon": "\ud83e\ude98",
+"file": "pack/drums/rimshot.mp3",
+"dur": 0.29
+},
+{
+"cat": "Drums",
+"name": "Boom Bap Beat",
+"icon": "\ud83c\udfa7",
+"file": "pack/drums/boom-bap-beat.mp3",
+"dur": 5.09
+},
+{
+"cat": "Drums",
+"name": "Trap Beat",
+"icon": "\ud83c\udfa7",
+"file": "pack/drums/trap-beat.mp3",
+"dur": 3.71
+},
+{
+"cat": "Drums",
+"name": "House Beat",
+"icon": "\ud83c\udfa7",
+"file": "pack/drums/house-beat.mp3",
+"dur": 4.05
+},
+{
+"cat": "Drums",
+"name": "Rock Beat",
+"icon": "\ud83c\udfa7",
+"file": "pack/drums/rock-beat.mp3",
+"dur": 4.18
+},
+{
+"cat": "Drums",
+"name": "Drill Beat",
+"icon": "\ud83c\udfa7",
+"file": "pack/drums/drill-beat.mp3",
+"dur": 3.57
+},
+{
+"cat": "Drums",
+"name": "Reggaeton Beat",
+"icon": "\ud83c\udfa7",
+"file": "pack/drums/reggaeton-beat.mp3",
+"dur": 5.01
+},
+{
+"cat": "Drums",
+"name": "Lo-Fi Beat",
+"icon": "\ud83c\udfa7",
+"file": "pack/drums/lo-fi-beat.mp3",
+"dur": 5.95
+},
+{
+"cat": "Drums",
+"name": "Breakbeat Beat",
+"icon": "\ud83c\udfa7",
+"file": "pack/drums/breakbeat-beat.mp3",
+"dur": 3.67
+},
+{
+"cat": "Music",
+"name": "C Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/c-major-stab.mp3",
+"dur": 1.64
+},
+{
+"cat": "Music",
+"name": "C Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/c-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "C# Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/c-sharp-major-stab.mp3",
+"dur": 1.58
+},
+{
+"cat": "Music",
+"name": "C# Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/c-sharp-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "D Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/d-major-stab.mp3",
+"dur": 1.59
+},
+{
+"cat": "Music",
+"name": "D Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/d-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "D# Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/d-sharp-major-stab.mp3",
+"dur": 1.51
+},
+{
+"cat": "Music",
+"name": "D# Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/d-sharp-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "E Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/e-major-stab.mp3",
+"dur": 1.5
+},
+{
+"cat": "Music",
+"name": "E Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/e-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "F Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/f-major-stab.mp3",
+"dur": 1.56
+},
+{
+"cat": "Music",
+"name": "F Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/f-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "F# Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/f-sharp-major-stab.mp3",
+"dur": 1.56
+},
+{
+"cat": "Music",
+"name": "F# Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/f-sharp-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "G Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/g-major-stab.mp3",
+"dur": 1.6
+},
+{
+"cat": "Music",
+"name": "G Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/g-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "G# Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/g-sharp-major-stab.mp3",
+"dur": 1.55
+},
+{
+"cat": "Music",
+"name": "G# Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/g-sharp-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "A Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/a-major-stab.mp3",
+"dur": 1.62
+},
+{
+"cat": "Music",
+"name": "A Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/a-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "A# Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/a-sharp-major-stab.mp3",
+"dur": 1.54
+},
+{
+"cat": "Music",
+"name": "A# Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/a-sharp-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "B Major Stab",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/b-major-stab.mp3",
+"dur": 1.61
+},
+{
+"cat": "Music",
+"name": "B Minor Pad",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/b-minor-pad.mp3",
+"dur": 3.0
+},
+{
+"cat": "Music",
+"name": "Pop Chords",
+"icon": "\ud83c\udfbc",
+"file": "pack/music/pop-chords.mp3",
+"dur": 4.99
+},
+{
+"cat": "Music",
+"name": "Emotional Chords",
+"icon": "\ud83c\udfbc",
+"file": "pack/music/emotional-chords.mp3",
+"dur": 5.0
+},
+{
+"cat": "Music",
+"name": "Epic Chords",
+"icon": "\ud83c\udfbc",
+"file": "pack/music/epic-chords.mp3",
+"dur": 4.93
+},
+{
+"cat": "Music",
+"name": "Dark Chords",
+"icon": "\ud83c\udfbc",
+"file": "pack/music/dark-chords.mp3",
+"dur": 4.94
+},
+{
+"cat": "Music",
+"name": "Harp Gliss Up",
+"icon": "\ud83e\ude95",
+"file": "pack/music/harp-gliss-up.mp3",
+"dur": 2.04
+},
+{
+"cat": "Music",
+"name": "Harp Gliss Down",
+"icon": "\ud83e\ude95",
+"file": "pack/music/harp-gliss-down.mp3",
+"dur": 2.16
+},
+{
+"cat": "Music",
+"name": "Dream Sequence",
+"icon": "\ud83d\udcad",
+"file": "pack/music/dream-sequence.mp3",
+"dur": 4.13
+},
+{
+"cat": "Music",
+"name": "Magic Sparkle",
+"icon": "\u2728",
+"file": "pack/music/magic-sparkle.mp3",
+"dur": 2.56
+},
+{
+"cat": "Music",
+"name": "Wedding Bells",
+"icon": "\ud83d\udc92",
+"file": "pack/music/wedding-bells.mp3",
+"dur": 6.86
+},
+{
+"cat": "Music",
+"name": "Lullaby Box",
+"icon": "\ud83c\udfa0",
+"file": "pack/music/lullaby-box.mp3",
+"dur": 4.37
+},
+{
+"cat": "Music",
+"name": "Synth Lead Riff",
+"icon": "\ud83c\udf9b\ufe0f",
+"file": "pack/music/synth-lead-riff.mp3",
+"dur": 1.79
+},
+{
+"cat": "Music",
+"name": "Bass Wobble",
+"icon": "\ud83c\udf9a\ufe0f",
+"file": "pack/music/bass-wobble.mp3",
+"dur": 2.0
+},
+{
+"cat": "Music",
+"name": "Piano Fail Chord",
+"icon": "\ud83c\udfb9",
+"file": "pack/music/piano-fail-chord.mp3",
+"dur": 2.34
+},
+{
+"cat": "Music",
+"name": "Jazz Ending",
+"icon": "\ud83c\udfb7",
+"file": "pack/music/jazz-ending.mp3",
+"dur": 3.98
+},
+{
+"cat": "Stings",
+"name": "Horror Sting",
+"icon": "\ud83d\udc7b",
+"file": "pack/stings/horror-sting.mp3",
+"dur": 5.84
+},
+{
+"cat": "Stings",
+"name": "Jump Scare",
+"icon": "\ud83d\ude28",
+"file": "pack/stings/jump-scare.mp3",
+"dur": 3.98
+},
+{
+"cat": "Stings",
+"name": "Suspense",
+"icon": "\ud83d\udd75\ufe0f",
+"file": "pack/stings/suspense.mp3",
+"dur": 5.39
+},
+{
+"cat": "Stings",
+"name": "Mystery",
+"icon": "\ud83d\udd0d",
+"file": "pack/stings/mystery.mp3",
+"dur": 3.84
+},
+{
+"cat": "Stings",
+"name": "Epic Hit",
+"icon": "\ud83c\udfac",
+"file": "pack/stings/epic-hit.mp3",
+"dur": 4.92
+},
+{
+"cat": "Stings",
+"name": "Epic Hit Double",
+"icon": "\ud83c\udfac",
+"file": "pack/stings/epic-hit-double.mp3",
+"dur": 5.27
+},
+{
+"cat": "Stings",
+"name": "Victory Sting",
+"icon": "\ud83c\udfc6",
+"file": "pack/stings/victory-sting.mp3",
+"dur": 4.79
+},
+{
+"cat": "Stings",
+"name": "Fail Sting",
+"icon": "\ud83d\udcc9",
+"file": "pack/stings/fail-sting.mp3",
+"dur": 3.53
+},
+{
+"cat": "Stings",
+"name": "Plot Twist",
+"icon": "\ud83c\udf2a\ufe0f",
+"file": "pack/stings/plot-twist.mp3",
+"dur": 4.84
+},
+{
+"cat": "Stings",
+"name": "Breaking News",
+"icon": "\ud83d\udcf0",
+"file": "pack/stings/breaking-news.mp3",
+"dur": 2.7
+},
+{
+"cat": "Stings",
+"name": "Romance",
+"icon": "\ud83d\udc95",
+"file": "pack/stings/romance.mp3",
+"dur": 4.88
+},
+{
+"cat": "Stings",
+"name": "Sad Piano",
+"icon": "\ud83d\ude22",
+"file": "pack/stings/sad-piano.mp3",
+"dur": 6.45
+},
+{
+"cat": "Stings",
+"name": "Western Standoff",
+"icon": "\ud83e\udd20",
+"file": "pack/stings/western-standoff.mp3",
+"dur": 5.54
+},
+{
+"cat": "Stings",
+"name": "Spy Theme Hit",
+"icon": "\ud83d\udd76\ufe0f",
+"file": "pack/stings/spy-theme-hit.mp3",
+"dur": 4.18
+},
+{
+"cat": "Stings",
+"name": "Cliffhanger",
+"icon": "\u26f0\ufe0f",
+"file": "pack/stings/cliffhanger.mp3",
+"dur": 5.22
+},
+{
+"cat": "Stings",
+"name": "Happy Ending",
+"icon": "\ud83c\udf08",
+"file": "pack/stings/happy-ending.mp3",
+"dur": 4.42
+},
+{
+"cat": "Stings",
+"name": "Ominous Drone",
+"icon": "\ud83c\udf11",
+"file": "pack/stings/ominous-drone.mp3",
+"dur": 7.76
+},
+{
+"cat": "Sci-Fi",
+"name": "Laser Blaster",
+"icon": "\ud83d\udd2b",
+"file": "pack/sci-fi/laser-blaster.mp3",
+"dur": 0.97
+},
+{
+"cat": "Sci-Fi",
+"name": "Laser Cannon",
+"icon": "\ud83d\udca0",
+"file": "pack/sci-fi/laser-cannon.mp3",
+"dur": 2.32
+},
+{
+"cat": "Sci-Fi",
+"name": "Phaser",
+"icon": "\ud83d\udd37",
+"file": "pack/sci-fi/phaser.mp3",
+"dur": 1.0
+},
+{
+"cat": "Sci-Fi",
+"name": "Warp Speed",
+"icon": "\ud83d\ude80",
+"file": "pack/sci-fi/warp-speed.mp3",
+"dur": 3.97
+},
+{
+"cat": "Sci-Fi",
+"name": "Spaceship Hum",
+"icon": "\ud83d\udef8",
+"file": "pack/sci-fi/spaceship-hum.mp3",
+"dur": 5.0
+},
+{
+"cat": "Sci-Fi",
+"name": "UFO",
+"icon": "\ud83d\udc7d",
+"file": "pack/sci-fi/ufo.mp3",
+"dur": 2.5
+},
+{
+"cat": "Sci-Fi",
+"name": "Robot Beeps",
+"icon": "\ud83e\udd16",
+"file": "pack/sci-fi/robot-beeps.mp3",
+"dur": 0.98
+},
+{
+"cat": "Sci-Fi",
+"name": "Robot Power Down",
+"icon": "\ud83d\udd0c",
+"file": "pack/sci-fi/robot-power-down.mp3",
+"dur": 1.8
+},
+{
+"cat": "Sci-Fi",
+"name": "Power Up Hum",
+"icon": "\u26a1",
+"file": "pack/sci-fi/power-up-hum.mp3",
+"dur": 2.0
+},
+{
+"cat": "Sci-Fi",
+"name": "Force Field",
+"icon": "\ud83d\udd35",
+"file": "pack/sci-fi/force-field.mp3",
+"dur": 3.0
+},
+{
+"cat": "Sci-Fi",
+"name": "Computer Processing",
+"icon": "\ud83d\udcbb",
+"file": "pack/sci-fi/computer-processing.mp3",
+"dur": 2.0
+},
+{
+"cat": "Sci-Fi",
+"name": "Scanner",
+"icon": "\ud83d\udd26",
+"file": "pack/sci-fi/scanner.mp3",
+"dur": 2.5
+},
+{
+"cat": "Sci-Fi",
+"name": "Hologram",
+"icon": "\ud83e\udea9",
+"file": "pack/sci-fi/hologram.mp3",
+"dur": 2.77
+},
+{
+"cat": "Sci-Fi",
+"name": "Lightsaber-Style Hum",
+"icon": "\ud83d\udde1\ufe0f",
+"file": "pack/sci-fi/lightsaber-style-hum.mp3",
+"dur": 3.0
+},
+{
+"cat": "Sci-Fi",
+"name": "Alien Voice",
+"icon": "\ud83d\udc7e",
+"file": "pack/sci-fi/alien-voice.mp3",
+"dur": 1.6
+},
+{
+"cat": "Sci-Fi",
+"name": "Energy Blast",
+"icon": "\u2604\ufe0f",
+"file": "pack/sci-fi/energy-blast.mp3",
+"dur": 2.16
+},
+{
+"cat": "Sci-Fi",
+"name": "Airlock",
+"icon": "\ud83d\udeaa",
+"file": "pack/sci-fi/airlock.mp3",
+"dur": 2.4
+},
+{
+"cat": "Ambience",
+"name": "Rain",
+"icon": "\ud83c\udf27\ufe0f",
+"file": "pack/ambience/rain.mp3",
+"dur": 8.0
+},
+{
+"cat": "Ambience",
+"name": "Wind",
+"icon": "\ud83c\udf2c\ufe0f",
+"file": "pack/ambience/wind.mp3",
+"dur": 8.0
+},
+{
+"cat": "Ambience",
+"name": "Ocean Waves",
+"icon": "\ud83c\udf0a",
+"file": "pack/ambience/ocean-waves.mp3",
+"dur": 10.0
+},
+{
+"cat": "Ambience",
+"name": "Campfire",
+"icon": "\ud83d\udd25",
+"file": "pack/ambience/campfire.mp3",
+"dur": 8.0
+},
+{
+"cat": "Ambience",
+"name": "Crowd Murmur",
+"icon": "\ud83d\udc65",
+"file": "pack/ambience/crowd-murmur.mp3",
+"dur": 8.0
+},
+{
+"cat": "Ambience",
+"name": "Night Forest",
+"icon": "\ud83c\udf32",
+"file": "pack/ambience/night-forest.mp3",
+"dur": 8.0
+},
+{
+"cat": "Ambience",
+"name": "Underwater",
+"icon": "\ud83e\udee7",
+"file": "pack/ambience/underwater.mp3",
+"dur": 8.0
+},
+{
+"cat": "Ambience",
+"name": "Space Drone",
+"icon": "\ud83c\udf0c",
+"file": "pack/ambience/space-drone.mp3",
+"dur": 9.89
+},
+{
+"cat": "Ambience",
+"name": "Busy Office",
+"icon": "\ud83c\udfe2",
+"file": "pack/ambience/busy-office.mp3",
+"dur": 8.0
+},
+{
+"cat": "Ambience",
+"name": "Elevator Music",
+"icon": "\ud83d\uded7",
+"file": "pack/ambience/elevator-music.mp3",
+"dur": 8.77
+}
+]

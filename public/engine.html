@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/icon.svg">
+<script>(function(){try{var m=localStorage.getItem("sb-theme")||"auto";var l=m==="light"||(m==="auto"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark";}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+<title>WindUP-Board · Engine</title>
+<style>
+:root{--bg:#0b0b12;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--text:#f5f5fa;--dim:#9a9bb0;--faint:#5d5f74;
+  --a1:#7c5cff;--a2:#ff4fd8;--red:#ff3b5c;--ok:#22e3a0;--warn:#ffc24b;--grad:linear-gradient(135deg,var(--a1),var(--a2))}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.45 ui-rounded,"SF Pro Rounded",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+  display:grid;grid-template-columns:400px 1fr;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(30% 40% at 5% 0%,rgba(124,92,255,.28),transparent 70%),radial-gradient(30% 40% at 100% 0%,rgba(255,79,216,.16),transparent 70%)}
+@media (max-width:980px){body{grid-template-columns:1fr;overflow:auto}.board{height:90vh}}
+aside{height:100vh;overflow:auto;padding:22px 22px 30px;border-right:1px solid var(--line);background:rgba(10,10,18,.55);backdrop-filter:blur(20px)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 24px rgba(124,92,255,.45)}
+.logo svg{width:22px}
+.brand h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.brand h1 small{display:block;font-size:12px;font-weight:600;color:var(--dim);letter-spacing:0}
+.pill{margin-left:auto;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--dim)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.pill.ok i{background:var(--ok);box-shadow:0 0 10px var(--ok)} .pill.bad i{background:var(--red)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:15px;font-weight:800}
+.step span{width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12px}
+.done .step span{background:var(--ok);color:#052}
+p{margin:0 0 12px;color:var(--dim)}
+.start{width:100%;height:56px;border:0;border-radius:16px;background:var(--grad);color:#fff;font-family:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 12px 30px -12px rgba(124,92,255,.9);
+  display:flex;align-items:center;justify-content:center;gap:10px}
+.start:hover{filter:brightness(1.08)}
+.running .start{background:linear-gradient(135deg,#13b67c,#22e3a0);color:#042;box-shadow:none;cursor:default}
+.url{display:flex;flex-direction:column;align-items:stretch;gap:10px;background:rgba(0,0,0,.35);border:1px dashed rgba(255,255,255,.18);border-radius:14px;padding:14px}
+.url b{font:800 21px/1.2 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;text-align:center;user-select:all}
+.url button{flex:none}
+label{display:block;margin:14px 0 6px;font-weight:700;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+select{width:100%;background:rgba(0,0,0,.35);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px;font:inherit;outline:0}
+select:focus{border-color:var(--a1)}
+.range{display:flex;gap:10px;align-items:center}
+.range input{flex:1;accent-color:var(--a2)} .range span{min-width:44px;text-align:right;color:var(--dim);font-weight:700}
+small{display:block;color:var(--dim);margin-top:6px;font-size:12.5px} small b{color:var(--text)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;font-weight:800;font-size:14px;cursor:pointer}
+.switch input{appearance:none;width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.15);position:relative;cursor:pointer;transition:.2s;flex:none}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked{background:var(--a1)} .switch input:checked::after{left:21px}
+.note{border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13px;background:rgba(255,194,75,.1);border:1px solid rgba(255,194,75,.3);color:#ffe2a3}
+.note.err{background:rgba(255,59,92,.1);border-color:rgba(255,59,92,.35);color:#ffb3c0}
+.meter{height:8px;background:rgba(0,0,0,.4);border-radius:99px;overflow:hidden;margin-top:10px}
+.meter div{height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--warn),var(--red));transition:width .06s}
+.sub{transition:opacity .2s} .sub.off{opacity:.4;pointer-events:none}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0 0}
+.row{display:flex;gap:8px;margin-top:16px}
+button.ghost{flex:1;background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+button.ghost:hover{background:rgba(255,255,255,.1)}
+.foot{text-align:center;color:var(--faint);font-size:11px;margin-top:18px}
+.board{height:100vh;padding:14px 14px 0 0}
+@media (max-width:980px){.board{padding:0 14px}}
+.board iframe{width:100%;height:100%;border:0;border-radius:22px 22px 0 0;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.boardoff{height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:30px;color:var(--dim)}
+.boardoff h2{color:var(--text);margin:8px 0;font-size:22px} .boardoff p{max-width:420px;margin:0 auto 18px}
+.bo-ic{font-size:54px}
+.board{position:relative}
+.hidebtn{position:absolute;top:24px;right:24px;z-index:5;flex:none}
+.kbd{display:inline-block;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.1);font:700 11px ui-monospace,Consolas,monospace}
+[hidden]{display:none!important}
+
+/* ================= matches the phone app: fonts, logo, background, themes ================= */
+@font-face{font-family:"Montserrat";src:url("/fonts/Montserrat.woff") format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("/fonts/DMSans.woff") format("woff");font-weight:100 1000;font-display:swap}
+:root{--head:"Montserrat",system-ui,sans-serif;--body:"DM Sans",system-ui,"Segoe UI",sans-serif;--input:rgba(0,0,0,.35);--aside:rgba(10,10,18,.6);
+  --dot:rgba(255,255,255,.07);--orb1:rgba(124,92,255,.38);--orb2:rgba(255,79,216,.24);--orb3:rgba(34,211,238,.12);--cardTop:rgba(255,255,255,.06)}
+html[data-theme=light]{color-scheme:light;--bg:#f4f2fb;--panel:rgba(255,255,255,.8);--line:rgba(40,20,110,.12);--text:#18142e;--dim:#5f5a7d;--faint:#9893b5;
+  --input:#ffffff;--aside:rgba(255,255,255,.55);--dot:rgba(60,30,140,.09);--orb1:rgba(124,92,255,.2);--orb2:rgba(255,79,216,.14);--orb3:rgba(34,211,238,.12);--cardTop:rgba(255,255,255,.9)}
+html[data-theme=dark]{color-scheme:dark}
+html{background:var(--bg)}
+body{font-family:var(--body);background:transparent}
+h1,h2,.step,.start,button.ghost,.tag,.powered,label{font-family:var(--head)}
+body::before{inset:0;background:radial-gradient(45% 40% at 0% 0%,var(--orb1),transparent 70%),radial-gradient(40% 35% at 100% 0%,var(--orb2),transparent 72%),radial-gradient(35% 35% at 30% 100%,var(--orb3),transparent 75%),radial-gradient(40% 40% at 100% 100%,var(--orb1),transparent 72%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--dot) 1px,transparent 1.2px),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%20.16%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23n%29%22/%3E%3C/svg%3E");background-size:22px 22px,180px 180px}
+aside{background:var(--aside);border-right:1px solid var(--line)}
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+/* logo header */
+.hero{margin-bottom:18px}
+.asciilogo svg,.biglogo svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 18px rgba(124,92,255,.35))}
+.heroline{display:flex;align-items:center;gap:10px;margin-top:8px}
+.eqline{flex:1;min-width:0;height:13px}.eqline svg{display:block;width:100%;height:13px}
+.powered{font-weight:600;font-size:12px;color:var(--dim);white-space:nowrap}.powered b{font-weight:800;color:var(--text)}
+.herobar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 9px;border-radius:8px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+.herobar .pill{margin-left:0}
+.seg{margin-left:auto;display:flex;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{width:30px;height:26px;border:0;border-radius:8px;background:none;color:var(--dim);display:grid;place-items:center;cursor:pointer}
+.seg button .ic{width:15px;height:15px}
+.seg button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+/* cards */
+.card{background:linear-gradient(180deg,var(--cardTop),transparent 40%),var(--panel);border-radius:20px;box-shadow:0 14px 30px -22px rgba(0,0,0,.6);backdrop-filter:blur(10px)}
+html[data-theme=light] .card{box-shadow:0 12px 28px -20px rgba(40,20,110,.35)}
+.step{font-weight:800;letter-spacing:-.01em}
+.step span{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-family:var(--head)}
+.done .step span{background:linear-gradient(135deg,#13b67c,#22e3a0);color:#042}
+select{background:var(--input);color:var(--text)}
+.url{background:var(--input)}
+.url b{color:var(--text)}
+.start{display:flex;align-items:center;justify-content:center;gap:10px}
+.start .ic{width:20px;height:20px}
+button.ghost{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--panel);color:var(--text)}
+button.ghost .ic{width:16px;height:16px}
+.kbd{background:var(--line)}
+html[data-theme=light] .note{background:rgba(255,184,0,.14);border-color:rgba(200,140,0,.35);color:#7a5200}
+html[data-theme=light] .note.err{background:rgba(255,59,92,.08);border-color:rgba(255,59,92,.3);color:#b4233f}
+html[data-theme=light] .pill.ok{color:#0c9b6a} html[data-theme=light] .pill.bad{color:#d33152}
+.switch input{background:var(--line)}
+/* board-off panel */
+.boardoff{max-width:720px;margin:0 auto}
+.biglogo{width:min(620px,90%);margin:0 auto 26px}
+.bo-ic .ic{width:46px;height:46px;stroke-width:1.6;color:var(--dim)}
+.board iframe{box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.6)}
+.board{display:flex;flex-direction:column}
+.board .boardoff{flex:1}
+.board iframe{flex:1;height:auto;min-height:0}
+.hidebtn{position:static!important;align-self:flex-end;margin:0 0 10px;flex:none!important;height:auto}
+.segbig{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--input);border:1px solid var(--line);border-radius:12px;padding:4px;margin-top:6px}
+.segbig button{border:0;border-radius:9px;padding:8px 4px;background:none;color:var(--dim);font:700 12.5px var(--head);cursor:pointer}
+.segbig button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+.stats{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--input);border:1px solid var(--line);font-size:12.5px;color:var(--dim);line-height:1.5}
+.stats b{color:var(--text)} .stats button{margin-top:6px;border:0;border-radius:8px;padding:6px 10px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font:700 12px var(--head);cursor:pointer}
+.fxgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.fx{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 8px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:700 11.5px var(--head);cursor:pointer;transition:transform .12s,border-color .15s}
+.fx .ic{width:22px;height:22px}
+.fx:hover{transform:translateY(-1px);border-color:var(--a1)}
+.fx.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent;box-shadow:0 8px 20px -10px var(--a2)}
+.ai{font:800 10px var(--head);letter-spacing:.08em;padding:3px 6px;border-radius:6px;margin-left:6px;background:linear-gradient(135deg,#22d3ee,#7c5cff);color:#fff;vertical-align:2px}
+.cmdlist{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:12px;font-size:12.5px;color:var(--dim)}
+.cmdlist b{color:var(--text)} .cmdlist i{color:#22d3ee;font-style:normal}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;padding:2px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px 5px 11px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--text);font:600 12.5px var(--body);cursor:pointer;transition:.15s}
+.chip:hover{border-color:#ff4fd8;color:#ff4fd8}
+.chip .x{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:11px;line-height:1}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;min-width:0;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px}
+textarea{width:100%;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;resize:vertical}
+.dimtxt{font-weight:500;color:var(--faint);text-transform:none;letter-spacing:0}
+.bleepstate{margin-top:12px;font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
+.bleepstate i{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none}
+.bleepstate.on i{background:#22e3a0;box-shadow:0 0 10px #22e3a0}
+.bleepstate.hit i{background:#ff4fd8;box-shadow:0 0 12px #ff4fd8}
+#restartBtn.confirm{background:linear-gradient(135deg,#ff8a3c,#ff3b5c);color:#fff;border-color:transparent}
+.eqline rect{transform-box:fill-box;transform-origin:50% 100%;animation:eqb 1.6s ease-in-out infinite alternate}
+@keyframes eqb{0%{transform:scaleY(.35)}50%{transform:scaleY(1)}100%{transform:scaleY(.6)}}
+@media (prefers-reduced-motion: reduce){.eqline rect{animation:none}}
+
+/* ================= motion & shine (paused automatically while you're in a game) ================= */
+body::before{animation:drift 28s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-3%,2%,0) scale(1.06)}100%{transform:translate3d(2%,-2%,0) scale(1.02)}}
+.card{animation:cardin .6s cubic-bezier(.2,.9,.3,1.1) backwards;animation-delay:calc(var(--i,0) * 70ms);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--a1) 45%,var(--line))}
+@keyframes cardin{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.step span{position:relative}
+.step span::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:2px solid var(--a2);opacity:0;animation:ring 2.4s ease-out infinite}
+.done .step span::after{border-color:#22e3a0}
+@keyframes ring{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+.start{position:relative;overflow:hidden;background-size:200% 100%!important;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.start::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sheen 3.2s ease-in-out infinite}
+@keyframes sheen{0%,55%{left:-60%}100%{left:130%}}
+.start:hover{transform:translateY(-2px) scale(1.01)}
+.start:active{transform:scale(.97)}
+button.ghost{transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
+button.ghost:hover{transform:translateY(-1px);border-color:var(--a1);box-shadow:0 8px 18px -12px var(--a1)}
+button.ghost:active{transform:scale(.96)}
+.switch input,.switch input::after{transition:.35s cubic-bezier(.34,1.56,.64,1)!important}
+.switch input:checked{background:linear-gradient(135deg,var(--a1),var(--a2))!important;box-shadow:0 0 14px -2px var(--a2)}
+.fx{transition:transform .28s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
+.fx:hover{transform:translateY(-3px) scale(1.03)}
+.fx.on{background-size:200% 200%!important;animation:flow2 4s ease infinite,tilepop .4s cubic-bezier(.34,1.56,.64,1)}
+.fx.on .ic{animation:bob .7s ease-in-out infinite alternate}
+@keyframes flow2{50%{background-position:100% 100%}}
+@keyframes tilepop{from{transform:scale(.85)}}
+@keyframes bob{to{transform:translateY(-2px) scale(1.08)}}
+.chip{transition:transform .2s cubic-bezier(.34,1.56,.64,1)} .chip:hover{transform:translateY(-1px) scale(1.04)}
+.meter div{transition:width .08s linear;background-size:200% 100%;animation:flowm 2s linear infinite}
+@keyframes flowm{to{background-position:200% 0}}
+.pill.ok i{animation:livedot 1.8s ease-in-out infinite;box-shadow:0 0 10px currentColor}
+@keyframes livedot{50%{opacity:.35}}
+.tag{background-size:200% 100%!important;animation:flowm 4s linear infinite;background-image:linear-gradient(90deg,var(--a1),var(--a2),#22d3ee,var(--a1))!important}
+.bo-ic .ic{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px) rotate(-4deg)}}
+.boardoff h2{background:linear-gradient(90deg,var(--text),var(--a2),var(--text));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:flowm 6s linear infinite}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(182,92,240,.8);opacity:0;animation:twinkle 4s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:.9;transform:scale(1)}60%{opacity:.2}}
+.board{position:relative}
+.stats,.bleepstate{animation:cardin .4s ease backwards}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+html.calm *,html.calm *::before,html.calm *::after{animation-play-state:paused!important;transition:none!important}
+html.calm .card{backdrop-filter:none}
+</style>
+</head>
+<body>
+<aside>
+  <div class="hero">
+    <div id="asciiLogo" class="asciilogo" role="img" aria-label="WindUP-Board"></div>
+    <div class="heroline"><div id="eqLine" class="eqline"></div><span class="powered">powered by <b>RhavaApps</b></span></div>
+    <div class="herobar">
+      <span class="tag">PC ENGINE</span>
+      <div id="conn" class="pill"><i></i><span>Connecting</span></div>
+      <div class="seg" id="themeSeg" title="Appearance">
+        <button data-t="auto" title="Auto"><i data-ic="contrast"></i></button><button data-t="light" title="Light"><i data-ic="sun"></i></button><button data-t="dark" title="Dark"><i data-ic="moon"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <section class="card" id="startCard">
+    <div class="step"><span>1</span>Start the engine</div>
+    <p>Keep this tab open while you play. Your phone sends taps here and this tab plays them.</p>
+    <button id="startBtn" class="start"><i data-ic="play"></i><span>Start engine</span></button>
+    <div id="startErr" class="note err" hidden></div>
+  </section>
+
+  <section class="card">
+    <div class="step"><span>2</span>Open it on your phone</div>
+    <p>Same Wi-Fi as this PC. Type this into your phone's browser, then tap Share → <b>Add to Home Screen</b>.</p>
+    <div class="url"><b id="phoneUrl">…</b><button class="ghost" id="copyBtn"><i data-ic="copy"></i><span>Copy</span></button></div>
+  </section>
+
+  <section class="card" id="routing">
+    <div class="step"><span>3</span>Audio routing</div>
+    <label for="outSel">Send sounds to (Discord · games · chat)</label>
+    <select id="outSel"></select>
+    <small>Pick <b>CABLE Input (VB-Audio Virtual Cable)</b>. In Discord or the game, set your microphone to <b>CABLE Output</b>.</small>
+    <div id="cableNote" class="note" hidden>VB-Cable isn't installed yet, so only you can hear the sounds. Install the free driver (see README), restart the PC, then pick CABLE Input here.</div>
+    <label>Send volume</label>
+    <div class="range"><input id="sendVol" type="range" min="0" max="150"><span id="sendVolTxt"></span></div>
+    <label class="switch">Smart volume<input id="autoLevel" type="checkbox"></label>
+    <small>Evens out loud and quiet sounds so nothing blows anyone's ears out. Works out each sound's loudness once, when it first loads.</small>
+
+    <hr>
+    <label class="switch">Mix my microphone in<input id="micOn" type="checkbox"></label>
+    <small>Your voice and the sounds go out together, so you can talk as normal.</small>
+    <div id="micBox" class="sub">
+      <label for="micSel">Your real microphone</label>
+      <select id="micSel"></select>
+      <label>Mic volume</label>
+      <div class="range"><input id="micVol" type="range" min="0" max="200"><span id="micVolTxt"></span></div>
+      <div class="meter"><div id="micMeter"></div></div>
+      <div id="micGateNote" class="note" hidden>Your mic is only mixed in when "Send sounds to" is the cable. Otherwise you'd hear yourself.</div>
+    </div>
+
+    <hr>
+    <label class="switch">Let me hear the sounds<input id="monOn" type="checkbox"></label>
+    <div id="monBox" class="sub">
+      <label for="monSel">Play them for me on</label>
+      <select id="monSel"></select>
+      <label>My volume</label>
+      <div class="range"><input id="monVol" type="range" min="0" max="150"><span id="monVolTxt"></span></div>
+    </div>
+    <div class="row"><button class="ghost" id="testBtn"><i data-ic="bell"></i>Test beep</button><button class="ghost" id="stopBtn"><i data-ic="stop"></i>Stop all <span class="kbd">Esc</span></button></div>
+    <div id="routeErr" class="note err" hidden></div>
+  </section>
+  <section class="card" id="clipCard">
+    <div class="step"><span>4</span>Clip that (instant replay)</div>
+    <p>Keeps the last few seconds of your game/Discord audio in memory. Tap <b>Clip</b> on your phone to save it, trim it, and play it back. Nothing is kept until you press Clip.</p>
+    <label class="switch">Turn on Clip that<input id="capOn" type="checkbox"></label>
+    <div id="capBox" class="sub">
+      <label for="capSel">Record from</label>
+      <select id="capSel"></select>
+      <small>Pick <b>Stereo Mix</b> to grab everything you hear (game + Discord). No Stereo Mix? See the README for how to switch it on.</small>
+      <div class="meter"><div id="capMeter"></div></div>
+      <small>Clip length: <b id="clipLen">10</b> seconds. Change it in Settings on your phone.</small>
+      <div id="capNote" class="note" hidden></div>
+    </div>
+  </section>
+  <section class="card" id="bleepCard">
+    <div class="step"><span>5</span>Swear bleeper</div>
+    <p>Listens to your mic, lets the start of a swear through and bleeps the rest. To bleep a word before people hear it, your voice has to go out slightly late; pick how much with Speed. With the bleeper off there's no delay at all.</p>
+    <label class="switch">Bleep my swearing<input id="bleepOn" type="checkbox"></label>
+    <div id="bleepBox" class="sub">
+      <label>Speed</label>
+      <div class="segbig speed" id="speedSeg"><button data-d="0">Instant</button><button data-d="0.6">Quick</button><button data-d="1">Balanced</button><button data-d="1.5">Safe</button></div>
+      <small id="speedTxt"></small>
+      <label>Voice delay <span class="dimtxt">(fine tune)</span></label>
+      <div class="range"><input id="bleepDelay" type="range" min="0" max="3" step="0.1"><span id="bleepDelayTxt"></span></div>
+      <label>Bleep sound</label>
+      <div class="segbig" id="soundSeg"><button data-s="beep">Beep</button><button data-s="silence">Silence</button><button data-s="duck">Quack</button><button data-s="horn">Horn</button></div>
+      <label>Let the start through <span class="dimtxt">(how much of the word people hear first)</span></label>
+      <div class="range"><input id="bleepLead" type="range" min="0" max="60" step="5"><span id="bleepLeadTxt"></span></div>
+      <div id="bleepStats" class="stats"></div>
+      <label>Words it bleeps <span class="dimtxt" id="wordCount"></span></label>
+      <div class="chips" id="wordChips"></div>
+      <div class="addrow"><input id="wordAdd" placeholder="Add a word (end with * to catch longer forms)" maxlength="25"><button class="ghost" id="wordAddBtn"><i data-ic="plus"></i>Add</button></div>
+      <div class="row" style="margin-top:8px"><button class="ghost" id="wordReset"><i data-ic="refresh"></i>Reset list</button></div>
+      <small>Click a word to remove it. <b>fuck*</b> also catches fucking, fucker and so on. Words Chrome hides as f*** are always bleeped.</small>
+      <div class="row" style="margin-top:8px"><button class="ghost" id="bleepTest"><i data-ic="bell"></i>Test bleep</button></div>
+      <div id="bleepState" class="bleepstate"></div>
+    </div>
+    <div id="bleepErr" class="note" hidden></div>
+  </section>
+  <section class="card" id="fxCard">
+    <div class="step"><span>6</span>Voice changer</div>
+    <p>Changes your voice live for Discord and games. Normal uses no extra processing at all.</p>
+    <div class="fxgrid" id="fxGrid"></div>
+    <label>Pitch <span class="dimtxt">(on top of the effect)</span></label>
+    <div class="range"><input id="fxPitch" type="range" min="-12" max="12" step="1"><span id="fxPitchTxt"></span></div>
+    <label>Effect strength</label>
+    <div class="range"><input id="fxMix" type="range" min="0" max="100" step="5"><span id="fxMixTxt"></span></div>
+    <label class="switch">Let me hear my voice<input id="hearMe" type="checkbox"></label>
+    <small>Plays your changed voice in your headset so you can try effects. Turn it off when you're done (it adds a little echo for you only).</small>
+  </section>
+  <section class="card" id="cmdCard">
+    <div class="step"><span>7</span>Voice commands <span class="ai">AI</span></div>
+    <p>Say <b>"Board, play air horn"</b> and it plays. It understands rough names and mistakes, so "board, airhorn" or "board play the horn thing" work too.</p>
+    <label class="switch">Listen for "Board"<input id="cmdOn" type="checkbox"></label>
+    <div class="cmdlist">
+      <div><b>Board, play</b> <i>name</i></div><div>plays the closest match</div>
+      <div><b>Board, random</b> <i>category</i></div><div>a random sound (e.g. "random comedy")</div>
+      <div><b>Board, stop</b></div><div>stops everything</div>
+      <div><b>Board, clip that</b></div><div>saves the last few seconds</div>
+      <div><b>Board, voice</b> <i>robot</i></div><div>changes your voice ("voice off" to stop)</div>
+      <div><b>Board, mute / unmute</b></div><div>your mic</div>
+      <div><b>Board, bleeper on / off</b></div><div>the swear bleeper</div>
+    </div>
+    <div id="cmdLast" class="stats">Nothing heard yet.</div>
+    <small>"WindUP" and "soundboard" work as the wake word too. With the swear bleeper on, the command itself is muted so your mates don't hear you say it.</small>
+  </section>
+  <section class="card">
+    <div class="step"><span>8</span>Saved sounds &amp; server</div>
+    <p>Clips and imported sounds are saved with proper names in <b id="sndPath">the sounds folder</b>, one folder per category.</p>
+    <div class="row" style="margin-top:0"><button class="ghost" id="openFolder"><i data-ic="folder"></i>Open folder</button><button class="ghost" id="backupBtn"><i data-ic="download"></i>Back up (.zip)</button></div>
+    <div class="row"><button class="ghost" id="restartBtn"><i data-ic="refresh"></i><span>Restart server</span></button></div>
+    <small>Restarts the black WindUP-Board window and checks for updates. Your phone and this page reconnect by themselves. <span id="verLine"></span></small>
+  </section>
+  <div class="foot">Powered by RhavaApps</div>
+</aside>
+<main class="board">
+  <div id="boardOff" class="boardoff">
+    <div id="bigLogo" class="biglogo"></div>
+    <div class="bo-ic"><i data-ic="phone"></i></div>
+    <h2>Use your phone as the remote</h2>
+    <p>The board is hidden on the PC to keep memory and CPU use low while you game. The engine keeps running in this tab.</p>
+    <button class="start" id="showBoard" style="max-width:280px;margin:0 auto"><i data-ic="grid"></i><span>Show board on PC</span></button>
+  </div>
+  <button class="ghost hidebtn" id="hideBoard" hidden><i data-ic="eyeOff"></i>Hide board (saves memory)</button>
+  <iframe id="board" title="WindUP-Board" hidden></iframe>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const DEFAULTS = {out: "", mic: "", mon: "", cap: "", sendVol: 100, micVol: 100, monVol: 80, micOn: true, monOn: true, capOn: true};
+const S = Object.assign({}, DEFAULTS, (() => { try { return JSON.parse(localStorage.getItem("sb-engine") || "{}"); } catch (e) { return {}; } })());
+const persist = () => { try { localStorage.setItem("sb-engine", JSON.stringify(S)); } catch (e) {} };
+
+let sounds = [], running = false, clipSeconds = 10;
+let ctxCap = null, capStream = null, capSrc = null, capNode = null, capAnalyser = null, ring = null;
+let ctxOut, ctxMon, outGain, monGain, micGain, analyser, micStream, micSrc, micDelay, micMute;
+let swearFilter = false, bleepDelay = 1.5, extraWords = [], bleepSound = "beep", bleepLead = 30;
+let voiceFx = "normal", voicePitch = 0, voiceMix = 100, voiceCommands = false, autoLevel = true;
+const stats = {caught: 0, late: 0, lat: []};
+// One decoded copy per sound, shared by both outputs, in a size-capped cache (least-recently-used sounds are dropped).
+const CACHE_CAP = 80 * 1024 * 1024;           // ~80 MB of decoded audio, max
+const cache = new Map(), active = new Map(), gens = new Map(), durSent = new Set();
+let cacheBytes = 0;
+
+function showErr(el, msg) { const n = $(el); n.hidden = !msg; n.textContent = msg || ""; }
+const fileUrl = f => "/sounds/" + f.split("/").map(encodeURIComponent).join("/");
+
+// ---------- server ----------
+function setConn(ok, txt) { const c = $("conn"); c.className = "pill " + (ok ? "ok" : "bad"); c.querySelector("span").textContent = txt; }
+function connect() {
+  const es = new EventSource("/api/events?role=engine");
+  es.onopen = () => { setConn(true, running ? "Live" : "Connected"); report(); };
+  es.onerror = () => setConn(false, "Server closed");
+  es.addEventListener("state", e => { const d = JSON.parse(e.data); setSounds(d.sounds); setSettings(d.settings); });
+  es.addEventListener("settings", e => setSettings(JSON.parse(e.data)));
+  es.addEventListener("clip-request", e => makeClip(JSON.parse(e.data)));
+  es.addEventListener("sounds", e => setSounds(JSON.parse(e.data).sounds));
+  es.addEventListener("play", e => play(JSON.parse(e.data).id));
+  es.addEventListener("stop", e => stop(JSON.parse(e.data).id));
+  es.addEventListener("mic", e => { S.micOn = JSON.parse(e.data).on; persist(); syncUi(); if (running) applyMic(); else report(); });
+}
+fetch("/api/info").then(r => r.json()).then(d => { $("phoneUrl").textContent = d.url.replace(/\/$/, ""); $("verLine").textContent = "Version " + d.version + "."; }).catch(() => {});
+$("copyBtn").onclick = () => { navigator.clipboard?.writeText($("phoneUrl").textContent); $("copyBtn").querySelector("span").textContent = "Copied"; setTimeout(() => $("copyBtn").querySelector("span").textContent = "Copy", 1500); };
+
+let reportTimer;
+function report() {
+  clearTimeout(reportTimer);
+  reportTimer = setTimeout(() => fetch("/api/status", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({engineReady: running, micOn: !!(running && micSrc && S.micOn && micLive()), playing: [...active.keys()], replay: !!(running && capNode), bleep: bleepStatus()})}).catch(() => {}), 30);
+}
+function setSounds(list) {
+  const prev = new Map(sounds.map(s => [s.id, s.file]));
+  sounds = list;
+  const now = new Map(list.map(s => [s.id, s.file]));
+  for (const [id, file] of prev) if (now.get(id) !== file) { dropCached(id); durSent.delete(id); }
+  if (running) preload();
+}
+
+// ---------- audio ----------
+function dropCached(id) { const c = cache.get(id); if (c) { cacheBytes -= c.bytes; cache.delete(id); } }
+function trimCache() {
+  if (cacheBytes <= CACHE_CAP) return;
+  const old = [...cache.entries()].filter(([id, c]) => c.bytes && !active.has(id)).sort((a, b) => a[1].t - b[1].t);
+  for (const [id] of old) { if (cacheBytes <= CACHE_CAP * 0.85) break; dropCached(id); }
+}
+function getBuf(_key, _ctx, s) {
+  let c = cache.get(s.id);
+  if (!c) {
+    c = {t: performance.now(), bytes: 0, p: null};
+    c.p = fetch(fileUrl(s.file)).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+      .then(ab => ctxOut.decodeAudioData(ab));
+    c.p.then(b => {
+      if (cache.get(s.id) !== c) return;
+      c.bytes = b.length * b.numberOfChannels * 4; cacheBytes += c.bytes; trimCache();
+      if (!s.dur && !durSent.has(s.id)) { durSent.add(s.id); fetch("/api/update", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: s.id, dur: b.duration})}).catch(() => {}); }
+    }, () => { if (cache.get(s.id) === c) cache.delete(s.id); });
+    cache.set(s.id, c);
+  }
+  c.t = performance.now();
+  return c.p;
+}
+// Only your favourites and newest own sounds are loaded ahead of time; everything else loads on first tap (a few ms).
+function preload() {
+  const pick = sounds.filter(s => s.fav).concat(sounds.filter(s => !s.builtin && !s.fav).slice(0, 25));
+  pick.forEach((s, i) => setTimeout(() => getBuf(0, 0, s).catch(() => {}), i * 40));
+}
+
+async function play(id) {
+  if (!running) return;
+  const s = sounds.find(x => x.id === id); if (!s) return;
+  stop(id, true);
+  const gen = gens.get(id);
+  const targets = [["out", ctxOut, outGain]];
+  if (monitorOn()) targets.push(["mon", ctxMon, monGain]);
+  let bufs;
+  try { const b = await getBuf(0, 0, s); bufs = targets.map(() => b); }
+  catch (e) { showErr("routeErr", `Couldn't play "${s.name}". The file may be damaged or in a format this browser can't read.`); return; }
+  if (gens.get(id) !== gen) return;
+  const list = [];
+  targets.forEach(([k, c, g], i) => {
+    const src = c.createBufferSource(); src.buffer = bufs[i];
+    const v = c.createGain(); v.gain.value = (s.volume ?? 1) * (autoLevel ? levelOf(bufs[i]) : 1);
+    src.connect(v).connect(g);
+    src.onended = () => { const arr = active.get(id); if (!arr) return; const j = arr.indexOf(src); if (j >= 0) arr.splice(j, 1); if (!arr.length) { active.delete(id); report(); } };
+    src.start(); list.push(src);
+  });
+  active.set(id, list); report();
+}
+function stop(id, quiet) {
+  const ids = id ? [id] : [...new Set([...active.keys(), ...gens.keys()])];
+  for (const k of ids) {
+    gens.set(k, (gens.get(k) || 0) + 1);
+    const arr = active.get(k);
+    if (arr) { active.delete(k); arr.forEach(src => { src.onended = null; try { src.stop(); } catch (e) {} }); }
+  }
+  if (!quiet) report();
+}
+async function applySink(ctx, id) {
+  if (!ctx.setSinkId) { showErr("routeErr", "This browser can't choose audio outputs. Open this page in Chrome or Edge."); return; }
+  try { await ctx.setSinkId(id || ""); }
+  catch (e) { showErr("routeErr", "Couldn't use that output: " + e.message); try { await ctx.setSinkId(""); } catch (_) {} }
+}
+const micLive = () => !!S.out;
+const monitorOn = () => S.monOn && !!S.out && S.out !== S.mon;
+function applyVolumes() {
+  if (!running) return;
+  outGain.gain.value = S.sendVol / 100;
+  monGain.gain.value = S.monVol / 100;
+  micGain.gain.value = (S.micOn && micLive()) ? S.micVol / 100 : 0;
+}
+async function applyMic() {
+  if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+  if (micSrc) { micSrc.disconnect(); micSrc = null; }
+  if (S.micOn) {
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({audio: {deviceId: S.mic ? {exact: S.mic} : undefined, echoCancellation: false, noiseSuppression: true, autoGainControl: false}});
+      micSrc = ctxOut.createMediaStreamSource(micStream);
+      micSrc.connect(micDelay); micSrc.connect(analyser);
+    } catch (e) { showErr("routeErr", "Couldn't open your microphone: " + e.message); S.micOn = false; persist(); }
+  }
+  applyVolumes(); syncUi(); report(); updateBleeper();
+  if (micSrc) startEnvelope();
+}
+async function listDevices() {
+  let devs = [];
+  try { devs = await navigator.mediaDevices.enumerateDevices(); } catch (e) {}
+  const real = d => d.deviceId !== "default" && d.deviceId !== "communications";
+  const outs = devs.filter(d => d.kind === "audiooutput" && real(d)), ins = devs.filter(d => d.kind === "audioinput" && real(d));
+  const cableIn = outs.find(d => /cable input/i.test(d.label));
+  if (!S.out && cableIn && !localStorage.getItem("sb-autopicked")) { S.out = cableIn.deviceId; localStorage.setItem("sb-autopicked", "1"); persist(); }
+  const fill = (sel, list, val, def) => {
+    sel.innerHTML = `<option value="">${def}</option>` + list.map((d, i) => `<option value="${d.deviceId}">${(d.label || "Device " + (i + 1)).replace(/</g, "&lt;")}</option>`).join("");
+    sel.value = list.some(d => d.deviceId === val) ? val : "";
+  };
+  fill($("outSel"), outs, S.out, "System default (only I hear it)");
+  fill($("monSel"), outs.filter(d => !/cable input/i.test(d.label)), S.mon, "System default speakers / headset");
+  fill($("micSel"), ins.filter(d => !/cable output/i.test(d.label)), S.mic, "System default mic");
+  const loop = ins.find(d => /stereo mix|what u hear|wave out|loopback/i.test(d.label));
+  if (!S.cap && loop && !localStorage.getItem("sb-cap-autopicked")) { S.cap = loop.deviceId; localStorage.setItem("sb-cap-autopicked", "1"); persist(); }
+  fill($("capSel"), ins, S.cap, "System default recording device");
+  $("cableNote").hidden = !!cableIn || !running;
+}
+function syncUi() {
+  for (const k of ["send", "mic", "mon"]) { $(k + "Vol").value = S[k + "Vol"]; $(k + "VolTxt").textContent = S[k + "Vol"] + "%"; }
+  $("micOn").checked = S.micOn; $("monOn").checked = S.monOn; $("capOn").checked = S.capOn;
+  $("capBox").classList.toggle("off", !S.capOn);
+  $("micBox").classList.toggle("off", !S.micOn); $("monBox").classList.toggle("off", !S.monOn);
+  $("micGateNote").hidden = !(S.micOn && !micLive());
+}
+const calm = () => document.hidden || document.documentElement.classList.contains("calm");
+let meterT = 0, capT = 0;
+function meter(now) {
+  if (calm() || now - meterT < 50) return requestAnimationFrame(meter);
+  meterT = now;
+  if (analyser && micSrc) {
+    const d = new Uint8Array(analyser.fftSize); analyser.getByteTimeDomainData(d);
+    let sum = 0; for (const x of d) { const v = (x - 128) / 128; sum += v * v; }
+    $("micMeter").style.width = Math.min(100, Math.sqrt(sum / d.length) * 300 * (S.micVol / 100)) + "%";
+  } else $("micMeter").style.width = "0";
+  requestAnimationFrame(meter);
+}
+async function start() {
+  if (running) return;
+  showErr("startErr", "");
+  if (!window.AudioContext) return showErr("startErr", "This browser doesn't support Web Audio. Use Chrome or Edge.");
+  $("startBtn").querySelector("span").textContent = "Starting…";
+  try {
+    try { (await navigator.mediaDevices.getUserMedia({audio: true})).getTracks().forEach(t => t.stop()); } catch (e) {}
+    ctxOut = new AudioContext({latencyHint: "interactive"});
+    ctxMon = new AudioContext({latencyHint: "interactive"});
+    outGain = ctxOut.createGain(); outGain.connect(ctxOut.destination);
+    micGain = ctxOut.createGain(); micGain.connect(ctxOut.destination);
+    micMute = ctxOut.createGain(); micMute.connect(micGain);
+    loadFxWorklet().then(buildFx);
+    micDelay = ctxOut.createDelay(3.5); micDelay.connect(micMute); applyBleepDelay();
+    analyser = ctxOut.createAnalyser(); analyser.fftSize = 1024;
+    monGain = ctxMon.createGain(); monGain.connect(ctxMon.destination);
+    running = true;
+    await listDevices();
+    await applySink(ctxOut, S.out); await applySink(ctxMon, S.mon);
+    await applyMic();
+    await applyCapture();
+    if (S.hearMe) setHearMe(true);
+    preload();
+    $("startCard").classList.add("running", "done");
+    $("startBtn").innerHTML = icon("check") + "<span>Engine running</span>";
+    setConn(true, "Live");
+    report();
+  } catch (e) {
+    running = false; $("startBtn").innerHTML = icon("play") + "<span>Start engine</span>"; showErr("startErr", "Couldn't start: " + e.message);
+  }
+}
+function beep() {
+  if (!running) return showErr("routeErr", "Start the engine first.");
+  const targets = [[ctxOut, outGain]]; if (monitorOn()) targets.push([ctxMon, monGain]);
+  for (const [c, g] of targets) {
+    const o = c.createOscillator(), v = c.createGain();
+    o.frequency.value = 880; v.gain.setValueAtTime(0.3, c.currentTime); v.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.4);
+    o.connect(v).connect(g); o.start(); o.stop(c.currentTime + 0.4);
+  }
+}
+
+
+// ---------- Clip that: rolling recorder ----------
+function setSettings(st) {
+  if (!st || !st.clipSeconds) return;
+  swearFilter = !!st.swearFilter; bleepDelay = st.bleepDelay ?? 1; extraWords = st.swearWords || [];
+  bleepSound = st.bleepSound || "beep"; bleepLead = st.bleepLead ?? 30;
+  const fxChanged = (st.voiceFx || "normal") !== voiceFx || (st.voicePitch ?? 0) !== voicePitch || (st.voiceMix ?? 100) !== voiceMix;
+  voiceFx = st.voiceFx || "normal"; voicePitch = st.voicePitch ?? 0; voiceMix = st.voiceMix ?? 100;
+  voiceCommands = !!st.voiceCommands; autoLevel = st.autoLevel !== false;
+  fxUi(); if (fxChanged) buildFx();
+  $("cmdOn").checked = voiceCommands; $("autoLevel").checked = autoLevel;
+  $("soundSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.s === bleepSound));
+  speedUi();
+  $("bleepLead").value = bleepLead; $("bleepLeadTxt").textContent = bleepLead + "%"; renderStats();
+  $("bleepOn").checked = swearFilter; $("bleepBox").classList.toggle("off", !swearFilter);
+  $("bleepDelay").value = bleepDelay; $("bleepDelayTxt").textContent = bleepDelay.toFixed(1) + "s";
+  renderWords();
+  applyBleepDelay(); updateBleeper();
+  const changed = st.clipSeconds !== clipSeconds;
+  clipSeconds = st.clipSeconds; $("clipLen").textContent = clipSeconds;
+  if (changed && ring) resizeRing();
+}
+// Recorder memory = just enough for the clip length (16-bit): 10 s ≈ 2 MB.
+const ringSeconds = () => Math.max(4, clipSeconds + 1);
+function makeRing(sr, old) {
+  const size = Math.floor(sr * ringSeconds()), r = {sr, size, w: 0, filled: 0, bufs: [new Int16Array(size), new Int16Array(size)]};
+  if (old && old.filled) {  // carry over what we can
+    const keep = Math.min(old.filled, size), chs = ringRead(keep / old.sr, old);
+    r.bufs.forEach((b, c) => { for (let i = 0; i < keep; i++) b[i] = chs[c][i] * 32767; }); r.w = keep % size; r.filled = keep;
+  }
+  return r;
+}
+function resizeRing() { ring = makeRing(ring.sr, ring); }
+const TAP = `class Tap extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}
+process(inp){const c=inp[0];if(c&&c.length){this.b.push(c.map(a=>a.slice(0)));this.n+=c[0].length;
+if(this.n>=2048){const ch=this.b[0].length,out=[];for(let k=0;k<ch;k++){const o=new Float32Array(this.n);let p=0;for(const f of this.b){o.set(f[k]||f[0],p);p+=f[0].length}out.push(o)}
+this.port.postMessage(out,out.map(o=>o.buffer));this.b=[];this.n=0}}return true}}registerProcessor('tap',Tap)`;
+function ringWrite(chs) {
+  if (!ring) return;
+  const n = chs[0].length;
+  for (let c = 0; c < 2; c++) {
+    const src = chs[c] || chs[0], buf = ring.bufs[c];
+    let w = ring.w;
+    for (let i = 0; i < n; i++) { const v = src[i]; buf[w] = v >= 1 ? 32767 : v <= -1 ? -32767 : v * 32767; if (++w === ring.size) w = 0; }
+  }
+  ring.w = (ring.w + n) % ring.size; ring.filled = Math.min(ring.size, ring.filled + n);
+}
+function ringRead(sec, rg = ring) {
+  const n = Math.min(rg.filled, Math.floor(sec * rg.sr)), start = (rg.w - n + rg.size) % rg.size;
+  return rg.bufs.map(b => { const o = new Float32Array(n); for (let i = 0, j = start; i < n; i++) { o[i] = b[j] / 32767; if (++j === rg.size) j = 0; } return o; });
+}
+async function stopCapture() {
+  if (capStream) capStream.getTracks().forEach(t => t.stop());
+  if (capSrc) capSrc.disconnect();
+  if (capNode) { capNode.port.onmessage = null; capNode.disconnect(); }
+  capStream = capSrc = capNode = null; ring = null;
+}
+async function applyCapture() {
+  await stopCapture();
+  showErr("capNote", "");
+  if (!running || !S.capOn) { report(); return; }
+  try {
+    if (!ctxCap) {
+      ctxCap = new AudioContext();
+      await ctxCap.audioWorklet.addModule(URL.createObjectURL(new Blob([TAP], {type: "application/javascript"})));
+      capAnalyser = ctxCap.createAnalyser(); capAnalyser.fftSize = 1024;
+    }
+    capStream = await navigator.mediaDevices.getUserMedia({audio: {deviceId: S.cap ? {exact: S.cap} : undefined,
+      echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2}});
+    ring = makeRing(ctxCap.sampleRate);
+    capSrc = ctxCap.createMediaStreamSource(capStream);
+    capNode = new AudioWorkletNode(ctxCap, "tap", {numberOfInputs: 1, numberOfOutputs: 1, channelCount: 2, channelCountMode: "explicit"});
+    capNode.port.onmessage = e => ringWrite(e.data);
+    const mute = ctxCap.createGain(); mute.gain.value = 0;
+    capSrc.connect(capNode).connect(mute).connect(ctxCap.destination);
+    capSrc.connect(capAnalyser);
+    const lbl = capStream.getAudioTracks()[0]?.label || "";
+    if (/^cable output/i.test(lbl)) showErr("capNote", "Heads up: 'CABLE Output' only has your own mic and soundboard, not the game. Pick Stereo Mix to capture what you hear.");
+    else if (!/stereo mix|what u hear|wave out|loopback|cable-?[ab]|voicemeeter/i.test(lbl)) showErr("capNote", "This looks like a microphone, so clips will only have what it hears. Pick Stereo Mix to capture the game and Discord.");
+  } catch (e) {
+    showErr("capNote", "Couldn't open that recording device: " + e.message);
+    await stopCapture();
+  }
+  syncUi(); report();
+}
+function wavBlob(chs, sr) {
+  const n = chs[0].length, nc = chs.length, dv = new DataView(new ArrayBuffer(44 + n * nc * 2));
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); dv.setUint32(4, 36 + n * nc * 2, true); w(8, "WAVE"); w(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true);
+  dv.setUint16(22, nc, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * nc * 2, true); dv.setUint16(32, nc * 2, true); dv.setUint16(34, 16, true);
+  w(36, "data"); dv.setUint32(40, n * nc * 2, true);
+  let p = 44;
+  for (let i = 0; i < n; i++) for (let c = 0; c < nc; c++) { const v = Math.max(-1, Math.min(1, chs[c][i])); dv.setInt16(p, v < 0 ? v * 0x8000 : v * 0x7fff, true); p += 2; }
+  return new Blob([dv], {type: "audio/wav"});
+}
+async function makeClip({req, seconds}) {
+  const fail = msg => fetch("/api/clip-error", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({req, error: msg})}).catch(() => {});
+  if (!running) return fail("Start the engine on your PC first.");
+  if (!capNode || !ring) return fail("Clip that is off on the PC.");
+  if (ring.filled < ring.sr * 0.3) return fail("Nothing recorded yet. Give it a second and try again.");
+  let chs = ringRead(seconds || clipSeconds);
+  // mono if both sides are the same (halves the size)
+  let same = true; for (let i = 0; i < chs[0].length; i += 97) if (Math.abs(chs[0][i] - chs[1][i]) > 1e-4) { same = false; break; }
+  if (same) chs = [chs[0]];
+  let peak = 0; for (const c of chs) for (let i = 0; i < c.length; i += 7) peak = Math.max(peak, Math.abs(c[i]));
+  if (peak < 0.0008) return fail("The clip was silent. Check 'Record from' in the engine (pick Stereo Mix).");
+  try {
+    const dur = chs[0].length / ring.sr;
+    const r = await fetch("/api/clip-upload?req=" + encodeURIComponent(req), {method: "POST", body: wavBlob(chs, ring.sr),
+      headers: {"Content-Type": "audio/wav", "X-Duration": dur.toFixed(2)}});
+    if (!r.ok) throw new Error("upload failed");
+  } catch (e) { fail("Couldn't send the clip: " + e.message); }
+}
+function capMeter(now) {
+  if (calm() || now - capT < 50) return requestAnimationFrame(capMeter);
+  capT = now;
+  if (capAnalyser && capSrc) {
+    const d = new Uint8Array(capAnalyser.fftSize); capAnalyser.getByteTimeDomainData(d);
+    let sum = 0; for (const x of d) { const v = (x - 128) / 128; sum += v * v; }
+    $("capMeter").style.width = Math.min(100, Math.sqrt(sum / d.length) * 300) + "%";
+  } else $("capMeter").style.width = "0";
+  requestAnimationFrame(capMeter);
+}
+
+$("openFolder").onclick = () => fetch("/api/open-folder", {method: "POST", body: "{}"}).catch(() => {});
+$("backupBtn").onclick = () => { const a = document.createElement("a"); a.href = "/api/backup?scope=all"; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); };
+fetch("/api/where", {method: "POST", body: "{}"}).then(r => r.json()).then(d => $("sndPath").textContent = d.root).catch(() => {});
+function setBoard(show) {
+  try { localStorage.setItem("sb-board", show ? "1" : "0"); } catch (e) {}
+  const f = $("board");
+  f.hidden = !show; $("boardOff").hidden = show; $("hideBoard").hidden = !show;
+  if (show && !f.getAttribute("src")) f.src = "/";
+  if (!show) f.removeAttribute("src");   // fully unloads the board page
+}
+$("showBoard").onclick = () => setBoard(true);
+$("hideBoard").onclick = () => setBoard(false);
+setBoard((() => { try { return localStorage.getItem("sb-board") === "1"; } catch (e) { return false; } })());
+$("startBtn").onclick = start;
+$("capOn").onchange = e => { S.capOn = e.target.checked; persist(); syncUi(); applyCapture(); };
+$("capSel").onchange = e => { S.cap = e.target.value; persist(); applyCapture(); };
+$("testBtn").onclick = beep;
+$("stopBtn").onclick = () => stop();
+$("outSel").onchange = async e => { S.out = e.target.value; persist(); showErr("routeErr", ""); if (running) { await applySink(ctxOut, S.out); applyVolumes(); } syncUi(); report(); };
+$("monSel").onchange = async e => { S.mon = e.target.value; persist(); if (running) await applySink(ctxMon, S.mon); };
+$("micSel").onchange = e => { S.mic = e.target.value; persist(); if (running) applyMic(); };
+$("micOn").onchange = e => { S.micOn = e.target.checked; persist(); syncUi(); if (running) applyMic(); };
+$("monOn").onchange = e => { S.monOn = e.target.checked; persist(); syncUi(); applyVolumes(); };
+for (const k of ["send", "mic", "mon"]) $(k + "Vol").oninput = e => { S[k + "Vol"] = +e.target.value; persist(); syncUi(); applyVolumes(); };
+addEventListener("keydown", e => { if (e.key === "Escape") stop(); });
+if (navigator.mediaDevices) navigator.mediaDevices.ondevicechange = () => { if (running) listDevices(); };
+addEventListener("beforeunload", e => { if (running) { e.preventDefault(); e.returnValue = ""; } });
+
+// ---------- shared look with the phone app ----------
+const ICONS = {
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/>',
+  down:'<path d="M12 4v14M6 12l6 6 6-6"/>', up:'<path d="M12 20V6M6 12l6-6 6 6"/>',
+  flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 2 2 2 2s-.5-4 1-7z"/>',
+  mask:'<path d="M3 8c3-1 6-1 9 1 3-2 6-2 9-1 0 6-3 9-6 9-1.5 0-2-1-3-2-1 1-1.5 2-3 2-3 0-6-3-6-9z"/><path d="M7.5 11.5h2M14.5 11.5h2"/>',
+  balloon:'<ellipse cx="12" cy="9" rx="6" ry="6.5"/><path d="M12 15.5l-1 1.5h2zM12 17c0 2-2 2-2 4"/>',
+  bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5M9.5 13h.01M14.5 13h.01M9.5 16h5M3 12v3M21 12v3"/><circle cx="12" cy="4" r="1"/>',
+  alien:'<path d="M12 3c-4.5 0-7.5 3-7.5 7 0 5 4.5 10 7.5 11 3-1 7.5-6 7.5-11 0-4-3-7-7.5-7z"/><path d="M7.5 11.5c1.5 0 3 .8 3 2.5-1.8 0-3-1-3-2.5zM16.5 11.5c-1.5 0-3 .8-3 2.5 1.8 0 3-1 3-2.5z"/>',
+  radio:'<rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M7 8l10-4"/><circle cx="15.5" cy="14" r="2.5"/><path d="M6.5 12.5h4M6.5 15.5h4"/>',
+  mega:'<path d="M3 10v4h3l9 5V5L6 10z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
+  mountain:'<path d="M3 19l6.5-11 4 6.5 2-3L21 19z"/>',
+  ghost:'<path d="M5 20V10a7 7 0 0 1 14 0v10l-2.3-1.6L14.3 20 12 18.4 9.7 20l-2.4-1.6z"/><path d="M9.5 10.5h.01M14.5 10.5h.01"/>',
+  drop:'<path d="M12 3.5c3 4 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 3-6.5 6-10.5z"/>',
+  voice:'<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/><path d="M19 3l.7 1.6L21.3 5.3l-1.6.7L19 7.6l-.7-1.6L16.7 5.3l1.6-.7z" fill="currentColor"/>',
+  play:'<path d="M7.5 5l11 7-11 7z" fill="currentColor"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',
+  bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  stop:'<rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" stroke="none"/>',
+  folder:'<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>',
+  download:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>', phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  eyeOff:'<path d="M3 3l18 18M10.6 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  refresh:'<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  contrast:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>',
+};
+const icon = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+document.querySelectorAll("[data-ic]").forEach(el => { el.outerHTML = icon(el.dataset.ic); });
+const LOGO = {
+  W: ["██╗    ██╗", "██║    ██║", "██║ █╗ ██║", "██║███╗██║", "╚███╔███╔╝", " ╚══╝╚══╝ "],
+  I: ["██╗", "██║", "██║", "██║", "██║", "╚═╝"],
+  N: ["███╗   ██╗", "████╗  ██║", "██╔██╗ ██║", "██║╚██╗██║", "██║ ╚████║", "╚═╝  ╚═══╝"],
+  D: ["██████╗ ", "██╔══██╗", "██║  ██║", "██║  ██║", "██████╔╝", "╚═════╝ "],
+  U: ["██╗   ██╗", "██║   ██║", "██║   ██║", "██║   ██║", "╚██████╔╝", " ╚═════╝ "],
+  P: ["██████╗ ", "██╔══██╗", "██████╔╝", "██╔═══╝ ", "██║     ", "╚═╝     "],
+  "-": ["      ", "      ", "█████╗", "╚════╝", "      ", "      "],
+  B: ["██████╗ ", "██╔══██╗", "██████╔╝", "██╔══██╗", "██████╔╝", "╚═════╝ "],
+  O: [" ██████╗ ", "██╔═══██╗", "██║   ██║", "██║   ██║", "╚██████╔╝", " ╚═════╝ "],
+  A: [" █████╗ ", "██╔══██╗", "███████║", "██╔══██║", "██║  ██║", "╚═╝  ╚═╝"],
+  R: ["██████╗ ", "██╔══██╗", "██████╔╝", "██╔══██╗", "██║  ██║", "╚═╝  ╚═╝"],
+};
+function drawLogo(word) {
+  const rows = [0, 1, 2, 3, 4, 5].map(r => [...word].map(c => LOGO[c][r]).join(""));
+  const cols = Math.max(...rows.map(r => [...r].length)), cw = 10, ch = 20, o = 2.3, oy = 2.6;
+  let blocks = "", lines = "";
+  rows.forEach((row, y) => [...row].forEach((c, x) => {
+    const X = x * cw, Y = y * ch, cx = X + cw / 2, cy = Y + ch / 2;
+    if (c === "█") { blocks += `M${X - .35} ${Y - .35}h${cw + .7}v${ch + .7}h${-(cw + .7)}z`; return; }
+    if (c === "═") { lines += `M${X} ${cy - oy}H${X + cw}M${X} ${cy + oy}H${X + cw}`; return; }
+    if (c === "║") { lines += `M${cx - o} ${Y}V${Y + ch}M${cx + o} ${Y}V${Y + ch}`; return; }
+    const corner = {"╔": [1, 1], "╗": [-1, 1], "╚": [1, -1], "╝": [-1, -1]}[c];
+    if (corner) {
+      const [sx, sy] = corner, ex = sx > 0 ? X + cw : X, ey = sy > 0 ? Y + ch : Y;
+      lines += `M${cx - sx * o} ${cy - sy * oy}H${ex}M${cx - sx * o} ${cy - sy * oy}V${ey}`;  // outer
+      lines += `M${cx + sx * o} ${cy + sy * oy}H${ex}M${cx + sx * o} ${cy + sy * oy}V${ey}`;  // inner
+    }
+  }));
+  const W = cols * cw, H = 6 * ch;
+  const svgLogo = `<svg viewBox="-2 -2 ${W + 4} ${H + 4}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${W * 1.6}" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".2" stop-color="#b65cf0"/><stop offset=".4" stop-color="#ff4fd8"/><stop offset=".6" stop-color="#9664ff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${W * 1.6} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs><path d="${blocks}" fill="url(#lgrad)"/><path d="${lines}" fill="none" stroke="url(#lgrad)" stroke-width="1.6" stroke-opacity=".75" stroke-linecap="square"/></svg>`;
+  $("asciiLogo").innerHTML = svgLogo; $("bigLogo").innerHTML = svgLogo;
+  // equaliser bars, like the line under the logo in the PC window
+  const bars = "▁▂▃▅▆▇█▇▆▅▃▂▁▂▄▆█▆▄▂▁▃▅▇▅▃▁", lv = {"▁": 1, "▂": 2, "▃": 3, "▄": 4, "▅": 5, "▆": 6, "▇": 7, "█": 8};
+  const n = 56, bw = 4, gap = 2, EW = n * (bw + gap);
+  let eq = "";
+  for (let i = 0; i < n; i++) { const h = lv[bars[i % bars.length]] * 1.75; eq += `<rect x="${i * (bw + gap)}" y="${15 - h}" width="${bw}" height="${h}" rx="1" style="animation-delay:-${((i * 0.37) % 1.6).toFixed(2)}s"/>`; }
+  $("eqLine").innerHTML = `<svg viewBox="0 0 ${EW} 15" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="egrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${EW * 1.6}" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".2" stop-color="#b65cf0"/><stop offset=".4" stop-color="#ff4fd8"/><stop offset=".6" stop-color="#9664ff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${EW * 1.6} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs><g fill="url(#egrad)">${eq}</g></svg>`;
+}
+
+drawLogo("WINDUP-BOARD");
+// theme: Auto / Light / Dark, shared with the board (same setting as the phone app's on this PC)
+const mq = matchMedia("(prefers-color-scheme: light)");
+const themeMode = () => { try { return localStorage.getItem("sb-theme") || "auto"; } catch (e) { return "auto"; } };
+function applyTheme() {
+  const m = themeMode(); document.documentElement.dataset.theme = (m === "light" || (m === "auto" && mq.matches)) ? "light" : "dark";
+  $("themeSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === m));
+}
+$("themeSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; try { localStorage.setItem("sb-theme", b.dataset.t); } catch (err) {} applyTheme(); };
+mq.addEventListener ? mq.addEventListener("change", applyTheme) : mq.addListener(applyTheme);
+addEventListener("storage", e => { if (e.key === "sb-theme") applyTheme(); });
+applyTheme();
+
+// ---------- Swear bleeper ----------
+// Chrome's speech recogniser listens to your mic. Your outgoing voice is delayed by `bleepDelay`,
+// so when a swear is recognised we can mute that stretch of delayed voice and beep over it.
+const wordRules = () => extraWords.map(w => w.endsWith("*") ? [w.slice(0, -1), true] : [w, false]);
+const isSwear = raw => {
+  if (raw.includes("*")) return true;               // Chrome masks swears like f***
+  const w = raw.toLowerCase().replace(/[^a-z0-9']/g, "").replace(/'s$/, "");
+  if (w.length < 2) return false;
+  return wordRules().some(([x, pre]) => pre ? w.startsWith(x) : w === x);
+};
+function renderWords() {
+  const box = $("wordChips"); if (!box) return;
+  box.innerHTML = extraWords.map(w => `<button class="chip" data-w="${w.replace(/"/g, "")}">${w.replace(/</g, "&lt;")}<span class="x">✕</span></button>`).join("");
+  $("wordCount").textContent = "(" + extraWords.length + ")";
+}
+function saveWords(list) { extraWords = list; renderWords(); postSettings({swearWords: list}); }
+// Voice level history (from an AudioWorklet, so it keeps working when this tab is in the background).
+// Used to guess where the swear word starts and ends, so the start is heard and the rest is bleeped.
+const env = []; let envNode = null;
+async function startEnvelope() {
+  if (envNode || !ctxOut || !micSrc) { if (envNode && micSrc) { try { micSrc.connect(envNode); } catch (e) {} } return; }
+  const code = `class Env extends AudioWorkletProcessor{constructor(){super();this.s=0;this.n=0}process(i){const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++)this.s+=c[k]*c[k];this.n+=c.length;if(this.n>=480){this.port.postMessage([currentTime,Math.sqrt(this.s/this.n)]);this.s=0;this.n=0}}return true}}registerProcessor("env",Env);`;
+  try {
+    await ctxOut.audioWorklet.addModule(URL.createObjectURL(new Blob([code], {type: "application/javascript"})));
+    envNode = new AudioWorkletNode(ctxOut, "env");
+    const sink = ctxOut.createGain(); sink.gain.value = 0; envNode.connect(sink).connect(ctxOut.destination);
+    envNode.port.onmessage = e => { env.push(e.data); if (env.length > 400) env.splice(0, env.length - 400); };
+    micSrc.connect(envNode);
+  } catch (e) { envNode = null; }
+}
+function wordWindow(T) {
+  // returns [start, end] of the most recent spoken word before T (real time, ctxOut clock), or null
+  const recent = env.filter(([t]) => t > T - 2.5 && t <= T);
+  if (recent.length < 20) return null;
+  const sorted = recent.map(x => x[1]).sort((a, b) => a - b);
+  const floor = sorted[Math.floor(sorted.length * 0.15)];
+  const thr = Math.max(0.012, floor * 3);
+  let end = -1;
+  for (let k = recent.length - 1; k >= 0; k--) if (recent[k][1] > thr && recent[k][0] > T - 1.4) { end = k; break; }
+  if (end < 0) return null;
+  let start = end, quiet = 0;
+  for (let k = end; k >= 0; k--) {
+    if (recent[k][1] > thr) { start = k; quiet = 0; } else if (++quiet >= 4) break;   // ~40 ms gap = word boundary
+    if (recent[end][0] - recent[k][0] > 0.9) break;                                   // swear words are short
+  }
+  return [recent[start][0], recent[end][0] + 0.01];
+}
+let rec = null, recOn = false, recErr = "", seen = new Set(), muteUntil = 0, hitTimer = 0, recRestart = 0;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function bleepStatus() {
+  if (!swearFilter) return "off";
+  if (!running || !micSrc) return "waiting";
+  return recOn ? "on" : (recErr ? "error" : "starting");
+}
+function applyBleepDelay() {
+  if (!micDelay) return;
+  const d = (swearFilter && SR) ? bleepDelay : 0;   // 0 when the bleeper is off: no lag at all
+  micDelay.delayTime.setTargetAtTime(d, ctxOut.currentTime, 0.05);
+}
+function bleepState() {
+  const el = $("bleepState"), st = bleepStatus();
+  const txt = {off: "Off", waiting: "Waiting for the engine and your mic", starting: "Starting to listen…", on: "Listening for swears", error: "Not listening (see below)"}[st];
+  el.className = "bleepstate" + (st === "on" ? " on" : "") + (performance.now() < hitTimer ? " hit" : "");
+  el.innerHTML = "<i></i><span></span>"; el.querySelector("span").textContent = txt;
+}
+function updateBleeper() {
+  const want = (swearFilter || voiceCommands) && running && !!micSrc;
+  if (!SR) { recErr = "This browser can't do speech recognition. Use Google Chrome for the bleeper and voice commands."; showErr("bleepErr", swearFilter ? recErr : ""); }
+  if (want && SR && !rec) startRec();
+  if (!want && rec) { const r = rec; rec = null; recOn = false; try { r.abort(); } catch (e) {} }
+  if (!swearFilter && !voiceCommands) { recErr = ""; showErr("bleepErr", ""); }
+  applyBleepDelay(); bleepState(); report();
+}
+function startRec() {
+  const r = new SR(); rec = r;
+  r.lang = "en-GB"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  r.onstart = () => { recOn = true; recErr = ""; showErr("bleepErr", ""); bleepState(); report(); };
+  r.onresult = e => {
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const words = e.results[i][0].transcript.trim().split(/\s+/);
+      if (swearFilter) words.forEach((w, j) => {
+        const key = i + ":" + j + ":" + w.toLowerCase();
+        if (!seen.has(key) && isSwear(w)) { seen.add(key); bleep(0, w); }
+      });
+      if (voiceCommands) heard(e.results[i][0].transcript, e.results[i].isFinal, i);
+    }
+    if (seen.size > 2000) seen.clear();
+  };
+  r.onerror = e => {
+    if (e.error === "no-speech" || e.error === "aborted") return;
+    recErr = e.error === "not-allowed" ? "Chrome blocked the microphone for speech. Allow the mic for localhost and turn the bleeper off and on."
+      : e.error === "network" ? "Speech recognition needs an internet connection (Chrome uses Google to hear the words)."
+      : "Speech recognition stopped (" + e.error + ").";
+    showErr("bleepErr", recErr); bleepState(); report();
+  };
+  r.onend = () => {
+    recOn = false; seen.clear();
+    if (rec === r && (swearFilter || voiceCommands) && running) {  // Chrome stops every so often: keep it going
+      const wait = recErr ? 3000 : 150; clearTimeout(recRestart);
+      recRestart = setTimeout(() => { if (rec === r) { try { r.start(); } catch (err) { rec = null; updateBleeper(); } } }, wait);
+    }
+    bleepState(); report();
+  };
+  const track = micStream && micStream.getAudioTracks()[0];
+  try { track ? r.start(track) : r.start(); } catch (e) { try { r.start(); } catch (e2) { recErr = "Couldn't start speech recognition: " + e2.message; } }
+}
+function speedUi() {
+  $("speedSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", Math.abs(+b.dataset.d - bleepDelay) < 0.05));
+  $("speedTxt").textContent = bleepDelay === 0 ? "No voice delay at all. The bleep comes in as soon as Chrome hears the swear, so the start gets out and short swears can slip through."
+    : bleepDelay < 0.9 ? "Barely noticeable delay. Catches most swears, but Chrome is sometimes slower than this."
+    : bleepDelay < 1.3 ? "Small delay on your voice. Catches nearly every swear in time."
+    : "Your voice is noticeably late, but almost nothing gets through.";
+}
+function setDelay(d) { bleepDelay = d; $("bleepDelay").value = d; $("bleepDelayTxt").textContent = d.toFixed(1) + "s"; applyBleepDelay(); speedUi(); postSettings({bleepDelay: d}); renderStats(); }
+function renderStats() {
+  const el = $("bleepStats"); if (!el) return;
+  if (!stats.caught && !stats.late) { el.innerHTML = "No swears caught yet this session."; return; }
+  const avg = stats.lat.length ? stats.lat.reduce((a, b) => a + b, 0) / stats.lat.length : 0;
+  const need = Math.min(3, Math.ceil((avg + 0.35) * 10) / 10);
+  let h = `<b>${stats.caught}</b> bleeped on time · <b>${stats.late}</b> too late`;
+  if (avg) h += `<br>Chrome takes about <b>${avg.toFixed(2)}s</b> to hear a word.`;
+  if (avg && bleepDelay > 0 && Math.abs(need - bleepDelay) >= 0.2) h += ` A voice delay of <b>${need.toFixed(1)}s</b> would suit you.<br><button id="useDelay" data-d="${need}">Use ${need.toFixed(1)}s</button>`;
+  el.innerHTML = h;
+  const b = $("useDelay"); if (b) b.onclick = () => setDelay(+b.dataset.d);
+}
+// the cover sound, played from a to b (ctx time)
+function cover(c, dest, vol, a, b) {
+  if (bleepSound === "silence") return;
+  const g = c.createGain(); g.connect(dest);
+  g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(vol, a + 0.01);
+  g.gain.setValueAtTime(vol, b); g.gain.linearRampToValueAtTime(0, b + 0.03);
+  const osc = (type, f) => { const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, a); o.start(a); o.stop(b + 0.05); return o; };
+  if (bleepSound === "beep") osc("sine", 1000).connect(g);
+  else if (bleepSound === "horn") { const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1800; f.connect(g); osc("sawtooth", 349).connect(f); osc("sawtooth", 440).connect(f); }
+  else { // quack: nasal buzz, pitch drops on each "quack"
+    const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1150; f.Q.value = 3; f.connect(g);
+    const o = osc("sawtooth", 260), q = Math.max(1, Math.round((b - a) / 0.22));
+    for (let k = 0; k < q; k++) { const t0 = a + k * (b - a) / q; o.frequency.setValueAtTime(300, t0); o.frequency.exponentialRampToValueAtTime(190, t0 + (b - a) / q * 0.9); }
+    o.connect(f);
+  }
+}
+function bleep(len, word) {
+  if (!running) return;
+  const t = ctxOut.currentTime;
+  const D = (swearFilter && SR) ? bleepDelay : 0;
+  let from, end, late = false;
+  const win = !len && D ? wordWindow(t) : null;
+  if (len) { from = t; end = t + len; }
+  else if (win) {
+    stats.lat.push(t - win[1]); if (stats.lat.length > 20) stats.lat.shift();
+    // the word comes out of the delayed voice at win + D: let the first bit through, bleep the rest
+    const wlen = Math.max(0.22, win[1] - win[0]);
+    const lead = wlen * bleepLead / 100;
+    from = Math.max(t, win[0] + D + lead); end = win[1] + D + 0.08;
+    if (end < t + 0.12) { late = true; end = t + 0.25; }     // already went out: cover what's left
+    end = Math.max(end, from + 0.18);
+  } else { from = t + Math.max(0, D - 0.75); end = t + Math.max(0.4, D + 0.15); }   // Instant mode or no level data
+  from = Math.max(from, muteUntil); end = Math.max(end, from);
+  if (end - from < 0.05) return;
+  micMute.gain.cancelScheduledValues(t);
+  micMute.gain.setValueAtTime(muteUntil > t ? 0 : 1, t);
+  micMute.gain.setValueAtTime(muteUntil > t ? 0 : 1, from); micMute.gain.linearRampToValueAtTime(0, from + 0.01);
+  micMute.gain.setValueAtTime(0, end); micMute.gain.linearRampToValueAtTime(1, end + 0.03);
+  cover(ctxOut, micGain, 0.35, from, end);
+  if (monitorOn()) { const m = ctxMon.currentTime + (from - t); cover(ctxMon, monGain, 0.15, m, m + (end - from)); }
+  muteUntil = end; hitTimer = performance.now() + (end - t) * 1000; bleepState();
+  setTimeout(bleepState, (end - t) * 1000 + 50);
+  if (!len) {
+    late ? stats.late++ : stats.caught++; renderStats();
+    fetch("/api/bleeped", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({word: word || "", late})}).catch(() => {});
+  }
+}
+const postSettings = body => fetch("/api/settings", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}).catch(() => {});
+$("bleepOn").onchange = e => { swearFilter = e.target.checked; setSettings({clipSeconds, swearFilter, bleepDelay, swearWords: extraWords}); postSettings({swearFilter}); };
+let delayT;
+$("bleepDelay").oninput = e => { bleepDelay = +e.target.value; $("bleepDelayTxt").textContent = bleepDelay.toFixed(1) + "s"; applyBleepDelay(); speedUi(); clearTimeout(delayT); delayT = setTimeout(() => postSettings({bleepDelay}), 300); };
+$("speedSeg").onclick = e => { const b = e.target.closest("button"); if (b) setDelay(+b.dataset.d); };
+$("wordChips").onclick = e => { const c = e.target.closest(".chip"); if (c) saveWords(extraWords.filter(w => w !== c.dataset.w)); };
+function addWord() {
+  const raw = $("wordAdd").value.trim().toLowerCase(); if (!raw) return;
+  const add = raw.split(/[,\s]+/).map(w => { const star = w.endsWith("*"); w = w.replace(/[^a-z0-9']/g, ""); return w.length >= 2 ? w + (star ? "*" : "") : ""; }).filter(Boolean);
+  $("wordAdd").value = ""; saveWords([...new Set([...extraWords, ...add])].sort());
+}
+$("wordAddBtn").onclick = addWord;
+$("wordAdd").onkeydown = e => { if (e.key === "Enter") addWord(); };
+$("wordReset").onclick = () => postSettings({resetSwearWords: true});
+$("bleepTest").onclick = () => running ? bleep(0.6) : showErr("bleepErr", "Start the engine first.");
+$("soundSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; bleepSound = b.dataset.s; $("soundSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); postSettings({bleepSound}); if (running) bleep(0.5); };
+let leadT;
+$("bleepLead").oninput = e => { bleepLead = +e.target.value; $("bleepLeadTxt").textContent = bleepLead + "%"; clearTimeout(leadT); leadT = setTimeout(() => postSettings({bleepLead}), 300); };
+
+// ---------- Smart volume ----------
+// Loudness is measured once per decoded sound (sampling every 16th value, so it's cheap) and cached.
+const levels = new WeakMap();
+function levelOf(buf) {
+  if (!buf) return 1;
+  let g = levels.get(buf);
+  if (g) return g;
+  const d = buf.getChannelData(0), n = Math.min(d.length, buf.sampleRate * 8);
+  let sum = 0, cnt = 0, peak = 0;
+  for (let i = 0; i < n; i += 16) { const x = Math.abs(d[i]); if (x > peak) peak = x; if (x > 0.004) { sum += x * x; cnt++; } }
+  const rms = cnt ? Math.sqrt(sum / cnt) : 0.1;
+  g = Math.max(0.3, Math.min(2.5, 0.16 / rms, 0.98 / Math.max(peak, 0.01)));   // never push it into clipping
+  levels.set(buf, g);
+  return g;
+}
+
+// ---------- Voice changer ----------
+// Mic -> delay (bleeper) -> mute (bleeper) -> [effect chain] -> mic volume -> cable.
+// "Normal" with no pitch is a straight wire, so it costs nothing.
+const FX = {
+  normal:    {name: "Normal",     ic: "mic"},
+  deep:      {name: "Deep",       ic: "down",    pitch: -4, low: 4},
+  demon:     {name: "Demon",      ic: "flame",   pitch: -9, drive: 18, lp: 3200, verb: 0.25, sub: true},
+  villain:   {name: "Villain",    ic: "mask",    pitch: -6, lp: 4200, drive: 6, verb: 0.15},
+  chipmunk:  {name: "Chipmunk",   ic: "up",      pitch: 8, hp: 220, win: 768},
+  helium:    {name: "Helium",     ic: "balloon", pitch: 4, hp: 180, win: 768},
+  robot:     {name: "Robot",      ic: "bot",     ring: 55, comb: 0.012, drive: 4},
+  alien:     {name: "Alien",      ic: "alien",   pitch: 3, ring: 420, wobble: 6, verb: 0.2},
+  radio:     {name: "Radio",      ic: "radio",   band: [350, 2800], drive: 10, noise: 0.012},
+  megaphone: {name: "Megaphone",  ic: "mega",    band: [600, 3600], drive: 30},
+  cave:      {name: "Cave",       ic: "mountain", verb: 0.55, echo: 0.28},
+  ghost:     {name: "Ghost",      ic: "ghost",   pitch: -2, verb: 0.6, trem: 5, hp: 300},
+  underwater:{name: "Underwater", ic: "drop",    lp: 650, wobble: 3, verb: 0.3},
+  telephone: {name: "Phone call", ic: "phone",   band: [450, 3000], drive: 3},
+};
+let fxNodes = [], fxReady = null, verbBuf = null, hearDest = null, hearSrc = null;
+function loadFxWorklet() {
+  if (fxReady) return fxReady;
+  // Two-tap delay-line pitch shifter: cheap enough to run all game long.
+  const code = `class Pitch extends AudioWorkletProcessor{
+    static get parameterDescriptors(){return [{name:"ratio",defaultValue:1,minValue:.25,maxValue:4}]}
+    constructor(o){super();this.N=(o.processorOptions&&o.processorOptions.win)||1536;this.size=8192;this.b=new Float32Array(this.size);this.w=0;this.p=0}
+    rd(x){x=((x%this.size)+this.size)%this.size;const i=x|0,f=x-i;return this.b[i]+(this.b[(i+1)%this.size]-this.b[i])*f}
+    process(ins,outs,pr){const inp=ins[0]&&ins[0][0],o=outs[0];if(!o||!o[0])return true;const r=pr.ratio[0],N=this.N,out=o[0];
+      for(let i=0;i<out.length;i++){this.b[this.w]=inp?inp[i]:0;this.p+=(1-r)/N;if(this.p>=1)this.p-=1;else if(this.p<0)this.p+=1;
+        const q=(this.p+.5)%1;out[i]=(this.rd(this.w-this.p*N-1)*Math.sin(Math.PI*this.p)+this.rd(this.w-q*N-1)*Math.sin(Math.PI*q))*.72;this.w=(this.w+1)%this.size}
+      for(let c=1;c<o.length;c++)o[c].set(out);return true}}
+  registerProcessor("pitch",Pitch);`;
+  fxReady = ctxOut.audioWorklet.addModule(URL.createObjectURL(new Blob([code], {type: "application/javascript"}))).catch(() => {});
+  return fxReady;
+}
+function reverbBuffer() {
+  if (verbBuf) return verbBuf;
+  const sr = ctxOut.sampleRate, len = Math.floor(sr * 2.4);
+  verbBuf = ctxOut.createBuffer(2, len, sr);
+  for (let ch = 0; ch < 2; ch++) { const d = verbBuf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+  return verbBuf;
+}
+function shaper(amount) {
+  const ws = ctxOut.createWaveShaper(), n = 1024, curve = new Float32Array(n), k = amount;
+  for (let i = 0; i < n; i++) { const x = i * 2 / n - 1; curve[i] = (1 + k) * x / (1 + k * Math.abs(x)); }
+  ws.curve = curve; ws.oversample = "2x"; return ws;
+}
+function buildFx() {
+  if (!running || !micMute) return;
+  fxNodes.forEach(n => { try { n.disconnect(); } catch (e) {} if (n.stop) try { n.stop(); } catch (e) {} });
+  fxNodes = [];
+  try { micMute.disconnect(); } catch (e) {}
+  const c = ctxOut, p = FX[voiceFx] || FX.normal, semis = (p.pitch || 0) + voicePitch, mix = voiceMix / 100;
+  const keep = n => (fxNodes.push(n), n);
+  if (voiceFx === "normal" && !semis) { micMute.connect(micGain); return; }
+  const dry = keep(c.createGain()), wet = keep(c.createGain());
+  dry.gain.value = 1 - mix; wet.gain.value = mix;
+  micMute.connect(dry).connect(micGain);
+  let node = micMute;
+  const link = n => { node.connect(keep(n)); node = n; return n; };
+  if (semis && window.AudioWorkletNode) {
+    try { const ps = new AudioWorkletNode(c, "pitch", {processorOptions: {win: p.win || (semis < 0 ? 2048 : 1536)}}); ps.parameters.get("ratio").value = Math.pow(2, semis / 12); link(ps); } catch (e) {}
+  }
+  if (p.hp) { const f = c.createBiquadFilter(); f.type = "highpass"; f.frequency.value = p.hp; link(f); }
+  if (p.low) { const f = c.createBiquadFilter(); f.type = "lowshelf"; f.frequency.value = 220; f.gain.value = p.low; link(f); }
+  if (p.band) { const a = c.createBiquadFilter(); a.type = "highpass"; a.frequency.value = p.band[0]; a.Q.value = 0.9; link(a);
+                const b = c.createBiquadFilter(); b.type = "lowpass"; b.frequency.value = p.band[1]; b.Q.value = 0.9; link(b); }
+  if (p.ring) {   // ring modulator: multiplies the voice by a tone = metallic / alien
+    const rg = c.createGain(); rg.gain.value = 0; const osc = keep(c.createOscillator()); osc.frequency.value = p.ring; osc.connect(rg.gain); osc.start();
+    if (p.wobble) { const l = keep(c.createOscillator()), lg = keep(c.createGain()); l.frequency.value = p.wobble; lg.gain.value = p.ring * 0.35; l.connect(lg).connect(osc.frequency); l.start(); }
+    link(rg);
+  }
+  if (p.comb) { const d = keep(c.createDelay(0.1)), fb = keep(c.createGain()); d.delayTime.value = p.comb; fb.gain.value = 0.55; node.connect(d); d.connect(fb).connect(d); const sum = keep(c.createGain()); node.connect(sum); d.connect(sum); node = sum; }
+  if (p.wobble && !p.ring) {   // slow pitch wobble through a modulated short delay
+    const d = keep(c.createDelay(0.05)); d.delayTime.value = 0.012; const l = keep(c.createOscillator()), lg = keep(c.createGain());
+    l.frequency.value = p.wobble / 6; lg.gain.value = 0.004; l.connect(lg).connect(d.delayTime); l.start(); link(d);
+  }
+  if (p.drive) link(shaper(p.drive));
+  if (p.lp) { const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = p.lp; link(f); }
+  if (p.trem) { const tg = c.createGain(); tg.gain.value = 0.75; const l = keep(c.createOscillator()), lg = keep(c.createGain()); l.frequency.value = p.trem; lg.gain.value = 0.25; l.connect(lg).connect(tg.gain); l.start(); link(tg); }
+  if (p.noise) {   // a little radio hiss, only while you're talking (follows the mic level)
+    const len = c.sampleRate, nb = c.createBuffer(1, len, c.sampleRate), d = nb.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = keep(c.createBufferSource()); src.buffer = nb; src.loop = true; const ng = keep(c.createGain()); ng.gain.value = p.noise;
+    const bp = keep(c.createBiquadFilter()); bp.type = "bandpass"; bp.frequency.value = 2200; src.connect(bp).connect(ng); src.start();
+    const sum = keep(c.createGain()); node.connect(sum); ng.connect(sum); node = sum;
+  }
+  const out = keep(c.createGain()); out.gain.value = p.drive > 15 ? 0.6 : 1; link(out);
+  if (p.verb || p.echo) {
+    const sum = keep(c.createGain()); node.connect(sum);
+    if (p.verb) { const cv = keep(c.createConvolver()); cv.buffer = reverbBuffer(); const g = keep(c.createGain()); g.gain.value = p.verb; node.connect(cv); cv.connect(g).connect(sum); }
+    if (p.echo) { const d = keep(c.createDelay(1)), fb = keep(c.createGain()); d.delayTime.value = p.echo; fb.gain.value = 0.35; node.connect(d); d.connect(fb).connect(d); d.connect(sum); }
+    node = sum;
+  }
+  if (p.sub && semis) {   // demon: add a second voice an octave lower underneath
+    try { const ps2 = keep(new AudioWorkletNode(c, "pitch", {processorOptions: {win: 2048}})); ps2.parameters.get("ratio").value = Math.pow(2, (semis - 12) / 12); const g = keep(c.createGain()); g.gain.value = 0.5; micMute.connect(ps2); ps2.connect(g).connect(wet); } catch (e) {}
+  }
+  node.connect(wet).connect(micGain);
+}
+function setHearMe(on) {
+  S.hearMe = on; persist(); $("hearMe").checked = on;
+  if (!running) return;
+  if (on && !hearDest) {
+    hearDest = ctxOut.createMediaStreamDestination(); micGain.connect(hearDest);
+    hearSrc = ctxMon.createMediaStreamSource(hearDest.stream); hearSrc.connect(monGain);
+  } else if (!on && hearDest) {
+    try { micGain.disconnect(hearDest); hearSrc.disconnect(); } catch (e) {}
+    hearDest = hearSrc = null;
+  }
+}
+function fxUi() {
+  const g = $("fxGrid");
+  if (!g.children.length) g.innerHTML = Object.entries(FX).map(([k, v]) => `<button class="fx" data-fx="${k}">${icon(v.ic)}<span>${v.name}</span></button>`).join("");
+  g.querySelectorAll(".fx").forEach(b => b.classList.toggle("on", b.dataset.fx === voiceFx));
+  $("fxPitch").value = voicePitch; $("fxPitchTxt").textContent = (voicePitch > 0 ? "+" : "") + voicePitch;
+  $("fxMix").value = voiceMix; $("fxMixTxt").textContent = voiceMix + "%";
+}
+$("fxGrid").onclick = e => { const b = e.target.closest(".fx"); if (!b) return; voiceFx = b.dataset.fx; fxUi(); buildFx(); postSettings({voiceFx}); };
+let fxT;
+$("fxPitch").oninput = e => { voicePitch = +e.target.value; fxUi(); clearTimeout(fxT); fxT = setTimeout(() => { buildFx(); postSettings({voicePitch}); }, 150); };
+$("fxMix").oninput = e => { voiceMix = +e.target.value; fxUi(); clearTimeout(fxT); fxT = setTimeout(() => { buildFx(); postSettings({voiceMix}); }, 150); };
+$("hearMe").onchange = e => setHearMe(e.target.checked);
+$("autoLevel").onchange = e => { autoLevel = e.target.checked; postSettings({autoLevel}); };
+$("cmdOn").onchange = e => { voiceCommands = e.target.checked; postSettings({voiceCommands}); updateBleeper(); };
+
+// ---------- Voice commands ("Board, play air horn") ----------
+const WAKE = /\b(?:board|bored|sound ?board|wind ?up|windup|wine up)\b[\s,.!]*(.*)$/i;
+const norm = t => t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+function lev(a, b) {   // edit distance, for forgiving matches ("airhorn" ~ "air horn")
+  if (a === b) return 0; if (!a.length) return b.length; if (!b.length) return a.length;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const cur = [i]; for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[b.length];
+}
+const FILLER = new Set("the a an please that sound thing one some me us my".split(" "));
+function bestSound(query, pool) {
+  const q = norm(query).split(" ").filter(w => w && !FILLER.has(w)); if (!q.length) return null;
+  const qs = q.join(""); let best = null, bestScore = 0;
+  for (const s of pool) {
+    const n = norm(s.name), toks = n.split(" "), ns = toks.join("");
+    let hit = 0;
+    for (const w of q) hit += Math.max(...toks.map(t => t === w ? 1 : (t.startsWith(w) || w.startsWith(t)) && Math.min(t.length, w.length) >= 3 ? 0.8 : 1 - lev(t, w) / Math.max(t.length, w.length) > 0.7 ? 0.6 : 0));
+    let score = hit / Math.max(q.length, toks.length * 0.6);
+    score = Math.max(score, 1 - lev(qs, ns) / Math.max(qs.length, ns.length));
+    if (ns.includes(qs) && qs.length >= 3) score = Math.max(score, 0.85);
+    if (ns === qs) score = 1.5;               // exact name wins
+    score -= toks.length * 0.004;            // on a tie, prefer the simpler name
+    if (s.fav) score += 0.03;
+    if (score > bestScore) { bestScore = score; best = s; }
+  }
+  return bestScore >= 0.55 ? best : null;
+}
+let cmdDone = new Set(), hushUntil = 0;
+function hush(win) {   // keep the command itself from going out (only possible while the bleeper delays your voice)
+  const D = (swearFilter && SR) ? bleepDelay : 0; if (!D || !running) return;
+  const t = ctxOut.currentTime, from = Math.max(t, (win ? win[0] : t - 0.4) + D - 0.05), until = t + D + 1.2;
+  if (until <= hushUntil) return;
+  micMute.gain.cancelScheduledValues(t); micMute.gain.setValueAtTime(micMute.gain.value, t);
+  micMute.gain.setValueAtTime(micMute.gain.value, from); micMute.gain.linearRampToValueAtTime(0, from + 0.02);
+  micMute.gain.setValueAtTime(0, until); micMute.gain.linearRampToValueAtTime(1, until + 0.05);
+  hushUntil = muteUntil = until;
+}
+function heard(text, final, idx) {
+  const m = text.match(WAKE); if (!m) return;
+  hush(wordWindow(ctxOut.currentTime));
+  if (!final) return;
+  const key = idx + ":" + text; if (cmdDone.has(key)) return; cmdDone.add(key); if (cmdDone.size > 200) cmdDone.clear();
+  runCommand(m[1].trim(), text.trim());
+}
+const api2 = (path, body) => fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})}).then(r => r.json());
+async function runCommand(cmd, said) {
+  const c = norm(cmd); let did = "didn't understand";
+  const fxKey = Object.keys(FX).find(k => c.includes(k) || c.includes(norm(FX[k].name)));
+  if (!c) did = "listening… say a command after \"board\"";
+  else if (/^(stop|stop all|shut up|quiet|silence)\b/.test(c)) { await api2("/api/stop", {}); did = "stopped everything"; }
+  else if (/\bclip\b/.test(c)) { const r = await api2("/api/clip", {req: "v" + Date.now().toString(36)}).catch(() => ({})); did = r.error ? r.error : "clipped the last " + clipSeconds + "s"; }
+  else if (/^(unmute|mic on|microphone on)\b/.test(c)) { await api2("/api/mic", {on: true}); did = "mic on"; }
+  else if (/^(mute|mic off|microphone off)\b/.test(c)) { await api2("/api/mic", {on: false}); did = "mic muted"; }
+  else if (/\b(bleep|bleeper|swear)\b/.test(c)) { const on = !/\b(off|stop|disable)\b/.test(c); await api2("/api/settings", {swearFilter: on}); did = "bleeper " + (on ? "on" : "off"); }
+  else if (/^(voice|change voice|make me|sound like)\b/.test(c)) {
+    const k = /\b(off|normal|stop|reset)\b/.test(c) ? "normal" : fxKey;
+    if (k) { await api2("/api/settings", {voiceFx: k}); did = "voice: " + FX[k].name; } else did = "no voice called that";
+  }
+  else if (/^(random|surprise|anything)\b/.test(c)) {
+    const rest = c.replace(/^(random|surprise me|surprise|anything)\s*/, "");
+    let pool = sounds;
+    if (rest) { const cats = [...new Set(sounds.map(s => s.cat))]; const cat = cats.find(k => norm(k).includes(rest) || rest.includes(norm(k)) || 1 - lev(norm(k), rest) / Math.max(k.length, rest.length) > 0.6); if (cat) pool = sounds.filter(s => s.cat === cat); }
+    if (/fav/.test(rest)) pool = sounds.filter(s => s.fav);
+    const s = pool[Math.floor(Math.random() * pool.length)];
+    if (s) { await api2("/api/play", {id: s.id}); did = "played " + s.name; }
+  } else {
+    const s = bestSound(c.replace(/^(play|playing|do|hit|give me|drop)\s+/, ""), sounds);
+    if (s) { await api2("/api/play", {id: s.id}); did = "played " + s.name; } else did = "couldn't find a sound like that";
+  }
+  $("cmdLast").innerHTML = `Heard <b></b><br>→ <span></span>`; $("cmdLast").querySelector("b").textContent = "“" + said + "”"; $("cmdLast").querySelector("span").textContent = did;
+  api2("/api/voicecmd", {said, did}).catch(() => {});
+}
+
+// ---------- Restart server ----------
+let restartArm = 0;
+$("restartBtn").onclick = () => {
+  const b = $("restartBtn"), label = b.querySelector("span");
+  if (performance.now() > restartArm) {
+    restartArm = performance.now() + 4000; b.classList.add("confirm"); label.textContent = "Click again to restart";
+    setTimeout(() => { if (performance.now() > restartArm) { b.classList.remove("confirm"); label.textContent = "Restart server"; } }, 4100);
+    return;
+  }
+  restartArm = 0; b.classList.remove("confirm"); label.textContent = "Restarting…";
+  fetch("/api/restart", {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"}).catch(() => {});
+  setTimeout(() => label.textContent = "Restart server", 5000);
+};
+
+// Low-power mode: when you click into a game, the page stops all decoration (animations, meters).
+// The audio engine itself keeps running exactly the same.
+function setCalm(on) {
+  document.documentElement.classList.toggle("calm", on);
+  document.querySelectorAll("svg").forEach(sv => { try { on ? sv.pauseAnimations() : sv.unpauseAnimations(); } catch (e) {} });
+}
+addEventListener("blur", () => setCalm(true));
+addEventListener("focus", () => setCalm(false));
+document.addEventListener("visibilitychange", () => setCalm(document.hidden || !document.hasFocus()));
+document.querySelectorAll(".card").forEach((c, k) => c.style.setProperty("--i", k));
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const bo = document.querySelector(".boardoff");
+  for (let k = 0; bo && k < 14; k++) { const sp = document.createElement("span"); sp.className = "spark"; sp.style.cssText = `left:${4 + Math.random() * 92}%;top:${4 + Math.random() * 92}%;animation-delay:${(Math.random() * 4).toFixed(2)}s;animation-duration:${(3 + Math.random() * 3).toFixed(2)}s`; bo.appendChild(sp); }
+  if (bo) bo.style.position = "relative";
+}
+syncUi(); connect(); requestAnimationFrame(meter); requestAnimationFrame(capMeter);
+setTimeout(() => setCalm(!document.hasFocus()), 1500);
+</script>
+</body>
+</html>
