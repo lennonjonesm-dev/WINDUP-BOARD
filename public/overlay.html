@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WindUP-Board overlay</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* For OBS / Streamlabs: add a Browser Source with http://localhost:8765/overlay (e.g. 600 x 300). Background is transparent. */
+@font-face{font-family:"Montserrat";src:url("/fonts/Montserrat.woff") format("woff");font-weight:100 900}
+html,body{margin:0;background:transparent;overflow:hidden;font-family:"Montserrat",system-ui,sans-serif}
+#list{position:absolute;left:18px;bottom:18px;display:flex;flex-direction:column-reverse;gap:10px}
+.np{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:18px;color:#fff;
+  background:linear-gradient(135deg,rgba(20,18,32,.88),rgba(40,22,70,.88));box-shadow:0 10px 30px -10px rgba(124,92,255,.8),inset 0 0 0 1.5px rgba(255,255,255,.12);
+  animation:in .5s cubic-bezier(.34,1.56,.64,1);transform-origin:left center;min-width:220px;position:relative;overflow:hidden}
+.np.out{animation:out .35s ease forwards}
+.np::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#7c5cff,#ff4fd8,#22d3ee);transform-origin:left;animation:bar var(--d,3s) linear forwards}
+.eq{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7c5cff,#ff4fd8);display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:8px;box-sizing:border-box}
+.eq i{width:4px;background:#fff;border-radius:2px;animation:eq .5s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.35s}.eq i:nth-child(4){animation-delay:-.1s}
+.t small{display:block;font-size:10px;letter-spacing:.14em;opacity:.65;font-weight:700}
+.t b{font-size:19px;font-weight:800;letter-spacing:-.01em}
+@keyframes eq{from{height:20%}to{height:100%}}
+@keyframes in{from{opacity:0;transform:translateX(-30px) scale(.8)}}
+@keyframes out{to{opacity:0;transform:translateX(-30px) scale(.9)}}
+@keyframes bar{to{transform:scaleX(0)}}
+</style></head>
+<body><div id="list"></div>
+<script>
+let sounds = [], combos = [], shown = new Map();
+const nameOf = id => (sounds.find(s => s.id === id) || combos.find(c => c.id === id) || {}).name;
+const durOf = id => (sounds.find(s => s.id === id) || combos.find(c => c.id === id) || {}).dur || 3;
+function sync(playing) {
+  const list = document.getElementById("list");
+  for (const id of playing) if (!shown.has(id) && nameOf(id)) {
+    const el = document.createElement("div"); el.className = "np"; el.style.setProperty("--d", durOf(id) + "s");
+    el.innerHTML = `<div class="eq"><i></i><i></i><i></i><i></i></div><div class="t"><small>NOW PLAYING</small><b></b></div>`;
+    el.querySelector("b").textContent = nameOf(id); list.appendChild(el); shown.set(id, el);
+  }
+  for (const [id, el] of shown) if (!playing.includes(id)) { el.classList.add("out"); setTimeout(() => el.remove(), 360); shown.delete(id); }
+}
+function connect() {
+  const es = new EventSource("/api/events?role=board");
+  es.addEventListener("state", e => { const d = JSON.parse(e.data); sounds = d.sounds; combos = d.combos || []; sync((d.status || {}).playing || []); });
+  es.addEventListener("sounds", e => sounds = JSON.parse(e.data).sounds);
+  es.addEventListener("combos", e => combos = JSON.parse(e.data).combos);
+  es.addEventListener("status", e => sync(JSON.parse(e.data).playing || []));
+}
+connect();
+</script></body></html>

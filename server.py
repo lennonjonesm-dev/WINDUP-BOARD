@@ -137,8 +137,23 @@ db["settings"].setdefault("voicePitch", 0)
 db["settings"].setdefault("voiceMix", 100)
 db["settings"].setdefault("voiceCommands", False)
 db["settings"].setdefault("autoLevel", True)
+db["settings"].setdefault("triggers", [])          # [{"phrase": "let's go", "id": sound id}]
+db["settings"].setdefault("profiles", [])          # saved setups (voice, bleeper, volumes...)
+db["settings"].setdefault("activeProfile", "")
+db["settings"].setdefault("guestOn", False)
+db["settings"].setdefault("guestPin", "")
+db["settings"].setdefault("stopHotkey", "")
+db["settings"].setdefault("voiceTriggers", False)
+db.setdefault("combos", [])                        # sound sequences
+db.setdefault("stats", {})                         # play counts + time of day, for "For you"
+combos = db["combos"]
+stats = db["stats"]
+PROFILE_KEYS = ("voiceFx", "voicePitch", "voiceMix", "swearFilter", "bleepDelay", "bleepSound", "bleepLead",
+                "voiceCommands", "autoLevel", "clipSeconds")
+SOUND_FX_KEYS = ("fadeIn", "fadeOut", "rate", "reverse", "repeat", "loop", "hotkey")
 VOICE_FX = ("normal", "deep", "demon", "villain", "chipmunk", "helium", "robot", "alien", "radio", "megaphone",
-            "cave", "ghost", "underwater", "telephone")
+            "cave", "ghost", "underwater", "telephone", "announcer", "trailer", "oldman", "cartoon", "tough",
+            "newsreader", "podium")
 db["settings"].setdefault("bleepLead", 30)
 settings = db["settings"]
 
@@ -281,7 +296,74 @@ def engines_count():
 
 
 def snapshot():
-    return {"sounds": sounds, "status": status, "engines": engines_count(), "settings": settings}
+    return {"sounds": sounds, "status": status, "engines": engines_count(), "settings": public_settings(),
+            "combos": combos, "stats": stats}
+
+
+def public_settings():
+    out = dict(settings)
+    out["guestPin"] = "set" if settings.get("guestPin") else ""
+    return out
+
+
+_save_timer = None
+
+
+def save_soon():
+    """Coalesce lots of small changes (like play counts) into one disk write."""
+    global _save_timer
+    if _save_timer:
+        return
+    def go():
+        global _save_timer
+        _save_timer = None
+        with lock:
+            save_db()
+    _save_timer = threading.Timer(5.0, go)
+    _save_timer.daemon = True
+    _save_timer.start()
+
+
+def find_any(sid):
+    return find(sid) or next((c for c in combos if c.get("id") == sid), None)
+
+
+def record_play(sid):
+    st = stats.setdefault(sid, {"n": 0, "h": [0] * 24})
+    st["n"] = st.get("n", 0) + 1
+    h = st.setdefault("h", [0] * 24)
+    if len(h) != 24:
+        st["h"] = h = [0] * 24
+    h[datetime.now().hour] += 1
+    st["last"] = int(time.time())
+    save_soon()
+
+
+def trigger_play(sid, source=""):
+    snd = find_any(sid)
+    if not snd:
+        return False
+    broadcast("play", {"id": sid})
+    record_play(sid)
+    note = f"   \033[38;2;140;140;165m({source})\033[0m" if source else ""
+    log(f"\033[38;2;245;245;250m{snd.get('name', '')}\033[0m{note}" + ("" if engines_count() else "   \033[38;2;255;184;0m(engine not open!)\033[0m"),
+        "play" if engines_count() else "warn")
+    return True
+
+
+def match_name(q):
+    q = re.sub(r"[^a-z0-9]", "", str(q).lower())
+    if not q:
+        return None
+    pool = sounds + combos
+    for x in pool:
+        if x.get("id") == q or re.sub(r"[^a-z0-9]", "", x.get("name", "").lower()) == q:
+            return x
+    return next((x for x in pool if q in re.sub(r"[^a-z0-9]", "", x.get("name", "").lower())), None)
+
+
+def push_combos():
+    broadcast("combos", {"combos": combos})
 
 
 def broadcast(event, data):
@@ -318,6 +400,8 @@ def build_backup(scope):
     """Zip the user's own sounds (plus favourites/volumes etc. for everything) into a temp file."""
     if scope == "clips":
         chosen = [s for s in sounds if s.get("cat") == "Clips"]
+    elif scope.startswith("cat:"):
+        chosen = [s for s in sounds if s.get("cat") == scope[4:]]
     else:
         chosen = list(sounds)
     os.makedirs(TMP_DIR, exist_ok=True)
@@ -326,7 +410,7 @@ def build_backup(scope):
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for snd in chosen:
             e = dict(snd)
-            if not snd["file"].startswith("pack/"):
+            if not snd["file"].startswith("pack/") or scope.startswith("cat:"):   # packs carry their audio, so mates without it still get it
                 src = safe_path(snd["file"])
                 if not src or not os.path.isfile(src):
                     continue
@@ -353,7 +437,7 @@ def restore_backup(zpath):
         for e in meta.get("sounds", []):
             if not isinstance(e, dict) or not e.get("file"):
                 continue
-            keep = {k: e[k] for k in ("name", "volume", "color", "icon", "cat", "fav", "dur") if k in e}
+            keep = {k: e[k] for k in ("name", "volume", "color", "icon", "cat", "fav", "dur") + SOUND_FX_KEYS if k in e}
             if str(e["file"]).startswith("pack/"):
                 cur = have.get(e.get("id"))
                 if cur:
@@ -533,6 +617,23 @@ class Handler(BaseHTTPRequestHandler):
         p = u.path
         if p in ("/", "/board"):
             return self.send_file(os.path.join(PUBLIC, "board.html"), "text/html; charset=utf-8")
+        if p == "/guest":
+            return self.send_file(os.path.join(PUBLIC, "board.html"), "text/html; charset=utf-8")
+        if p == "/overlay":
+            return self.send_file(os.path.join(PUBLIC, "overlay.html"), "text/html; charset=utf-8")
+        if p == "/changelog.json":
+            return self.send_file(os.path.join(BASE, "changelog.json"), "application/json")
+        if p.startswith("/t/") or p == "/api/trigger":
+            # One-tap trigger URLs for Stream Deck ("API Request"/"Website" in background), Touch Portal, shortcuts...
+            q = unquote(p[3:]) if p.startswith("/t/") else parse_qs(u.query).get("name", [""])[0]
+            if q.lower() in ("stop", "stopall", "stop-all"):
+                broadcast("stop", {"id": None})
+                return self.send_json({"ok": True, "did": "stop"})
+            x = match_name(q)
+            if not x:
+                return self.send_json({"error": "No sound called " + q}, 404)
+            trigger_play(x["id"], "trigger")
+            return self.send_json({"ok": True, "played": x["name"]})
         if p == "/engine":
             return self.send_file(os.path.join(PUBLIC, "engine.html"), "text/html; charset=utf-8")
         if p.startswith("/fonts/"):
@@ -557,11 +658,12 @@ class Handler(BaseHTTPRequestHandler):
             ext = os.path.splitext(snd["file"])[1].lower()
             return self.send_file(safe_path(snd["file"]), download=safe_filename(snd["name"]) + ext)
         if p == "/api/backup":
-            scope = "clips" if parse_qs(u.query).get("scope", ["all"])[0] == "clips" else "all"
+            raw_scope = parse_qs(u.query).get("scope", ["all"])[0]
+            scope = raw_scope if raw_scope == "clips" or raw_scope.startswith("cat:") else "all"
             with lock:
                 path, n = build_backup(scope)
             try:
-                label = "Clips" if scope == "clips" else "Sounds"
+                label = "Clips" if scope == "clips" else (scope[4:] + " pack") if scope.startswith("cat:") else "Sounds"
                 return self.send_file(path, "application/zip", "no-store",
                                       download=f"WindUP-Board {label} backup {datetime.now():%Y-%m-%d %H%M}.zip")
             finally:
@@ -624,12 +726,71 @@ class Handler(BaseHTTPRequestHandler):
                 return self.restore()
             data = self.read_json()
             if p == "/api/play":
-                snd = find(data.get("id"))
-                if not snd:
+                if not trigger_play(data.get("id"), str(data.get("via", ""))[:20]):
                     return self.send_json({"error": "unknown sound"}, 404)
-                broadcast("play", {"id": data["id"]})
-                log(f"\033[38;2;245;245;250m{snd.get('name', '')}\033[0m" + ("" if engines_count() else "   \033[38;2;255;184;0m(engine not open!)\033[0m"), "play" if engines_count() else "warn")
                 return self.send_json({"ok": True, "engines": engines_count()})
+            if p == "/api/guest-play":
+                if not settings.get("guestOn"):
+                    return self.send_json({"error": "Guest mode is off on this PC"}, 403)
+                if str(data.get("pin", "")) != str(settings.get("guestPin", "")):
+                    time.sleep(0.6)
+                    return self.send_json({"error": "Wrong PIN"}, 403)
+                if data.get("stop"):
+                    broadcast("stop", {"id": None})
+                    return self.send_json({"ok": True})
+                if not trigger_play(data.get("id"), "guest"):
+                    return self.send_json({"error": "unknown sound"}, 404)
+                return self.send_json({"ok": True})
+            if p == "/api/combo":
+                with lock:
+                    steps = [i for i in data.get("steps", []) if find(i)][:12]
+                    if not steps:
+                        return self.send_json({"error": "Pick at least one sound"}, 400)
+                    c = next((x for x in combos if x["id"] == data.get("id")), None)
+                    if not c:
+                        c = {"id": "c-" + uuid.uuid4().hex[:8], "cat": "Combos"}
+                        combos.insert(0, c)
+                    c["name"] = str(data.get("name") or "Combo").strip()[:48]
+                    c["steps"] = steps
+                    c["gap"] = int(max(-2000, min(3000, float(data.get("gap", 150)))))
+                    c["icon"] = str(data.get("icon") or "i:layers")[:24]
+                    c["dur"] = round(sum((find(i) or {}).get("dur") or 1 for i in steps) + c["gap"] / 1000 * (len(steps) - 1), 2)
+                    save_db()
+                push_combos()
+                return self.send_json(c)
+            if p == "/api/combo-delete":
+                with lock:
+                    combos[:] = [x for x in combos if x["id"] != data.get("id")]
+                    save_db()
+                push_combos()
+                return self.send_json({"ok": True})
+            if p == "/api/profile":
+                act, name = data.get("action"), str(data.get("name", "")).strip()[:32]
+                with lock:
+                    profs = settings["profiles"]
+                    if act == "save" and name:
+                        snap = {k: settings.get(k) for k in PROFILE_KEYS}
+                        cur = next((x for x in profs if x["name"].lower() == name.lower()), None)
+                        if cur:
+                            cur["settings"] = snap
+                        else:
+                            profs.append({"name": name, "settings": snap})
+                        settings["activeProfile"] = name
+                        log(f"Saved profile \033[38;2;245;245;250m{name}\033[0m", "ok")
+                    elif act == "load":
+                        cur = next((x for x in profs if x["name"] == name), None)
+                        if not cur:
+                            return self.send_json({"error": "No profile called that"}, 404)
+                        settings.update({k: v for k, v in cur["settings"].items() if k in PROFILE_KEYS and v is not None})
+                        settings["activeProfile"] = name
+                        log(f"Switched to profile \033[38;2;245;245;250m{name}\033[0m", "ok")
+                    elif act == "delete":
+                        settings["profiles"] = [x for x in profs if x["name"] != name]
+                        if settings.get("activeProfile") == name:
+                            settings["activeProfile"] = ""
+                    save_db()
+                broadcast("settings", public_settings())
+                return self.send_json(public_settings())
             if p == "/api/stop":
                 broadcast("stop", {"id": data.get("id")})
                 return self.send_json({"ok": True})
@@ -665,6 +826,25 @@ class Handler(BaseHTTPRequestHandler):
                         s["fav"] = bool(data["fav"])
                     if "dur" in data and isinstance(data["dur"], (int, float)):
                         s["dur"] = round(float(data["dur"]), 2)
+                    if "fadeIn" in data:
+                        s["fadeIn"] = round(max(0.0, min(5.0, float(data["fadeIn"]))), 2)
+                    if "fadeOut" in data:
+                        s["fadeOut"] = round(max(0.0, min(5.0, float(data["fadeOut"]))), 2)
+                    if "rate" in data:
+                        s["rate"] = round(max(0.5, min(2.0, float(data["rate"]))), 2)
+                    if "reverse" in data:
+                        s["reverse"] = bool(data["reverse"])
+                    if "repeat" in data:
+                        s["repeat"] = int(max(1, min(10, float(data["repeat"]))))
+                    if "loop" in data:
+                        s["loop"] = bool(data["loop"])
+                    if "hotkey" in data:
+                        hk = normalize_hotkey(data["hotkey"])
+                        for other in sounds:
+                            if hk and other is not s and other.get("hotkey") == hk:
+                                other["hotkey"] = ""
+                        s["hotkey"] = hk
+                        hotkeys_changed()
                     if "name" in data or "cat" in data:
                         place_file(s)
                     save_db()
@@ -726,6 +906,26 @@ class Handler(BaseHTTPRequestHandler):
                         log("Voice commands " + ("\033[38;2;34;227;160mon\033[0m" if settings["voiceCommands"] else "\033[38;2;140;140;165moff\033[0m"), "voice")
                     if "autoLevel" in data:
                         settings["autoLevel"] = bool(data["autoLevel"])
+                    if isinstance(data.get("triggers"), list):
+                        trg = []
+                        for t in data["triggers"][:50]:
+                            ph = re.sub(r"[^a-z0-9' ]", "", str((t or {}).get("phrase", "")).lower()).strip()[:40]
+                            if len(ph) >= 2 and find_any((t or {}).get("id")):
+                                trg.append({"phrase": ph, "id": t["id"]})
+                        settings["triggers"] = trg
+                    if data.get("accent") in ("purple", "ocean", "sunset", "toxic", "gold", "crimson", "ice"):
+                        settings["accent"] = data["accent"]
+                    if "voiceTriggers" in data:
+                        settings["voiceTriggers"] = bool(data["voiceTriggers"])
+                    if "guestOn" in data:
+                        settings["guestOn"] = bool(data["guestOn"])
+                    if "guestPin" in data:
+                        pin = re.sub(r"\D", "", str(data["guestPin"]))[:6]
+                        if pin and len(pin) >= 4:
+                            settings["guestPin"] = pin
+                    if "stopHotkey" in data:
+                        settings["stopHotkey"] = normalize_hotkey(data["stopHotkey"])
+                        hotkeys_changed()
                     if data.get("bleepSound") in ("beep", "silence", "duck", "horn"):
                         settings["bleepSound"] = data["bleepSound"]
                     if "bleepLead" in data:
@@ -733,8 +933,8 @@ class Handler(BaseHTTPRequestHandler):
                     if data.get("resetSwearWords"):
                         settings["swearWords"] = list(DEFAULT_SWEARS)
                     save_db()
-                broadcast("settings", settings)
-                return self.send_json(settings)
+                broadcast("settings", public_settings())
+                return self.send_json(public_settings())
             if p == "/api/restart":
                 self.send_json({"ok": True})
                 restart_server()
@@ -855,7 +1055,7 @@ class Handler(BaseHTTPRequestHandler):
             except OSError:
                 pass
         push_sounds()
-        broadcast("settings", settings)
+        broadcast("settings", public_settings())
         return self.send_json({"ok": True, "added": added, "updated": updated})
 
     def clip_upload(self, req):
@@ -935,6 +1135,86 @@ def update_line():
             "current": ("Up to date", "\033[38;2;34;227;160m"),
             "offline": ("Couldn't check for updates", "\033[38;2;255;184;0m"),
             "failed": ("Update failed - using this version", "\033[38;2;255;184;0m")}.get(st.get("state"), ("Auto-update off", "\033[38;2;140;140;165m"))
+
+
+# ---------------- Global hotkeys (Windows) ----------------
+# Uses the standard Windows RegisterHotKey API: works while you're in a game, needs no admin rights,
+# and doesn't read any other keys (it's not a keylogger and anti-cheat treats it like any media key).
+VK = {**{f"F{i}": 0x6F + i for i in range(1, 25)}, **{str(i): 0x30 + i for i in range(10)},
+      **{chr(c): c for c in range(ord("A"), ord("Z") + 1)}, **{f"NUM{i}": 0x60 + i for i in range(10)},
+      "NUM*": 0x6A, "NUM+": 0x6B, "NUM-": 0x6D, "NUM.": 0x6E, "NUM/": 0x6F, "PAUSE": 0x13, "SCROLLLOCK": 0x91,
+      "INSERT": 0x2D, "HOME": 0x24, "PAGEUP": 0x21, "PAGEDOWN": 0x22, "END": 0x23, "DELETE": 0x2E}
+MODS = {"ALT": 1, "CTRL": 2, "SHIFT": 4, "WIN": 8}
+_hk_thread_id = None
+
+
+def normalize_hotkey(v):
+    parts = [p.strip().upper() for p in re.split(r"[+ ]+", str(v or "")) if p.strip()]
+    parts = ["CTRL" if p in ("CONTROL", "CTL") else "NUM" + p[6:] if p.startswith("NUMPAD") else p for p in parts]
+    mods = [m for m in ("CTRL", "ALT", "SHIFT", "WIN") if m in parts]
+    keys = [p for p in parts if p not in MODS]
+    if len(keys) != 1 or keys[0] not in VK:
+        return ""
+    k = keys[0]
+    if not mods and (len(k) == 1):        # a bare letter/number would fire while typing in chat
+        return ""
+    return "+".join([m.title() for m in mods] + [k.title() if k.startswith("NUM") or len(k) > 2 else k])
+
+
+def hotkey_map():
+    m = {s["hotkey"]: s["id"] for s in sounds if s.get("hotkey")}
+    if settings.get("stopHotkey"):
+        m[settings["stopHotkey"]] = "__stop__"
+    return m
+
+
+def hotkeys_changed():
+    if _hk_thread_id and sys.platform == "win32":
+        try:
+            import ctypes
+            ctypes.windll.user32.PostThreadMessageW(_hk_thread_id, 0x8001, 0, 0)  # WM_APP+1: re-register
+        except Exception:
+            pass
+
+
+def hotkey_thread():
+    global _hk_thread_id
+    import ctypes
+    from ctypes import wintypes
+    user32, kernel32 = ctypes.windll.user32, ctypes.windll.kernel32
+    _hk_thread_id = kernel32.GetCurrentThreadId()
+    registered = {}
+
+    def register_all():
+        for hid in list(registered):
+            user32.UnregisterHotKey(None, hid)
+        registered.clear()
+        for n, (combo, sid) in enumerate(hotkey_map().items(), start=1):
+            parts = combo.upper().split("+")
+            mods = sum(MODS.get(p, 0) for p in parts[:-1]) | 0x4000  # MOD_NOREPEAT
+            if user32.RegisterHotKey(None, n, mods, VK.get(parts[-1], 0)):
+                registered[n] = sid
+            else:
+                log(f"Hotkey {combo} is already used by another app - pick a different one", "warn")
+        if registered:
+            log(f"{len(registered)} hotkey(s) ready", "ok")
+
+    register_all()
+    msg = wintypes.MSG()
+    while user32.GetMessageW(ctypes.byref(msg), None, 0, 0) != 0:
+        if msg.message == 0x0312:            # WM_HOTKEY
+            sid = registered.get(msg.wParam)
+            if sid == "__stop__":
+                broadcast("stop", {"id": None})
+            elif sid:
+                trigger_play(sid, "hotkey")
+        elif msg.message == 0x8001:
+            register_all()
+
+
+def start_hotkeys():
+    if sys.platform == "win32":
+        threading.Thread(target=hotkey_thread, daemon=True).start()
 
 
 def restart_server():
@@ -1136,6 +1416,7 @@ def main():
         sys.exit(1)
     global SERVER
     SERVER = srv
+    start_hotkeys()
     srv.daemon_threads = True
     srv.handle_error = quiet_error
     phone = f"http://{lan_ip()}:{PORT}/"

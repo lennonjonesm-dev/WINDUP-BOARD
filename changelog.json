@@ -1,0 +1,76 @@
+[
+ {
+  "version": "2.2.0",
+  "date": "2026-12-06",
+  "title": "The big one",
+  "items": [
+   [
+    "keyboard",
+    "PC hotkeys",
+    "Give any sound a key (like F13 or Num5) and play it mid-game without your phone."
+   ],
+   [
+    "layers",
+    "Combos",
+    "Chain sounds into one button, e.g. drumroll then cymbal."
+   ],
+   [
+    "repeat",
+    "Sound editor",
+    "Fade in/out, speed up, slow down, reverse, repeat and loop any sound."
+   ],
+   [
+    "user",
+    "Profiles",
+    "Save your setup (voice, bleeper, volumes) as Discord, R6, Streaming... and switch in one tap."
+   ],
+   [
+    "sparkle",
+    "For you",
+    "Sounds you play most at this time of day float to the top."
+   ],
+   [
+    "message",
+    "Voice triggers",
+    "Say a phrase like \"let's go\" and a sound plays by itself."
+   ],
+   [
+    "mask",
+    "Character voices",
+    "Announcer, Movie trailer, Old man, Cartoon, Tough guy and more."
+   ],
+   [
+    "share",
+    "Share packs",
+    "Send a whole category to a mate as one zip; they tap + then Import a pack."
+   ],
+   [
+    "users",
+    "Guest mode",
+    "Let a mate on your Wi-Fi play sounds from their phone with a PIN."
+   ],
+   [
+    "tv",
+    "Stream overlay",
+    "A now-playing overlay for OBS, plus trigger links for Stream Deck."
+   ],
+   [
+    "palette",
+    "Fresh look",
+    "New Studio theme colours, glass pads and more animation."
+   ]
+  ]
+ },
+ {
+  "version": "2.1.0",
+  "date": "2026-12-06",
+  "title": "Auto-update",
+  "items": [
+   [
+    "refresh",
+    "Auto-update",
+    "WindUP-Board now updates itself from GitHub when it starts."
+   ]
+  ]
+ }
+]

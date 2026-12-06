@@ -133,12 +133,12 @@ html[data-theme=light] .pill.ok{color:#0c9b6a} html[data-theme=light] .pill.bad{
 .fx .ic{width:22px;height:22px}
 .fx:hover{transform:translateY(-1px);border-color:var(--a1)}
 .fx.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent;box-shadow:0 8px 20px -10px var(--a2)}
-.ai{font:800 10px var(--head);letter-spacing:.08em;padding:3px 6px;border-radius:6px;margin-left:6px;background:linear-gradient(135deg,#22d3ee,#7c5cff);color:#fff;vertical-align:2px}
+.ai{font:800 10px var(--head);letter-spacing:.08em;padding:3px 6px;border-radius:6px;margin-left:6px;background:linear-gradient(135deg,#22d3ee,var(--a1));color:#fff;vertical-align:2px}
 .cmdlist{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:12px;font-size:12.5px;color:var(--dim)}
 .cmdlist b{color:var(--text)} .cmdlist i{color:#22d3ee;font-style:normal}
 .chips{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;padding:2px;margin-top:6px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px 5px 11px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--text);font:600 12.5px var(--body);cursor:pointer;transition:.15s}
-.chip:hover{border-color:#ff4fd8;color:#ff4fd8}
+.chip:hover{border-color:var(--a2);color:var(--a2)}
 .chip .x{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:11px;line-height:1}
 .addrow{display:flex;gap:8px;margin-top:10px}
 .addrow input{flex:1;min-width:0;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px}
@@ -147,7 +147,7 @@ textarea{width:100%;background:var(--input);color:var(--text);border:1px solid v
 .bleepstate{margin-top:12px;font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
 .bleepstate i{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none}
 .bleepstate.on i{background:#22e3a0;box-shadow:0 0 10px #22e3a0}
-.bleepstate.hit i{background:#ff4fd8;box-shadow:0 0 12px #ff4fd8}
+.bleepstate.hit i{background:var(--a2);box-shadow:0 0 12px var(--a2)}
 #restartBtn.confirm{background:linear-gradient(135deg,#ff8a3c,#ff3b5c);color:#fff;border-color:transparent}
 .eqline rect{transform-box:fill-box;transform-origin:50% 100%;animation:eqb 1.6s ease-in-out infinite alternate}
 @keyframes eqb{0%{transform:scaleY(.35)}50%{transform:scaleY(1)}100%{transform:scaleY(.6)}}
@@ -196,6 +196,13 @@ button.ghost:active{transform:scale(.96)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 html.calm *,html.calm *::before,html.calm *::after{animation-play-state:paused!important;transition:none!important}
 html.calm .card{backdrop-filter:none}
+#extrasCard .url b{font-size:12.5px;word-break:break-all;font-family:var(--body)}
+#extrasCard .url{display:flex;align-items:center;gap:8px}
+#extrasCard .url button{flex:none;width:auto}
+html[data-accent=ocean]{--a1:#2f7bff;--a2:#22d3ee}html[data-accent=sunset]{--a1:#ff6a3d;--a2:#ff3b8d}html[data-accent=toxic]{--a1:#16c35b;--a2:#c6f432}
+html[data-accent=gold]{--a1:#f59e0b;--a2:#ffd447}html[data-accent=crimson]{--a1:#e11d48;--a2:#ff7a59}html[data-accent=ice]{--a1:#60a5fa;--a2:#c4b5fd}
+:root{--orb1:color-mix(in srgb,var(--a1) 38%,transparent);--orb2:color-mix(in srgb,var(--a2) 24%,transparent)}
+html[data-theme=light]{--orb1:color-mix(in srgb,var(--a1) 20%,transparent);--orb2:color-mix(in srgb,var(--a2) 14%,transparent)}
 </style>
 </head>
 <body>
@@ -324,8 +331,21 @@ html.calm .card{backdrop-filter:none}
     <div id="cmdLast" class="stats">Nothing heard yet.</div>
     <small>"WindUP" and "soundboard" work as the wake word too. With the swear bleeper on, the command itself is muted so your mates don't hear you say it.</small>
   </section>
+  <section class="card" id="extrasCard">
+    <div class="step"><span>8</span>Hotkeys, Stream Deck &amp; OBS</div>
+    <p>Give sounds a keyboard hotkey from the phone (hold a sound → Effects &amp; hotkey). They work while you're in a game.</p>
+    <label>Stop-all hotkey</label>
+    <div class="addrow"><input id="stopKey" placeholder="Click here, then press a key (e.g. F24)" readonly><button class="ghost" id="stopKeyClear">Clear</button></div>
+    <label>Stream Deck / Touch Portal link</label>
+    <select id="trigSel"></select>
+    <div class="url" style="margin-top:8px"><b id="trigUrl"></b><button class="ghost" id="trigCopy"><i data-ic="copy"></i><span>Copy</span></button></div>
+    <small>Use it with Stream Deck's "API Request" plugin (GET) or any app that can open a link in the background. <b>/t/stop</b> stops everything.</small>
+    <label>OBS overlay</label>
+    <div class="url"><b>http://localhost:8765/overlay</b><button class="ghost" id="ovCopy"><i data-ic="copy"></i><span>Copy</span></button></div>
+    <small>Add it as a Browser Source (600 × 300). It shows what's playing with a smooth animation, on a see-through background.</small>
+  </section>
   <section class="card">
-    <div class="step"><span>8</span>Saved sounds &amp; server</div>
+    <div class="step"><span>9</span>Saved sounds &amp; server</div>
     <p>Clips and imported sounds are saved with proper names in <b id="sndPath">the sounds folder</b>, one folder per category.</p>
     <div class="row" style="margin-top:0"><button class="ghost" id="openFolder"><i data-ic="folder"></i>Open folder</button><button class="ghost" id="backupBtn"><i data-ic="download"></i>Back up (.zip)</button></div>
     <div class="row"><button class="ghost" id="restartBtn"><i data-ic="refresh"></i><span>Restart server</span></button></div>
@@ -351,7 +371,7 @@ const DEFAULTS = {out: "", mic: "", mon: "", cap: "", sendVol: 100, micVol: 100,
 const S = Object.assign({}, DEFAULTS, (() => { try { return JSON.parse(localStorage.getItem("sb-engine") || "{}"); } catch (e) { return {}; } })());
 const persist = () => { try { localStorage.setItem("sb-engine", JSON.stringify(S)); } catch (e) {} };
 
-let sounds = [], running = false, clipSeconds = 10;
+let sounds = [], combos = [], running = false, clipSeconds = 10, triggers = [], voiceTriggers = false;
 let ctxCap = null, capStream = null, capSrc = null, capNode = null, capAnalyser = null, ring = null;
 let ctxOut, ctxMon, outGain, monGain, micGain, analyser, micStream, micSrc, micDelay, micMute;
 let swearFilter = false, bleepDelay = 1.5, extraWords = [], bleepSound = "beep", bleepLead = 30;
@@ -371,7 +391,8 @@ function connect() {
   const es = new EventSource("/api/events?role=engine");
   es.onopen = () => { setConn(true, running ? "Live" : "Connected"); report(); };
   es.onerror = () => setConn(false, "Server closed");
-  es.addEventListener("state", e => { const d = JSON.parse(e.data); setSounds(d.sounds); setSettings(d.settings); });
+  es.addEventListener("state", e => { const d = JSON.parse(e.data); combos = d.combos || []; setSounds(d.sounds); setSettings(d.settings); });
+  es.addEventListener("combos", e => { combos = JSON.parse(e.data).combos || []; });
   es.addEventListener("settings", e => setSettings(JSON.parse(e.data)));
   es.addEventListener("clip-request", e => makeClip(JSON.parse(e.data)));
   es.addEventListener("sounds", e => setSounds(JSON.parse(e.data).sounds));
@@ -425,24 +446,50 @@ function preload() {
   pick.forEach((s, i) => setTimeout(() => getBuf(0, 0, s).catch(() => {}), i * 40));
 }
 
+// Reversed copies are made once and cached
+const revCache = new WeakMap();
+function reversed(buf) {
+  let r = revCache.get(buf); if (r) return r;
+  r = ctxOut.createBuffer(buf.numberOfChannels, buf.length, buf.sampleRate);
+  for (let ch = 0; ch < buf.numberOfChannels; ch++) { const a = buf.getChannelData(ch), b = r.getChannelData(ch), n = a.length; for (let k = 0; k < n; k++) b[k] = a[n - 1 - k]; }
+  revCache.set(buf, r); return r;
+}
+// Plays a sound (with its fades, speed, reverse, repeat and loop) or a combo (several sounds in a row).
 async function play(id) {
   if (!running) return;
-  const s = sounds.find(x => x.id === id); if (!s) return;
+  const combo = combos.find(c => c.id === id);
+  const one = combo ? null : sounds.find(x => x.id === id);
+  if (!combo && !one) return;
   stop(id, true);
   const gen = gens.get(id);
+  const steps = combo ? combo.steps.map(sid => sounds.find(x => x.id === sid)).filter(Boolean) : [one];
+  if (!steps.length) return;
+  let bufs;
+  try { bufs = await Promise.all(steps.map(x => getBuf(0, 0, x))); }
+  catch (e) { showErr("routeErr", `Couldn't play "${(combo || one).name}". The file may be damaged or in a format this browser can't read.`); return; }
+  if (gens.get(id) !== gen) return;
+  const plan = []; let t = 0;
+  steps.forEach((x, i) => {
+    const rate = x.rate || 1, b = x.reverse ? reversed(bufs[i]) : bufs[i], len = b.duration / rate;
+    const loop = !!x.loop && !combo, reps = loop ? 1 : (x.repeat || 1);
+    for (let r = 0; r < reps; r++) { plan.push({x, b, at: t, len, loop, lvl: autoLevel ? levelOf(bufs[i]) : 1}); t += len; }
+    if (combo && i < steps.length - 1) t = Math.max(0, t + (combo.gap || 0) / 1000);
+  });
   const targets = [["out", ctxOut, outGain]];
   if (monitorOn()) targets.push(["mon", ctxMon, monGain]);
-  let bufs;
-  try { const b = await getBuf(0, 0, s); bufs = targets.map(() => b); }
-  catch (e) { showErr("routeErr", `Couldn't play "${s.name}". The file may be damaged or in a format this browser can't read.`); return; }
-  if (gens.get(id) !== gen) return;
   const list = [];
-  targets.forEach(([k, c, g], i) => {
-    const src = c.createBufferSource(); src.buffer = bufs[i];
-    const v = c.createGain(); v.gain.value = (s.volume ?? 1) * (autoLevel ? levelOf(bufs[i]) : 1);
-    src.connect(v).connect(g);
-    src.onended = () => { const arr = active.get(id); if (!arr) return; const j = arr.indexOf(src); if (j >= 0) arr.splice(j, 1); if (!arr.length) { active.delete(id); report(); } };
-    src.start(); list.push(src);
+  targets.forEach(([k, c, g]) => {
+    const t0 = c.currentTime + 0.01;
+    plan.forEach(pl => {
+      const src = c.createBufferSource(); src.buffer = pl.b; src.playbackRate.value = pl.x.rate || 1; src.loop = pl.loop;
+      const v = c.createGain(), vol = (pl.x.volume ?? 1) * pl.lvl, st = t0 + pl.at;
+      const fi = Math.min(pl.x.fadeIn || 0, pl.len), fo = pl.loop ? 0 : Math.min(pl.x.fadeOut || 0, pl.len - fi);
+      if (fi) { v.gain.setValueAtTime(0, st); v.gain.linearRampToValueAtTime(vol, st + fi); } else v.gain.setValueAtTime(vol, st);
+      if (fo > 0.01) { const e = st + pl.len; v.gain.setValueAtTime(vol, e - fo); v.gain.linearRampToValueAtTime(0.0001, e); }
+      src.connect(v).connect(g);
+      src.onended = () => { const arr = active.get(id); if (!arr) return; const j = arr.indexOf(src); if (j >= 0) arr.splice(j, 1); if (!arr.length) { active.delete(id); report(); } };
+      src.start(st); list.push(src);
+    });
   });
   active.set(id, list); report();
 }
@@ -569,6 +616,8 @@ function setSettings(st) {
   const fxChanged = (st.voiceFx || "normal") !== voiceFx || (st.voicePitch ?? 0) !== voicePitch || (st.voiceMix ?? 100) !== voiceMix;
   voiceFx = st.voiceFx || "normal"; voicePitch = st.voicePitch ?? 0; voiceMix = st.voiceMix ?? 100;
   voiceCommands = !!st.voiceCommands; autoLevel = st.autoLevel !== false;
+  triggers = st.triggers || []; voiceTriggers = !!st.voiceTriggers; if (running) updateBleeper();
+  applyAccent(st.accent); if (document.activeElement !== $("stopKey")) $("stopKey").value = st.stopHotkey || ""; trigUi();
   fxUi(); if (fxChanged) buildFx();
   $("cmdOn").checked = voiceCommands; $("autoLevel").checked = autoLevel;
   $("soundSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.s === bleepSound));
@@ -714,6 +763,23 @@ addEventListener("beforeunload", e => { if (running) { e.preventDefault(); e.ret
 
 // ---------- shared look with the phone app ----------
 const ICONS = {
+  film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/>',
+  cane:'<path d="M9 21V8a4 4 0 0 1 8 0v1"/><path d="M6 21h6"/>',
+  fist:'<path d="M7 11V7.5a1.5 1.5 0 0 1 3 0V10M10 9.5V6.5a1.5 1.5 0 0 1 3 0V10M13 9.5V7a1.5 1.5 0 0 1 3 0v4M16 10a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-1a5 5 0 0 1-5-5v-2.5A1.5 1.5 0 0 1 7.5 11H10"/>',
+  news:'<rect x="3" y="5" width="15" height="14" rx="2"/><path d="M18 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>',
+  podium:'<path d="M6 10h12l-1.5 11h-9z"/><path d="M12 10V6M10 3.5a2 2 0 0 0 4 0"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  repeat:'<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',
+  keyboard:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7.5 14h9"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  message:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  palette:'<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  clip:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+  wand:'<path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/>',
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/>',
   down:'<path d="M12 4v14M6 12l6 6 6-6"/>', up:'<path d="M12 20V6M6 12l6-6 6 6"/>',
   flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 2 2 2 2s-.5-4 1-7z"/>',
@@ -773,14 +839,14 @@ function drawLogo(word) {
     }
   }));
   const W = cols * cw, H = 6 * ch;
-  const svgLogo = `<svg viewBox="-2 -2 ${W + 4} ${H + 4}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${W * 1.6}" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".2" stop-color="#b65cf0"/><stop offset=".4" stop-color="#ff4fd8"/><stop offset=".6" stop-color="#9664ff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${W * 1.6} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs><path d="${blocks}" fill="url(#lgrad)"/><path d="${lines}" fill="none" stroke="url(#lgrad)" stroke-width="1.6" stroke-opacity=".75" stroke-linecap="square"/></svg>`;
+  const svgLogo = `<svg viewBox="-2 -2 ${W + 4} ${H + 4}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${W * 1.6}" y2="0"><stop offset="0" style="stop-color:var(--a1,#7c5cff)"/><stop offset=".2" style="stop-color:var(--a3,#b65cf0)"/><stop offset=".4" style="stop-color:var(--a2,#ff4fd8)"/><stop offset=".6" stop-color="#9664ff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" style="stop-color:var(--a1,#7c5cff)"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${W * 1.6} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs><path d="${blocks}" fill="url(#lgrad)"/><path d="${lines}" fill="none" stroke="url(#lgrad)" stroke-width="1.6" stroke-opacity=".75" stroke-linecap="square"/></svg>`;
   $("asciiLogo").innerHTML = svgLogo; $("bigLogo").innerHTML = svgLogo;
   // equaliser bars, like the line under the logo in the PC window
   const bars = "▁▂▃▅▆▇█▇▆▅▃▂▁▂▄▆█▆▄▂▁▃▅▇▅▃▁", lv = {"▁": 1, "▂": 2, "▃": 3, "▄": 4, "▅": 5, "▆": 6, "▇": 7, "█": 8};
   const n = 56, bw = 4, gap = 2, EW = n * (bw + gap);
   let eq = "";
   for (let i = 0; i < n; i++) { const h = lv[bars[i % bars.length]] * 1.75; eq += `<rect x="${i * (bw + gap)}" y="${15 - h}" width="${bw}" height="${h}" rx="1" style="animation-delay:-${((i * 0.37) % 1.6).toFixed(2)}s"/>`; }
-  $("eqLine").innerHTML = `<svg viewBox="0 0 ${EW} 15" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="egrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${EW * 1.6}" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".2" stop-color="#b65cf0"/><stop offset=".4" stop-color="#ff4fd8"/><stop offset=".6" stop-color="#9664ff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${EW * 1.6} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs><g fill="url(#egrad)">${eq}</g></svg>`;
+  $("eqLine").innerHTML = `<svg viewBox="0 0 ${EW} 15" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="egrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${EW * 1.6}" y2="0"><stop offset="0" style="stop-color:var(--a1,#7c5cff)"/><stop offset=".2" style="stop-color:var(--a3,#b65cf0)"/><stop offset=".4" style="stop-color:var(--a2,#ff4fd8)"/><stop offset=".6" stop-color="#9664ff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" style="stop-color:var(--a1,#7c5cff)"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${EW * 1.6} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs><g fill="url(#egrad)">${eq}</g></svg>`;
 }
 
 drawLogo("WINDUP-BOARD");
@@ -862,7 +928,7 @@ function bleepState() {
   el.innerHTML = "<i></i><span></span>"; el.querySelector("span").textContent = txt;
 }
 function updateBleeper() {
-  const want = (swearFilter || voiceCommands) && running && !!micSrc;
+  const want = (swearFilter || voiceCommands || (voiceTriggers && triggers.length)) && running && !!micSrc;
   if (!SR) { recErr = "This browser can't do speech recognition. Use Google Chrome for the bleeper and voice commands."; showErr("bleepErr", swearFilter ? recErr : ""); }
   if (want && SR && !rec) startRec();
   if (!want && rec) { const r = rec; rec = null; recOn = false; try { r.abort(); } catch (e) {} }
@@ -881,6 +947,7 @@ function startRec() {
         if (!seen.has(key) && isSwear(w)) { seen.add(key); bleep(0, w); }
       });
       if (voiceCommands) heard(e.results[i][0].transcript, e.results[i].isFinal, i);
+      if (voiceTriggers && triggers.length) phraseTriggers(e.results[i][0].transcript, i);
     }
     if (seen.size > 2000) seen.clear();
   };
@@ -893,7 +960,7 @@ function startRec() {
   };
   r.onend = () => {
     recOn = false; seen.clear();
-    if (rec === r && (swearFilter || voiceCommands) && running) {  // Chrome stops every so often: keep it going
+    if (rec === r && (swearFilter || voiceCommands || (voiceTriggers && triggers.length)) && running) {  // Chrome stops every so often: keep it going
       const wait = recErr ? 3000 : 150; clearTimeout(recRestart);
       recRestart = setTimeout(() => { if (rec === r) { try { r.start(); } catch (err) { rec = null; updateBleeper(); } } }, wait);
     }
@@ -1021,6 +1088,13 @@ const FX = {
   ghost:     {name: "Ghost",      ic: "ghost",   pitch: -2, verb: 0.6, trem: 5, hp: 300},
   underwater:{name: "Underwater", ic: "drop",    lp: 650, wobble: 3, verb: 0.3},
   telephone: {name: "Phone call", ic: "phone",   band: [450, 3000], drive: 3},
+  announcer: {name: "Announcer",  ic: "mega",    pitch: -2, low: 5, peak: [3200, 4], comp: true, verb: 0.12},
+  trailer:   {name: "Movie trailer", ic: "film", pitch: -5, low: 7, comp: true, verb: 0.3, drive: 2},
+  oldman:    {name: "Old man",    ic: "cane",    pitch: 1, wobble: 33, hp: 320, lp: 3600, drive: 2},
+  cartoon:   {name: "Cartoon",    ic: "star",    pitch: 6, band: [380, 6000], peak: [2500, 5], win: 768},
+  tough:     {name: "Tough guy",  ic: "fist",    pitch: -3, drive: 9, lp: 5200, comp: true},
+  newsreader:{name: "Newsreader", ic: "news",    band: [180, 7000], peak: [2800, 3], comp: true, verb: 0.06},
+  podium:    {name: "Big speech", ic: "podium",  pitch: -1, peak: [2600, 4], comp: true, verb: 0.42, echo: 0.16},
 };
 let fxNodes = [], fxReady = null, verbBuf = null, hearDest = null, hearSrc = null;
 function loadFxWorklet() {
@@ -1078,8 +1152,10 @@ function buildFx() {
   if (p.comb) { const d = keep(c.createDelay(0.1)), fb = keep(c.createGain()); d.delayTime.value = p.comb; fb.gain.value = 0.55; node.connect(d); d.connect(fb).connect(d); const sum = keep(c.createGain()); node.connect(sum); d.connect(sum); node = sum; }
   if (p.wobble && !p.ring) {   // slow pitch wobble through a modulated short delay
     const d = keep(c.createDelay(0.05)); d.delayTime.value = 0.012; const l = keep(c.createOscillator()), lg = keep(c.createGain());
-    l.frequency.value = p.wobble / 6; lg.gain.value = 0.004; l.connect(lg).connect(d.delayTime); l.start(); link(d);
+    l.frequency.value = p.wobble / 6; lg.gain.value = p.wobble > 20 ? 0.0022 : 0.004; l.connect(lg).connect(d.delayTime); l.start(); link(d);
   }
+  if (p.peak) { const f = c.createBiquadFilter(); f.type = "peaking"; f.frequency.value = p.peak[0]; f.gain.value = p.peak[1]; f.Q.value = 1; link(f); }
+  if (p.comp) { const k = c.createDynamicsCompressor(); k.threshold.value = -28; k.ratio.value = 5; k.attack.value = 0.004; k.release.value = 0.2; link(k); const mk = c.createGain(); mk.gain.value = 1.7; link(mk); }
   if (p.drive) link(shaper(p.drive));
   if (p.lp) { const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = p.lp; link(f); }
   if (p.trem) { const tg = c.createGain(); tg.gain.value = 0.75; const l = keep(c.createOscillator()), lg = keep(c.createGain()); l.frequency.value = p.trem; lg.gain.value = 0.25; l.connect(lg).connect(tg.gain); l.start(); link(tg); }
@@ -1127,6 +1203,20 @@ $("fxMix").oninput = e => { voiceMix = +e.target.value; fxUi(); clearTimeout(fxT
 $("hearMe").onchange = e => setHearMe(e.target.checked);
 $("autoLevel").onchange = e => { autoLevel = e.target.checked; postSettings({autoLevel}); };
 $("cmdOn").onchange = e => { voiceCommands = e.target.checked; postSettings({voiceCommands}); updateBleeper(); };
+
+// ---------- Voice triggers: say a phrase, a sound plays ----------
+const trigSeen = new Set();
+function phraseTriggers(text, idx) {
+  const said = " " + norm(text) + " ";
+  for (const t of triggers) {
+    const ph = " " + norm(t.phrase) + " ";
+    if (!said.includes(ph)) continue;
+    const n = said.split(ph).length - 1, key = idx + "|" + t.phrase + "|" + n;   // once per time you say it
+    if (trigSeen.has(key)) continue;
+    trigSeen.add(key); if (trigSeen.size > 300) trigSeen.clear();
+    api2("/api/play", {id: t.id, via: "said " + t.phrase}).catch(() => {});
+  }
+}
 
 // ---------- Voice commands ("Board, play air horn") ----------
 const WAKE = /\b(?:board|bored|sound ?board|wind ?up|windup|wine up)\b[\s,.!]*(.*)$/i;
@@ -1200,6 +1290,27 @@ async function runCommand(cmd, said) {
   $("cmdLast").innerHTML = `Heard <b></b><br>→ <span></span>`; $("cmdLast").querySelector("b").textContent = "“" + said + "”"; $("cmdLast").querySelector("span").textContent = did;
   api2("/api/voicecmd", {said, did}).catch(() => {});
 }
+
+// ---------- Hotkeys, Stream Deck, OBS ----------
+function keyName(e) {
+  const k = e.code.startsWith("Numpad") ? "Num" + ({Multiply: "*", Add: "+", Subtract: "-", Divide: "/", Decimal: "."}[e.code.slice(6)] ?? e.code.slice(6)) :
+    e.code.startsWith("Key") ? e.code.slice(3) : e.code.startsWith("Digit") ? e.code.slice(5) : e.key === "Pause" ? "Pause" : e.key === "ScrollLock" ? "Scrolllock" : /^F\d+$/.test(e.key) ? e.key : "";
+  if (!k) return "";
+  return [e.ctrlKey && "Ctrl", e.altKey && "Alt", e.shiftKey && "Shift", e.metaKey && "Win", k].filter(Boolean).join("+");
+}
+$("stopKey").onkeydown = e => { e.preventDefault(); const n = keyName(e); if (!n || ["Control", "Alt", "Shift", "Meta"].includes(e.key)) return; $("stopKey").value = n; postSettings({stopHotkey: n}); $("stopKey").blur(); };
+$("stopKeyClear").onclick = () => { $("stopKey").value = ""; postSettings({stopHotkey: ""}); };
+function trigUi() {
+  const sel = $("trigSel"), cur = sel.value;
+  const all = [...combos.map(c => ({id: c.id, name: c.name + " (combo)"})), ...sounds].sort((a, b) => a.name.localeCompare(b.name));
+  if (sel.dataset.n != all.length) { sel.innerHTML = all.map(x => `<option value="${x.name.replace(/ \(combo\)$/, "").replace(/"/g, "")}">${x.name.replace(/</g, "&lt;")}</option>`).join(""); sel.dataset.n = all.length; if (cur) sel.value = cur; }
+  $("trigUrl").textContent = "http://localhost:8765/t/" + encodeURIComponent(sel.value || "Air Horn");
+}
+$("trigSel").onchange = trigUi;
+const copyBtn = (btn, text) => { navigator.clipboard.writeText(text).then(() => { const sp = btn.querySelector("span"); sp.textContent = "Copied"; setTimeout(() => sp.textContent = "Copy", 1400); }).catch(() => prompt("Copy this:", text)); };
+$("trigCopy").onclick = () => copyBtn($("trigCopy"), $("trigUrl").textContent);
+$("ovCopy").onclick = () => copyBtn($("ovCopy"), "http://localhost:8765/overlay");
+function applyAccent(a) { document.documentElement.dataset.accent = a || "purple"; }
 
 // ---------- Restart server ----------
 let restartArm = 0;

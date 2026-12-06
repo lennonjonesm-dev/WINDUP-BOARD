@@ -11,12 +11,12 @@
 <link rel="icon" href="/icon.svg">
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="manifest" href="/manifest.json">
-<script>(function(){try{var m=localStorage.getItem("sb-theme")||"auto";var l=m==="light"||(m==="auto"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark";}catch(e){document.documentElement.dataset.theme="dark";}try{if(window.top!==window.self)document.documentElement.classList.add("embedded");}catch(e){document.documentElement.classList.add("embedded");}})();</script>
+<script>(function(){try{var m=localStorage.getItem("sb-theme")||"auto";var l=m==="light"||(m==="auto"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark";try{document.documentElement.dataset.accent=localStorage.getItem("sb-accent")||"purple";}catch(e){}}catch(e){document.documentElement.dataset.theme="dark";}try{if(window.top!==window.self)document.documentElement.classList.add("embedded");}catch(e){document.documentElement.classList.add("embedded");}})();</script>
 <title>WindUP-Board</title>
 <style>
 :root{
   --bg:#0b0b12;--bg2:#12121c;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.09);
-  --text:#f5f5fa;--dim:#9a9bb0;--faint:#5d5f74;--a1:#7c5cff;--a2:#ff4fd8;--red:#ff3b5c;--ok:#22e3a0;--warn:#ffc24b;
+  --text:#f5f5fa;--dim:#9a9bb0;--faint:#5d5f74;--a1:#7c5cff;--a2:#ff4fd8;--a3:#b65cf0;--red:#ff3b5c;--ok:#22e3a0;--warn:#ffc24b;
   --grad:linear-gradient(135deg,var(--a1),var(--a2));--r:20px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -134,7 +134,7 @@ input[type=range]{width:100%;accent-color:var(--a2)}
 .swatches{display:flex;flex-wrap:wrap;gap:9px}
 .sw{width:32px;height:32px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
 .sw.sel{border-color:#fff}
-.sw.auto{background:conic-gradient(#ff5c7a,#feca57,#1dd1a1,#2ecbe9,#7c5cff,#ff4fd8,#ff5c7a);display:grid;place-items:center;font-size:10px;font-weight:900}
+.sw.auto{background:conic-gradient(#ff5c7a,#feca57,#1dd1a1,#2ecbe9,var(--a1),var(--a2),#ff5c7a);display:grid;place-items:center;font-size:10px;font-weight:900}
 .btns{display:flex;gap:8px;margin-top:12px}
 .btn{flex:1;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--glass);font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:6px}
 .btn.primary{background:var(--grad);border-color:transparent}
@@ -178,7 +178,7 @@ body::before{inset:-30% -20% auto;height:80vh;
 .logo{width:42px;height:42px;border-radius:14px;box-shadow:0 8px 24px rgba(124,92,255,.5),inset 0 1px 0 rgba(255,255,255,.35)}
 .logo svg{width:22px;height:22px}
 .title{flex:1;min-width:0}
-.title h1 .dash{-webkit-text-fill-color:#ff4fd8}
+.title h1 .dash{-webkit-text-fill-color:var(--a2)}
 .title h1{font-size:23px;line-height:1.05;background:linear-gradient(90deg,#fff 30%,#d9c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pill{padding:0;border:0;background:none;font-size:12.5px;margin-top:3px;gap:6px}
 .pill span{display:inline!important}
@@ -371,7 +371,7 @@ html::after{content:"";position:fixed;inset:0;right:0;bottom:0;width:auto;height
   background-image:radial-gradient(var(--dot) 1px,transparent 1.2px),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%20.16%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23n%29%22/%3E%3C/svg%3E");
   background-size:22px 22px,180px 180px;
   -webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 70%,rgba(0,0,0,.15));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 70%,rgba(0,0,0,.15))}
-:root{--dot:rgba(255,255,255,.07);--orb1:rgba(124,92,255,.38);--orb2:rgba(255,79,216,.26);--orb3:rgba(34,211,238,.14)}
+:root{--dot:rgba(255,255,255,.07);--orb1:color-mix(in srgb,var(--a1) 38%,transparent);--orb2:color-mix(in srgb,var(--a2) 26%,transparent);--orb3:rgba(34,211,238,.14)}
 html[data-theme=light]{--dot:rgba(60,30,140,.09);--orb1:rgba(124,92,255,.2);--orb2:rgba(255,79,216,.15);--orb3:rgba(34,211,238,.13)}
 html[data-theme=light]::after{opacity:.65}
 html.embedded .hero{display:none}
@@ -383,7 +383,7 @@ html.embedded .top{padding-top:14px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;max-height:200px;overflow:auto;padding:2px 0;margin-top:4px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 9px 7px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font:600 13.5px var(--body,inherit);color:inherit}
 .chip .x{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:10px}
-.chip:active{transform:scale(.95);border-color:#ff4fd8}
+.chip:active{transform:scale(.95);border-color:var(--a2)}
 .addrow{display:flex;gap:8px;margin-top:10px}.addrow .inp{flex:1;min-width:0;margin:0}.addrow .btn{flex:none;margin:0}
 .pad .fv{position:absolute;top:5px;right:5px;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;z-index:2;color:var(--padmeta);opacity:.55;transition:transform .15s,opacity .15s}
 .pad .fv .ic{width:15px;height:15px;fill:none}
@@ -394,15 +394,15 @@ html.embedded .top{padding-top:14px}
 .pad.playing .fv{color:#fff}
 .dock .round{flex:none}
 #fxBtn{color:#22d3ee} #fxBtn small{color:#7fe6f5;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#fxBtn.on{background:linear-gradient(135deg,#22d3ee,#7c5cff);color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px rgba(34,211,238,.8)}
+#fxBtn.on{background:linear-gradient(135deg,#22d3ee,var(--a1));color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px rgba(34,211,238,.8)}
 #fxBtn.on small{color:#fff}
 .fxtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 16px}
 .fxt{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 4px 11px;border-radius:18px;border:1px solid var(--line);background:var(--glass);font:700 13px var(--head);color:inherit;transition:transform .12s}
 .fxt .ic{width:26px;height:26px;color:#22d3ee}
 .fxt:active{transform:scale(.95)}
-.fxt.on{background:linear-gradient(135deg,#22d3ee,#7c5cff);color:#fff;border-color:transparent;box-shadow:0 10px 24px -12px rgba(124,92,255,.9)}
+.fxt.on{background:linear-gradient(135deg,#22d3ee,var(--a1));color:#fff;border-color:transparent;box-shadow:0 10px 24px -12px rgba(124,92,255,.9)}
 .fxt.on .ic{color:#fff}
-.aitag{font:800 10px var(--head);letter-spacing:.08em;padding:2px 6px;border-radius:6px;margin-left:4px;background:linear-gradient(135deg,#22d3ee,#7c5cff);color:#fff;vertical-align:1px}
+.aitag{font:800 10px var(--head);letter-spacing:.08em;padding:2px 6px;border-radius:6px;margin-left:4px;background:linear-gradient(135deg,#22d3ee,var(--a1));color:#fff;vertical-align:1px}
 /* ================= v7: motion & shine ================= */
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 /* drifting aurora */
@@ -484,6 +484,62 @@ dialog[open]::backdrop{animation:fadebd .3s ease}
 .pill.ok::before,.pill i{animation:livedot 1.8s ease-in-out infinite}
 @keyframes livedot{50%{opacity:.35}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ================= v8: themes + new features ================= */
+html[data-accent=ocean]{--a1:#2f7bff;--a2:#22d3ee;--a3:#3fa9ff}
+html[data-accent=sunset]{--a1:#ff6a3d;--a2:#ff3b8d;--a3:#ff8a5c}
+html[data-accent=toxic]{--a1:#16c35b;--a2:#c6f432;--a3:#5ee07a}
+html[data-accent=gold]{--a1:#f59e0b;--a2:#ffd447;--a3:#ffb84d}
+html[data-accent=crimson]{--a1:#e11d48;--a2:#ff7a59;--a3:#ff4d6d}
+html[data-accent=ice]{--a1:#60a5fa;--a2:#c4b5fd;--a3:#7dd3fc}
+html[data-theme=light]{--orb1:color-mix(in srgb,var(--a1) 22%,transparent);--orb2:color-mix(in srgb,var(--a2) 16%,transparent)}
+.accents{display:flex;gap:10px;flex-wrap:wrap}
+.acc{width:38px;height:38px;border-radius:50%;border:3px solid transparent;box-shadow:0 4px 12px -4px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.acc.on{border-color:var(--text);transform:scale(1.12)}
+.acc:active{transform:scale(.9)}
+.pad.combo{box-shadow:4px 4px 0 -1px color-mix(in srgb,var(--c1,#888) 55%,transparent),8px 8px 0 -2px color-mix(in srgb,var(--c2,#888) 30%,transparent)}
+.pad .hk{position:absolute;left:8px;top:8px;z-index:2;font:800 9.5px var(--head);letter-spacing:.04em;padding:3px 6px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.pad .hk~.ico{margin-top:14px}
+.pad .fxdot{position:absolute;right:9px;bottom:30px;z-index:2;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+.pad .fxdot .ic{width:11px;height:11px}
+.fytag{font-style:normal;font:700 10px var(--head);letter-spacing:.1em;text-transform:uppercase;margin-left:8px;padding:3px 7px;border-radius:99px;background:linear-gradient(90deg,#22d3ee,var(--a1),#22d3ee);color:#fff;background-size:200% 100%;animation:flow 4s linear infinite}
+.foryou .pad{box-shadow:0 0 0 1.5px color-mix(in srgb,#22d3ee 55%,transparent),0 10px 24px -14px #22d3ee}
+.catbar{display:flex;align-items:center;justify-content:space-between;padding:10px 4px 0;font:600 13px var(--body);color:var(--dim)}
+.sharecat{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--glass,rgba(255,255,255,.05));color:var(--text);border-radius:99px;padding:7px 12px;font:700 12.5px var(--head)}
+.sharecat .ic{width:15px;height:15px}
+.fxbox{border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin:6px 0 14px;background:var(--glass,rgba(255,255,255,.04))}
+.fxbox summary{list-style:none;cursor:pointer;padding:10px 0;font:700 14px var(--head);display:flex;align-items:center;gap:8px}
+.fxbox summary::-webkit-details-marker{display:none}
+.fxbox summary .ic{width:18px;height:18px;color:var(--a2)}
+.fxbox summary span{font:600 12px var(--body);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fxbox[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.steps{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}
+.step{display:inline-flex;align-items:center;gap:7px;padding:7px 9px 7px 7px;border-radius:12px;border:0;color:#fff;font:700 13px var(--body);background:linear-gradient(135deg,var(--a1),var(--a2));animation:tilepop .3s cubic-bezier(.34,1.56,.64,1)}
+.step b{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;background:rgba(0,0,0,.25);font-size:11px}
+.step .x{opacity:.75;font-size:11px}
+.pickl{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto;margin-top:8px}
+.pickl button{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--glass,rgba(255,255,255,.04));color:inherit;font:600 14px var(--body);text-align:left}
+.pickl button .ic{width:18px;height:18px;color:var(--a2);flex:none}
+.pickl button span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pickl button small{color:var(--dim);font-size:11.5px}
+.chip.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+.chip .ic{width:14px;height:14px}
+.vtlist{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px}
+.vt{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--glass,rgba(255,255,255,.04));font-size:13.5px}
+.vt span{color:#22d3ee;font-weight:700}.vt .ic{width:14px;height:14px;opacity:.5}.vt b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vt button{border:0;background:var(--line);color:inherit;width:24px;height:24px;border-radius:8px}
+.addrow select.inp{flex:1;min-width:0;margin:0}
+.newhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.newhead h2{margin:0}
+.newbadge{font:800 12px var(--head);padding:5px 10px;border-radius:99px;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2),var(--a1));background-size:200% 100%;animation:flow 3s linear infinite}
+.newlist{display:flex;flex-direction:column;gap:8px;margin:10px 0 6px;max-height:58vh;overflow:auto}
+.nw{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:16px;background:var(--glass,rgba(255,255,255,.04));border:1px solid var(--line);animation:padin .5s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--k) * 60ms + 150ms)}
+.nwi{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.nwi .ic{width:20px;height:20px;color:#fff!important;opacity:1}
+.newlist:focus,.newlist:focus-visible{outline:none}
+.nw b{display:block;font:800 14.5px var(--head);margin-bottom:2px}
+.nw span{font-size:13px;color:var(--dim);line-height:1.4}
+html.guest #bleepBtn,html.guest #editBtn,html.guest #setBtn,html.guest #micBtn,html.guest #clipBtn,html.guest #fxBtn,html.guest #addBtn{display:none!important}
+html.guest .heroline::after{content:"GUEST";margin-left:8px;font:800 10px var(--head);letter-spacing:.12em;padding:3px 7px;border-radius:6px;background:linear-gradient(135deg,#22d3ee,var(--a1));color:#fff}
 </style>
 </head>
 <body>
@@ -535,8 +591,41 @@ dialog[open]::backdrop{animation:fadebd .3s ease}
     <div class="linkrow"><input id="linkInp" class="inp" type="url" placeholder="Paste a link to a sound or clip" autocomplete="off"><button id="linkGo" class="btn primary">Get</button></div>
     <div class="small">Works with direct mp3/mp4 links and most soundboard sites. YouTube and TikTok links can't be downloaded. Save the video first and use "From a video".</div>
   </div>
+  <button class="opt" id="optCombo"><div class="oi"><i class="ix" data-ic="layers"></i></div><div><b>New combo</b><span>Chain sounds into one button, e.g. drumroll then cymbal</span></div></button>
+  <button class="opt" id="optPack"><div class="oi"><i class="ix" data-ic="share"></i></div><div><b>Import a pack</b><span>Add a sound pack (or backup) a mate sent you</span></div></button>
   <button class="textbtn" id="restoreBtn">Restore built-in sounds I deleted</button>
   <div class="btns"><button class="btn" data-close>Close</button></div>
+</div></dialog>
+
+<!-- combo sheet -->
+<dialog id="comboSheet"><div class="sheet">
+  <div class="grab"></div>
+  <h2 id="cTitle">New combo</h2>
+  <div class="field"><label>Name</label><input id="cName" class="inp" maxlength="48" placeholder="e.g. Drumroll + cymbal"></div>
+  <div class="field"><label>Sounds in order <span id="cCount" style="opacity:.6"></span></label>
+    <div class="steps" id="cSteps"></div>
+    <input id="cFind" class="inp" placeholder="Search sounds to add…" autocomplete="off">
+    <div class="pickl" id="cList"></div></div>
+  <div class="field"><label>Gap between sounds <span id="cGapTxt" style="opacity:.6"></span></label><input id="cGap" type="range" min="-1000" max="2000" step="50">
+    <div class="small">Below zero makes them overlap.</div></div>
+  <div class="btns"><button class="btn danger" id="cDel" hidden>Delete</button><button class="btn" id="cTest"><i class="ix" data-ic="play"></i> Test</button><button class="btn primary" id="cSave">Save combo</button></div>
+</div></dialog>
+
+<!-- what's new sheet -->
+<dialog id="newSheet"><div class="sheet">
+  <div class="grab"></div>
+  <div class="newhead"><div class="newbadge" id="newVer"></div><h2 id="newTitle">What's new</h2></div>
+  <div id="newList" class="newlist"></div>
+  <div class="btns"><button class="btn primary" data-close autofocus>Let's go</button></div>
+</div></dialog>
+
+<!-- guest PIN sheet -->
+<dialog id="pinSheet"><div class="sheet">
+  <div class="grab"></div>
+  <h2>Join as a guest</h2>
+  <div class="small" style="margin-bottom:12px">Ask the owner for the PIN. You can play and stop sounds; you can't change anything.</div>
+  <input id="pinInp" class="inp" inputmode="numeric" maxlength="6" placeholder="PIN" style="font-size:24px;text-align:center;letter-spacing:.3em">
+  <div class="btns"><button class="btn primary" id="pinGo">Join</button></div>
 </div></dialog>
 
 <!-- voice changer sheet -->
@@ -549,6 +638,13 @@ dialog[open]::backdrop{animation:fadebd .3s ease}
   <div class="field"><label>Voice commands <span class="aitag">AI</span></label>
     <div class="lenrow" id="cmdRow"><button class="len" data-v="0">Off</button><button class="len" data-v="1">On</button></div>
     <div class="small">Say <b>"Board, play air horn"</b>, "Board, random comedy", "Board, voice robot", "Board, clip that" or "Board, stop". It copes with rough names. With the swear bleeper on, your mates won't hear the command.</div>
+  </div>
+  <div class="field"><label>Voice triggers <span class="aitag">AI</span></label>
+    <div class="lenrow" id="vtRow"><button class="len" data-v="0">Off</button><button class="len" data-v="1">On</button></div>
+    <div class="small">Say a phrase and a sound plays by itself, e.g. "let's go" plays an air horn.</div>
+    <div id="vtList" class="vtlist"></div>
+    <div class="addrow"><input id="vtPhrase" class="inp" placeholder="When I say…" maxlength="40" autocomplete="off"></div>
+    <div class="addrow"><select id="vtSound" class="inp"></select><button class="btn" id="vtAdd"><i class="ix" data-ic="plus"></i> Add</button></div>
   </div>
   <div class="field"><label>Smart volume</label>
     <div class="lenrow" id="lvlRow"><button class="len" data-v="0">Off</button><button class="len" data-v="1">On</button></div>
@@ -570,6 +666,21 @@ dialog[open]::backdrop{animation:fadebd .3s ease}
   <div class="field"><label>Appearance</label>
     <div class="lenrow" id="themeRow"><button class="len" data-t="auto"><i class="ix" data-ic="contrast"></i> Auto</button><button class="len" data-t="light"><i class="ix" data-ic="sun"></i> Light</button><button class="len" data-t="dark"><i class="ix" data-ic="moon"></i> Dark</button></div>
     <div class="small">Auto follows your phone's light/dark setting.</div>
+  </div>
+  <div class="field"><label>Profiles</label>
+    <div class="chips" id="profChips"></div>
+    <div class="addrow"><input id="profName" class="inp" placeholder="Save current setup as… (e.g. R6)" maxlength="32"><button class="btn" id="profSave"><i class="ix" data-ic="plus"></i> Save</button></div>
+    <div class="small">A profile remembers your voice changer, bleeper, smart volume and clip length. Tap one to switch, hold to delete.</div>
+  </div>
+  <div class="field"><label>Theme colour</label><div class="accents" id="accRow"></div></div>
+  <div class="field"><label>Guest mode</label>
+    <div class="lenrow" id="guestRow"><button class="len" data-v="0">Off</button><button class="len" data-v="1">On</button></div>
+    <div class="addrow"><input id="guestPin" class="inp" inputmode="numeric" maxlength="6" placeholder="Set a 4-6 digit PIN"><button class="btn" id="guestPinSave">Set PIN</button></div>
+    <div class="small" id="guestTxt">Mates on your Wi-Fi open the guest link and enter the PIN. They can play and stop sounds only.</div>
+  </div>
+  <div class="field"><label>PC extras</label>
+    <div class="small">Stop-all hotkey</div><select id="stopHot" class="inp"></select>
+    <div class="small" style="margin-top:8px">Stream overlay for OBS: add a Browser Source with <b id="ovUrl"></b></div>
   </div>
   <div class="field"><label>Swear bleeper</label>
     <div class="lenrow" id="bleepRow"><button class="len" data-b="0">Off</button><button class="len" data-b="1"><i class="ix" data-ic="bleep"></i> On</button></div>
@@ -593,7 +704,7 @@ dialog[open]::backdrop{animation:fadebd .3s ease}
     <button class="btn" id="sOpen"><i class="ix" data-ic="folder"></i> Open sounds folder on PC</button>
     <button class="btn" id="sBackAll"><i class="ix" data-ic="download"></i> Back up all my sounds (.zip)</button>
     <button class="btn" id="sBackClips"><i class="ix" data-ic="download"></i> Back up just Clips (.zip)</button>
-    <button class="btn" id="sRestore"><i class="ix" data-ic="upload"></i> Restore from a backup</button>
+    <button class="btn" id="sRestore"><i class="ix" data-ic="upload"></i> Import a pack or backup</button>
     <button class="btn" id="sRestart"><i class="ix" data-ic="refresh"></i> <span>Restart &amp; check for updates</span></button>
     <div class="small" id="verTxt"></div>
     <div class="small">Backups include your clips, imported sounds, favourites, volumes, emojis and categories. Keep the zip somewhere safe (Google Drive, iCloud, a USB stick) and restore it on any PC.</div>
@@ -610,6 +721,16 @@ dialog[open]::backdrop{animation:fadebd .3s ease}
   <div class="field"><label>Category</label><select id="eCat" class="inp"></select></div>
   <div class="field"><label>Volume <span id="eVolTxt"></span></label><input id="eVol" type="range" min="0" max="200" step="5"></div>
   <div class="field"><label>Colour</label><div id="eColors" class="swatches"></div></div>
+  <details class="fxbox" id="eFx"><summary><i class="ix" data-ic="wand"></i> Effects &amp; hotkey <span id="eFxSum"></span></summary>
+    <div class="field"><label>Speed <span id="eRateTxt"></span></label><input id="eRate" type="range" min="0.5" max="2" step="0.05"></div>
+    <div class="field"><label>Fade in <span id="eFiTxt"></span></label><input id="eFi" type="range" min="0" max="3" step="0.1"></div>
+    <div class="field"><label>Fade out <span id="eFoTxt"></span></label><input id="eFo" type="range" min="0" max="3" step="0.1"></div>
+    <div class="field"><label>Repeat <span id="eRepTxt"></span></label><input id="eRep" type="range" min="1" max="10" step="1"></div>
+    <div class="toggles"><button class="tog" id="eRev">Reverse</button><button class="tog" id="eLoop">Loop until stopped</button></div>
+    <div class="field"><label>PC hotkey</label><select id="eHot" class="inp"></select>
+      <div class="small">Plays this sound from your keyboard, even mid-game. F13-F24 work great with gaming keyboards and macro keys.</div></div>
+    <button class="btn" id="eLink" style="width:100%"><i class="ix" data-ic="link"></i> Copy Stream Deck link</button>
+  </details>
   <div class="btns"><button class="btn" id="eFav"><i class="ix" data-ic="star"></i> Favourite</button><button class="btn" id="eTrim"><i class="ix" data-ic="scissors"></i> Trim</button><button class="btn" id="ePlay"><i class="ix" data-ic="play"></i> Test</button></div>
   <div class="btns"><button class="btn" id="eSave"><i class="ix" data-ic="download"></i> Save to phone</button><button class="btn" id="eShow"><i class="ix" data-ic="folder"></i> Show on PC</button></div>
   <div class="btns"><button class="btn" id="eLeft"><i class="ix" data-ic="chevL"></i> Move</button><button class="btn" id="eRight">Move <i class="ix" data-ic="chevR"></i></button></div>
@@ -638,9 +759,20 @@ dialog[open]::backdrop{animation:fadebd .3s ease}
 
 <script>
 const $ = id => document.getElementById(id);
-const CAT_ORDER = ["Clips","My Sounds","Hype","Comedy","Game","Impacts","Alerts","Drums","Music","Stings","Sci-Fi","Ambience"];
-const CAT_ICON = {"Favourites":"star","All":"grid","Clips":"record","My Sounds":"mic","Hype":"flame","Comedy":"smile","Game":"gamepad","Impacts":"bomb","Alerts":"bell","Drums":"drum","Music":"music","Stings":"film","Sci-Fi":"rocket","Ambience":"leaf"};
+const CAT_ORDER = ["Combos","Clips","My Sounds","Hype","Comedy","Game","Impacts","Alerts","Drums","Music","Stings","Sci-Fi","Ambience"];
+const CAT_ICON = {"Favourites":"star","All":"grid","For you":"sparkle","Combos":"layers","Clips":"record","My Sounds":"mic","Hype":"flame","Comedy":"smile","Game":"gamepad","Impacts":"bomb","Alerts":"bell","Drums":"drum","Music":"music","Stings":"film","Sci-Fi":"rocket","Ambience":"leaf"};
 const ICONS = {
+  cane:'<path d="M9 21V8a4 4 0 0 1 8 0v1"/><path d="M6 21h6"/>',
+  fist:'<path d="M7 11V7.5a1.5 1.5 0 0 1 3 0V10M10 9.5V6.5a1.5 1.5 0 0 1 3 0V10M13 9.5V7a1.5 1.5 0 0 1 3 0v4M16 10a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-1a5 5 0 0 1-5-5v-2.5A1.5 1.5 0 0 1 7.5 11H10"/>',
+  podium:'<path d="M6 10h12l-1.5 11h-9z"/><path d="M12 10V6M10 3.5a2 2 0 0 0 4 0"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  repeat:'<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  message:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  palette:'<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  clip:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+  wand:'<path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/>',
   down:'<path d="M12 4v14M6 12l6 6 6-6"/>', up:'<path d="M12 20V6M6 12l6-6 6 6"/>',
   flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 2 2 2 2s-.5-4 1-7z"/>',
   mask:'<path d="M3 8c3-1 6-1 9 1 3-2 6-2 9-1 0 6-3 9-6 9-1.5 0-2-1-3-2-1 1-1.5 2-3 2-3 0-6-3-6-9z"/><path d="M7.5 11.5h2M14.5 11.5h2"/>',
@@ -774,6 +906,14 @@ const gradVars = g => `--c1:${g[0]};--c2:${g[1]};--c:${g[0]}`;
 const catGrad = c => CAT_GRAD[c] || gradOf({cat: c});
 const SWATCHES = ["#ff3d6e","#ff7a2f","#f7b733","#13c98e","#20b9e8","#5b6cff","#9b5cff","#ff4fd8","#64748b","#1f2937"];
 let sounds = [], status = {playing: [], micOn: false, engineReady: false}, engines = 0, connected = false;
+let combos = [], stats = {}, curSettings = {};
+const GUEST = location.pathname === "/guest";
+if (GUEST) document.documentElement.classList.add("guest");
+// combos show up as pads in their own "Combos" category
+const items = () => combos.length ? sounds.concat(combos.map(c => Object.assign({}, c, {cat: "Combos", isCombo: true}))) : sounds;
+const itemById = id => sounds.find(s => s.id === id) || combos.find(c => c.id === id);
+const pin = () => { try { return sessionStorage.getItem("wb-pin") || ""; } catch (e) { return ""; } };
+const playId = id => GUEST ? api("/api/guest-play", {id, pin: pin()}) : api("/api/play", {id});
 let editing = false, filter = "", cat = localStorage.getItem("sb-cat") || "All", editId = null;
 const playStart = new Map();
 
@@ -799,7 +939,8 @@ function connect() {
   const es = new EventSource("/api/events?role=board");
   es.onopen = () => { connected = true; renderStatus(); if (/^Restarting/.test($("busyTxt").textContent)) { busy(); toast("WindUP-Board restarted"); } };
   es.onerror = () => { connected = false; renderStatus(); };
-  es.addEventListener("state", e => { const d = JSON.parse(e.data); sounds = d.sounds; status = d.status; engines = d.engines; setSettings(d.settings); renderAll(); });
+  es.addEventListener("state", e => { const d = JSON.parse(e.data); sounds = d.sounds; combos = d.combos || []; stats = d.stats || {}; status = d.status; engines = d.engines; setSettings(d.settings); renderAll(); });
+  es.addEventListener("combos", e => { combos = JSON.parse(e.data).combos || []; renderAll(); });
   es.addEventListener("settings", e => setSettings(JSON.parse(e.data)));
   es.addEventListener("clip-ready", e => onClipReady(JSON.parse(e.data)));
   es.addEventListener("clip-error", e => { const d = JSON.parse(e.data); if (d.req === clipReq) { clipDone(); toast(d.error, 4500); } });
@@ -831,9 +972,10 @@ function renderStatus() {
 
 function catList() {
   const counts = {};
-  sounds.forEach(s => counts[s.cat] = (counts[s.cat] || 0) + 1);
+  const all = items();
+  all.forEach(s => counts[s.cat] = (counts[s.cat] || 0) + 1);
   const extra = Object.keys(counts).filter(c => !CAT_ORDER.includes(c)).sort();
-  const list = [["All", sounds.length]];
+  const list = [["All", all.length]];
   const favs = sounds.filter(s => s.fav).length;
   if (favs) list.unshift(["Favourites", favs]);
   [...CAT_ORDER, ...extra].forEach(c => counts[c] && list.push([c, counts[c]]));
@@ -846,7 +988,7 @@ function renderCats() {
 }
 function visible() {
   const q = filter;
-  return sounds.filter(s => (q ? true : cat === "All" || (cat === "Favourites" ? s.fav : s.cat === cat)) &&
+  return items().filter(s => (q ? true : cat === "All" || (cat === "Favourites" ? s.fav : s.cat === cat)) &&
     (!q || s.name.toLowerCase().includes(q) || (s.cat || "").toLowerCase().includes(q) || smartMatch(s, q)));
 }
 // Smart search: forgives typos ("airhron") and knows related words ("laugh" finds haha, lol, giggle...)
@@ -869,16 +1011,30 @@ function smartMatch(s, q) {
   const rel = words.map(w => RELATED[w]).filter(Boolean).join(" ");
   return !!rel && rel.split(" ").some(r => toks.includes(r));
 }
+// "For you": what you play most, weighted towards this time of day and recent use
+function forYou() {
+  const h = new Date().getHours(), now = Date.now() / 1000;
+  return Object.entries(stats).map(([id, st]) => {
+    const it = itemById(id); if (!it || (st.n || 0) < 2) return null;
+    let near = 0; (st.h || []).forEach((c, k) => { const d = Math.min(Math.abs(k - h), 24 - Math.abs(k - h)); near += c * Math.max(0, 1 - d / 4); });
+    const recent = st.last ? Math.max(0, 1 - (now - st.last) / (86400 * 7)) : 0;
+    return [Object.assign({}, it, it.steps ? {cat: "Combos", isCombo: true} : {}), near * 2 + Math.log2(1 + st.n) + recent * 3];
+  }).filter(Boolean).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
+}
 function renderGrid() {
   const list = visible();
   const pad = s => {
     const v = Math.round((s.volume ?? 1) * 100);
     const meta = [editing && v !== 100 ? v + "%" : "", fmtDur(s.dur)].filter(Boolean).join(" ");
-    return `<button class="pad${s.fav ? " isfav" : ""}" data-id="${esc(s.id)}" style="${gradVars(gradOf(s))}"><span class="fv" title="${s.fav ? "Remove from favourites" : "Add to favourites"}">${icon("star")}</span><span class="meta">${meta}</span>` +
+    const fx = (s.rate && s.rate !== 1) || s.reverse || s.loop || (s.repeat > 1) ? `<span class="fxdot" title="Has effects">${icon("wand")}</span>` : "";
+    const hk = s.hotkey ? `<span class="hk">${esc(s.hotkey)}</span>` : "";
+    return `<button class="pad${s.fav ? " isfav" : ""}${s.isCombo ? " combo" : ""}" data-id="${esc(s.id)}" style="${gradVars(gradOf(s))}">${s.isCombo || GUEST ? "" : `<span class="fv" title="${s.fav ? "Remove from favourites" : "Add to favourites"}">${icon("star")}</span>`}<span class="meta">${meta}</span>${fx}${hk}` +
       `<span class="ico"><i>${icon(iconFor(s))}</i><em><b></b><b></b><b></b></em></span><span class="nm">${esc(s.name)}</span><span class="bar"></span><span class="shine"></span></button>`;
   };
   let html = "";
   if (cat === "All" && !filter) {
+    const fy = forYou();
+    if (fy.length >= 3) html += `<section class="sec foryou"><div class="sech"><span class="bubble" style="${gradVars(["#22d3ee", "#7c5cff"])}">${icon("sparkle")}</span>For you<em class="fytag">right now</em></div><div class="favs">${fy.map(pad).join("")}</div></section>`;
     const favs = list.filter(s => s.fav);
     if (favs.length) html += `<section class="sec"><div class="sech"><span class="bubble" style="${gradVars(CAT_GRAD.Favourites)}">${icon("star")}</span>Favourites<b>${favs.length}</b></div><div class="favs">${favs.map(pad).join("")}</div></section>`;
     for (const [c, n] of catList()) {
@@ -886,7 +1042,11 @@ function renderGrid() {
       const items = list.filter(s => s.cat === c); if (!items.length) continue;
       html += `<section class="sec"><div class="sech"><span class="bubble" style="${gradVars(catGrad(c))}">${icon(CAT_ICON[c] || "folder")}</span>${esc(c)}<b>${n}</b><button class="see" data-c="${esc(c)}">See all ›</button></div><div class="grid">${items.map(pad).join("")}</div></section>`;
     }
-  } else html = `<div class="grid" style="padding-top:8px">${list.map(pad).join("")}</div>`;
+  } else {
+    const shareable = !["All", "Favourites", "Combos"].includes(cat) && !filter && list.length && !GUEST;
+    html = (shareable ? `<div class="catbar"><span>${list.length} sounds</span><button class="sharecat" data-c="${esc(cat)}">${icon("share")} Share as a pack</button></div>` : "") +
+      `<div class="grid" style="padding-top:8px">${list.map(pad).join("")}</div>`;
+  }
   $("grid").innerHTML = html;
   const view = cat + "|" + filter;
   if (view !== renderGrid.last) {
@@ -917,10 +1077,10 @@ function renderPlaying(fresh) {
   document.querySelectorAll(".pad").forEach(p => {
     const id = p.dataset.id, on = playing.has(id), was = p.classList.contains("playing");
     p.classList.toggle("playing", on);
-    if (on && (!was || fresh) && !playStart.has(id)) { playStart.set(id, 1); animateBar(p, sounds.find(s => s.id === id) || {}); }
+    if (on && (!was || fresh) && !playStart.has(id)) { playStart.set(id, 1); animateBar(p, itemById(id) || {}); }
     if (!on) { const b = p.querySelector(".bar"); if (b) b.style.animation = "none"; }
   });
-  const names = [...playing].map(id => sounds.find(s => s.id === id)).filter(Boolean);
+  const names = [...playing].map(itemById).filter(Boolean);
   $("np").classList.toggle("show", names.length > 0);
   document.body.classList.toggle("busyplay", names.length > 0);
   if (names.length) $("npTxt").textContent = names[0].name + (names.length > 1 ? `  +${names.length - 1} more` : "");
@@ -966,7 +1126,8 @@ $("grid").addEventListener("pointerdown", e => {
   const p = e.target.closest(".pad"); if (!p || e.target.closest(".fv")) return;
   held = false;
   clearTimeout(holdTimer);
-  holdTimer = setTimeout(() => { held = true; buzz(30); openEdit(p.dataset.id); }, 480);
+  if (GUEST) return;
+  holdTimer = setTimeout(() => { held = true; buzz(30); p.classList.contains("combo") ? openCombo(p.dataset.id) : openEdit(p.dataset.id); }, 480);
 });
 ["pointerup", "pointerleave", "pointercancel"].forEach(ev => $("grid").addEventListener(ev, () => clearTimeout(holdTimer)));
 $("grid").addEventListener("scroll", () => clearTimeout(holdTimer), {passive: true});
@@ -986,12 +1147,12 @@ $("grid").addEventListener("click", async e => {
   }
   const p = e.target.closest(".pad"); if (!p || held) return;
   const id = p.dataset.id;
-  if (editing) return openEdit(id);
+  if (editing && !GUEST) return p.classList.contains("combo") ? openCombo(id) : openEdit(id);
   p.classList.add("tap"); setTimeout(() => p.classList.remove("tap"), 450);
   tapFx(p, e);
   buzz(10);
-  if (p.classList.contains("playing")) animateBar(p, sounds.find(s => s.id === id) || {});
-  try { await api("/api/play", {id}); } catch (err) { toast(err.message); }
+  if (p.classList.contains("playing")) animateBar(p, itemById(id) || {});
+  try { await playId(id); } catch (err) { toast(err.message); if (GUEST && /PIN/.test(err.message)) askPin(); }
 });
 $("grid").addEventListener("click", e => {
   const b = e.target.closest(".see"); if (!b) return;
@@ -1005,7 +1166,7 @@ $("cats").onclick = e => {
   b.scrollIntoView({inline: "center", block: "nearest", behavior: "smooth"});
 };
 $("search").oninput = e => { filter = e.target.value.trim().toLowerCase(); renderGrid(); };
-const stopAll = () => { buzz(25); api("/api/stop", {}).catch(e => toast(e.message)); };
+const stopAll = () => { buzz(25); (GUEST ? api("/api/guest-play", {stop: true, pin: pin()}) : api("/api/stop", {})).catch(e => toast(e.message)); };
 $("stopBtn").onclick = stopAll; $("npStop").onclick = stopAll;
 $("micBtn").onclick = () => { buzz(10); api("/api/mic", {on: !status.micOn}).catch(e => toast(e.message)); };
 $("editBtn").onclick = () => { editing = !editing; $("editBtn").classList.toggle("on", editing); renderGrid(); if (editing) toast("Tap a sound to edit. Tip: you can also hold any sound"); };
@@ -1040,7 +1201,39 @@ function fillEdit(full) {
   $("eVolTxt").textContent = $("eVol").value + "%";
   $("eColors").querySelectorAll(".sw").forEach(el => el.classList.toggle("sel", (el.dataset.c || null) === (s.color || null) || (!s.color && !el.dataset.c)));
   $("eFav").innerHTML = icon("star", s.fav ? "filled" : "") + (s.fav ? " Favourited" : " Favourite"); $("eFav").classList.toggle("on", !!s.fav);
+  if (full) {
+    $("eRate").value = s.rate || 1; $("eFi").value = s.fadeIn || 0; $("eFo").value = s.fadeOut || 0; $("eRep").value = s.repeat || 1;
+    hotOptions($("eHot"), s.hotkey || "");
+  }
+  fxLabels(s);
 }
+const HOTKEYS = [...Array.from({length: 12}, (_, i) => "F" + (13 + i)), ...Array.from({length: 10}, (_, i) => "Num" + i), "Num*", "Num+", "Num-", "Num/",
+  ...Array.from({length: 9}, (_, i) => "Ctrl+Alt+" + (i + 1)), ...Array.from({length: 12}, (_, i) => "Ctrl+Shift+F" + (i + 1)), "Pause", "Scrolllock"];
+function hotOptions(sel, cur) {
+  const used = new Map(sounds.filter(x => x.hotkey && x.id !== editId).map(x => [x.hotkey, x.name]));
+  if (curSettings.stopHotkey) used.set(curSettings.stopHotkey, "Stop all");
+  sel.innerHTML = `<option value="">None</option>` + HOTKEYS.map(k => `<option value="${k}"${k === cur ? " selected" : ""}>${k}${used.has(k) && sel.id !== "stopHot" ? "  (on " + esc(used.get(k)) + ")" : ""}</option>`).join("");
+  if (cur && !HOTKEYS.includes(cur)) sel.insertAdjacentHTML("beforeend", `<option selected>${esc(cur)}</option>`);
+}
+function fxLabels(s) {
+  const r = +$("eRate").value, fi = +$("eFi").value, fo = +$("eFo").value, rep = +$("eRep").value;
+  $("eRateTxt").textContent = r.toFixed(2).replace(/0$/, "") + "x"; $("eFiTxt").textContent = fi ? fi.toFixed(1) + "s" : "off";
+  $("eFoTxt").textContent = fo ? fo.toFixed(1) + "s" : "off"; $("eRepTxt").textContent = rep > 1 ? rep + " times" : "once";
+  $("eRev").classList.toggle("on", !!s.reverse); $("eLoop").classList.toggle("on", !!s.loop);
+  const bits = [r !== 1 && r + "x", s.reverse && "reversed", s.loop && "loops", rep > 1 && "x" + rep, (fi || fo) && "fades", s.hotkey].filter(Boolean);
+  $("eFxSum").textContent = bits.length ? "· " + bits.join(", ") : "";
+}
+const fxSlide = (id, key) => { $(id).oninput = e => { const s = sounds.find(x => x.id === editId); if (!s) return; s[key] = +e.target.value; fxLabels(s); saveEdit({[key]: +e.target.value}); }; };
+fxSlide("eRate", "rate"); fxSlide("eFi", "fadeIn"); fxSlide("eFo", "fadeOut"); fxSlide("eRep", "repeat");
+$("eRev").onclick = () => { const s = sounds.find(x => x.id === editId); s.reverse = !s.reverse; fxLabels(s); api("/api/update", {id: editId, reverse: s.reverse}).catch(e => toast(e.message)); };
+$("eLoop").onclick = () => { const s = sounds.find(x => x.id === editId); s.loop = !s.loop; fxLabels(s); api("/api/update", {id: editId, loop: s.loop}).catch(e => toast(e.message)); };
+$("eHot").onchange = e => api("/api/update", {id: editId, hotkey: e.target.value}).then(() => toast(e.target.value ? "Press " + e.target.value + " on your PC to play it" : "Hotkey removed")).catch(err => toast(err.message));
+$("eLink").onclick = async () => {
+  const s = sounds.find(x => x.id === editId); if (!s) return;
+  const base = await fetch("/api/info").then(r => r.json()).then(d => d.url).catch(() => location.origin + "/");
+  const url = base.replace(/\/$/, "") + "/t/" + encodeURIComponent(s.name);
+  try { await navigator.clipboard.writeText(url); toast("Copied: " + url, 3500); } catch (e) { prompt("Stream Deck link (use the API Request / Website action):", url); }
+};
 $("eName").oninput = e => saveEdit({name: e.target.value});
 function setPick(id, cur) { $(id).querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.i === cur)); }
 function buildPick(id, onPick) {
@@ -1324,7 +1517,8 @@ const LENS = [5, 10, 15, 20, 30, 45, 60];
 var swearFilter = false, swearWords = [], fxState = {voiceFx: "normal", voicePitch: 0, voiceMix: 100, voiceCommands: false, autoLevel: true};
 const FXP = [["normal","Normal","mic"],["deep","Deep","down"],["demon","Demon","flame"],["villain","Villain","mask"],["chipmunk","Chipmunk","up"],["helium","Helium","balloon"],
   ["robot","Robot","bot"],["alien","Alien","alien"],["radio","Radio","radio"],["megaphone","Megaphone","mega"],["cave","Cave","mountain"],["ghost","Ghost","ghost"],
-  ["underwater","Underwater","drop"],["telephone","Phone call","phone"]];
+  ["underwater","Underwater","drop"],["telephone","Phone call","phone"],["announcer","Announcer","mega"],["trailer","Movie trailer","film"],
+  ["oldman","Old man","cane"],["cartoon","Cartoon","star"],["tough","Tough guy","fist"],["newsreader","Newsreader","news"],["podium","Big speech","podium"]];
 function renderFx() {
   const st = fxState, t = document.getElementById("fxTiles"); if (!t) return;
   if (!t.children.length) t.innerHTML = FXP.map(([k, n, ic]) => `<button class="fxt" data-fx="${k}">${icon(ic)}<span>${n}</span></button>`).join("");
@@ -1347,6 +1541,9 @@ async function saveWords(body) {
 }
 function setSettings(st) {
   if (!st) return;
+  curSettings = st;
+  if (st.accent) applyAccent(st.accent);
+  try { renderExtras(st); } catch (e) {}
   swearFilter = !!st.swearFilter; swearWords = st.swearWords || []; renderWords();
   for (const k of Object.keys(fxState)) if (k in st) fxState[k] = st[k];
   renderFx();
@@ -1380,7 +1577,119 @@ function addWords() {
   $("wAdd").value = ""; swearWords = [...new Set([...swearWords, ...add])].sort(); renderWords(); saveWords({swearWords}); toast("Added " + add.join(", "));
 }
 $("wAddBtn").onclick = addWords;
-$("fxBtn").onclick = () => { renderFx(); $("fxSheet").showModal(); };
+
+// ---------- Combos ----------
+let comboId = null, cSteps = [];
+function openCombo(id) {
+  const c = combos.find(x => x.id === id);
+  comboId = c ? c.id : null; cSteps = c ? [...c.steps] : [];
+  $("cTitle").textContent = c ? "Edit combo" : "New combo"; $("cName").value = c ? c.name : "";
+  $("cGap").value = c ? c.gap : 150; $("cDel").hidden = !c; $("cFind").value = "";
+  renderCombo(); $("comboSheet").showModal();
+}
+function renderCombo() {
+  $("cSteps").innerHTML = cSteps.length ? cSteps.map((id, k) => { const x = sounds.find(s => s.id === id); return x ? `<button class="step" data-k="${k}"><b>${k + 1}</b>${esc(x.name)}<span class="x">✕</span></button>` : ""; }).join("") : `<div class="small">Tap sounds below to add them in order.</div>`;
+  $("cCount").textContent = cSteps.length ? "(" + cSteps.length + ")" : "";
+  const g = +$("cGap").value; $("cGapTxt").textContent = (g > 0 ? "+" : "") + (g / 1000).toFixed(2) + "s";
+  const q = $("cFind").value.trim().toLowerCase();
+  const pool = sounds.filter(x => !q || x.name.toLowerCase().includes(q) || smartMatch(x, q)).slice(0, 40);
+  $("cList").innerHTML = pool.map(x => `<button data-id="${esc(x.id)}">${icon(iconFor(x))}<span>${esc(x.name)}</span><small>${esc(x.cat)}</small></button>`).join("");
+}
+$("cList").onclick = e => { const b = e.target.closest("button"); if (!b || cSteps.length >= 12) return; buzz(8); cSteps.push(b.dataset.id); renderCombo(); };
+$("cSteps").onclick = e => { const b = e.target.closest(".step"); if (!b) return; cSteps.splice(+b.dataset.k, 1); renderCombo(); };
+$("cFind").oninput = renderCombo; $("cGap").oninput = renderCombo;
+$("cSave").onclick = async () => {
+  if (!cSteps.length) return toast("Add at least one sound");
+  try { const c = await api("/api/combo", {id: comboId, name: $("cName").value || sounds.find(s => s.id === cSteps[0]).name + " combo", steps: cSteps, gap: +$("cGap").value}); comboId = c.id; $("comboSheet").close(); toast("Combo saved"); }
+  catch (e) { toast(e.message); }
+};
+$("cTest").onclick = async () => { if (!cSteps.length) return; try { const c = await api("/api/combo", {id: comboId, name: $("cName").value || "Combo", steps: cSteps, gap: +$("cGap").value}); comboId = c.id; $("cDel").hidden = false; await api("/api/play", {id: c.id}); } catch (e) { toast(e.message); } };
+$("cDel").onclick = async () => { if (!comboId) return; await api("/api/combo-delete", {id: comboId}).catch(() => {}); $("comboSheet").close(); toast("Combo deleted"); };
+$("optCombo").onclick = () => { $("addSheet").close(); openCombo(null); };
+$("optPack").onclick = () => { $("addSheet").close(); $("restoreFile").click(); };
+
+// ---------- Share a category as a pack ----------
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".sharecat"); if (!b) return;
+  busy("Packing " + b.dataset.c + "…");
+  location.href = "/api/backup?scope=" + encodeURIComponent("cat:" + b.dataset.c);
+  setTimeout(() => { busy(); toast("Send the zip to a mate. They tap + then Import a pack.", 4500); }, 1800);
+});
+
+// ---------- Profiles, theme colour, guest mode, PC extras ----------
+const ACCENTS = [["purple", "#7c5cff", "#ff4fd8"], ["ocean", "#2f7bff", "#22d3ee"], ["sunset", "#ff6a3d", "#ff3b8d"], ["toxic", "#16c35b", "#c6f432"], ["gold", "#f59e0b", "#ffd447"], ["crimson", "#e11d48", "#ff7a59"], ["ice", "#7dd3fc", "#c4b5fd"]];
+function applyAccent(a) {
+  document.documentElement.dataset.accent = a || "purple";
+  try { localStorage.setItem("sb-accent", a || "purple"); } catch (e) {}
+}
+function renderExtras(st) {
+  $("profChips").innerHTML = (st.profiles || []).map(p => `<button class="chip${p.name === st.activeProfile ? " on" : ""}" data-p="${esc(p.name)}">${icon("user")}${esc(p.name)}</button>`).join("") || `<span class="small">No profiles yet.</span>`;
+  $("accRow").innerHTML = ACCENTS.map(([k, a, b]) => `<button class="acc${(st.accent || "purple") === k ? " on" : ""}" data-a="${k}" style="background:linear-gradient(135deg,${a},${b})" title="${k}"></button>`).join("");
+  $("guestRow").querySelectorAll(".len").forEach(b => b.classList.toggle("on", (b.dataset.v === "1") === !!st.guestOn));
+  fetch("/api/info").then(r => r.json()).then(d => {
+    const base = d.url.replace(/\/$/, "");
+    $("guestTxt").innerHTML = st.guestOn ? (st.guestPin ? `Guest link: <b>${esc(base)}/guest</b> (PIN set). They can only play and stop sounds.` : `Set a PIN to finish turning guest mode on.`) : `Mates on your Wi-Fi open the guest link and enter the PIN. They can play and stop sounds only.`;
+    $("ovUrl").textContent = "http://localhost:8765/overlay";
+  }).catch(() => {});
+  hotOptions($("stopHot"), st.stopHotkey || "");
+  vtRender(st);
+}
+$("profChips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b && b.dataset.p && !profHeld) api("/api/profile", {action: "load", name: b.dataset.p}).then(st => { setSettings(st); toast("Switched to " + b.dataset.p); }).catch(err => toast(err.message)); });
+let profHeld = false, profT;
+$("profChips").addEventListener("pointerdown", e => { const b = e.target.closest(".chip"); profHeld = false; if (!b || !b.dataset.p) return; profT = setTimeout(() => { profHeld = true; if (confirm("Delete profile " + b.dataset.p + "?")) api("/api/profile", {action: "delete", name: b.dataset.p}).then(setSettings); }, 600); });
+["pointerup", "pointerleave"].forEach(ev => $("profChips").addEventListener(ev, () => clearTimeout(profT)));
+$("profSave").onclick = () => { const n = $("profName").value.trim(); if (!n) return toast("Give it a name, e.g. R6 or Discord"); api("/api/profile", {action: "save", name: n}).then(st => { $("profName").value = ""; setSettings(st); toast("Saved " + n); }).catch(e => toast(e.message)); };
+$("accRow").onclick = e => { const b = e.target.closest(".acc"); if (!b) return; applyAccent(b.dataset.a); saveWords({accent: b.dataset.a}); };
+$("guestRow").onclick = e => { const b = e.target.closest(".len"); if (b) saveWords({guestOn: b.dataset.v === "1"}); };
+$("guestPinSave").onclick = () => { const v = $("guestPin").value.replace(/\D/g, ""); if (v.length < 4) return toast("Use 4 to 6 digits"); saveWords({guestPin: v}).then(() => { $("guestPin").value = ""; toast("PIN set"); }); };
+$("stopHot").onchange = e => saveWords({stopHotkey: e.target.value}).then(() => toast(e.target.value ? "Press " + e.target.value + " on your PC to stop everything" : "Stop hotkey removed"));
+
+// ---------- Voice triggers ----------
+function vtRender(st) {
+  const list = st.triggers || [];
+  $("vtRow").querySelectorAll(".len").forEach(b => b.classList.toggle("on", (b.dataset.v === "1") === !!st.voiceTriggers));
+  $("vtList").innerHTML = list.map((t, k) => `<div class="vt"><span>"${esc(t.phrase)}"</span>${icon("chevR")}<b>${esc((itemById(t.id) || {}).name || "?")}</b><button data-k="${k}">✕</button></div>`).join("");
+  if (!$("vtSound").options.length || $("vtSound").dataset.n != sounds.length) {
+    $("vtSound").innerHTML = items().slice().sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
+    $("vtSound").dataset.n = sounds.length;
+  }
+}
+$("vtRow").onclick = e => { const b = e.target.closest(".len"); if (b) saveWords({voiceTriggers: b.dataset.v === "1"}); };
+$("vtAdd").onclick = () => {
+  const ph = $("vtPhrase").value.trim(); if (ph.length < 2) return toast("Type the phrase to listen for");
+  const list = [...(curSettings.triggers || []), {phrase: ph, id: $("vtSound").value}];
+  saveWords({triggers: list, voiceTriggers: true}).then(() => { $("vtPhrase").value = ""; toast("Say \"" + ph + "\" to play it"); });
+};
+$("vtList").onclick = e => { const b = e.target.closest("button[data-k]"); if (!b) return; const list = [...(curSettings.triggers || [])]; list.splice(+b.dataset.k, 1); saveWords({triggers: list}); };
+
+// ---------- Guest mode ----------
+function askPin() { $("pinSheet").showModal(); setTimeout(() => $("pinInp").focus(), 200); }
+$("pinGo").onclick = async () => {
+  const v = $("pinInp").value.replace(/\D/g, "");
+  try { sessionStorage.setItem("wb-pin", v); } catch (e) {}
+  try { await api("/api/guest-play", {id: "__check__", pin: v}); }
+  catch (e) { if (/PIN|off/.test(e.message)) return toast(e.message); }
+  $("pinSheet").close(); toast("You're in. Tap a sound!");
+};
+if (GUEST && !pin()) setTimeout(askPin, 600);
+
+// ---------- What's new ----------
+async function whatsNew() {
+  if (GUEST) return;
+  try {
+    const [info, log] = await Promise.all([fetch("/api/info").then(r => r.json()), fetch("/changelog.json").then(r => r.json())]);
+    let seen = ""; try { seen = localStorage.getItem("wb-seen") || ""; } catch (e) {}
+    if (seen === info.version) return;
+    const rel = log.find(x => x.version === info.version) || log[0]; if (!rel) return;
+    $("newVer").textContent = "v" + rel.version; $("newTitle").textContent = rel.title || "What's new";
+    $("newList").innerHTML = rel.items.map(([ic, t, d], k) => `<div class="nw" style="--k:${k}"><span class="nwi">${icon(ic)}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></div>`).join("");
+    $("newSheet").showModal();
+    try { localStorage.setItem("wb-seen", info.version); } catch (e) {}
+  } catch (e) {}
+}
+setTimeout(whatsNew, 1400);
+try { applyAccent(localStorage.getItem("sb-accent")); } catch (e) {}
+$("fxBtn").onclick = () => { renderFx(); vtRender(curSettings); $("fxSheet").showModal(); };
 $("fxTiles").onclick = e => { const b = e.target.closest(".fxt"); if (!b) return; buzz(10); fxState.voiceFx = b.dataset.fx; renderFx(); saveWords({voiceFx: b.dataset.fx}); };
 let fxTimer;
 $("fxPitch").oninput = e => { fxState.voicePitch = +e.target.value; renderFx(); clearTimeout(fxTimer); fxTimer = setTimeout(() => saveWords({voicePitch: fxState.voicePitch}), 250); };
@@ -1539,13 +1848,13 @@ function drawLogo(word) {
     }
   }));
   const W = cols * cw, H = 6 * ch;
-  $("asciiLogo").innerHTML = `<svg viewBox="-2 -2 ${W + 4} ${H + 4}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${W * 1.6}" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".2" stop-color="#b65cf0"/><stop offset=".4" stop-color="#ff4fd8"/><stop offset=".6" stop-color="#9664ff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${W * 1.6} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs><path d="${blocks}" fill="url(#lgrad)"/><path d="${lines}" fill="none" stroke="url(#lgrad)" stroke-width="1.6" stroke-opacity=".75" stroke-linecap="square"/></svg>`;
+  $("asciiLogo").innerHTML = `<svg viewBox="-2 -2 ${W + 4} ${H + 4}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lgrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${W * 1.6}" y2="0"><stop offset="0" style="stop-color:var(--a1,#7c5cff)"/><stop offset=".2" style="stop-color:var(--a3,#b65cf0)"/><stop offset=".4" style="stop-color:var(--a2,#ff4fd8)"/><stop offset=".6" stop-color="#9664ff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" style="stop-color:var(--a1,#7c5cff)"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${W * 1.6} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs><path d="${blocks}" fill="url(#lgrad)"/><path d="${lines}" fill="none" stroke="url(#lgrad)" stroke-width="1.6" stroke-opacity=".75" stroke-linecap="square"/></svg>`;
   // equaliser bars, like the line under the logo in the PC window
   const bars = "▁▂▃▅▆▇█▇▆▅▃▂▁▂▄▆█▆▄▂▁▃▅▇▅▃▁", lv = {"▁": 1, "▂": 2, "▃": 3, "▄": 4, "▅": 5, "▆": 6, "▇": 7, "█": 8};
   const n = 56, bw = 4, gap = 2, EW = n * (bw + gap);
   let eq = "";
   for (let i = 0; i < n; i++) { const h = lv[bars[i % bars.length]] * 1.75; eq += `<rect x="${i * (bw + gap)}" y="${15 - h}" width="${bw}" height="${h}" rx="1" style="animation-delay:-${((i * 0.37) % 1.6).toFixed(2)}s"/>`; }
-  $("eqLine").innerHTML = `<svg viewBox="0 0 ${EW} 15" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="egrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${EW * 1.6}" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".2" stop-color="#b65cf0"/><stop offset=".4" stop-color="#ff4fd8"/><stop offset=".6" stop-color="#9664ff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cff"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${EW * 1.6} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs><g fill="url(#egrad)">${eq}</g></svg>`;
+  $("eqLine").innerHTML = `<svg viewBox="0 0 ${EW} 15" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="egrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${EW * 1.6}" y2="0"><stop offset="0" style="stop-color:var(--a1,#7c5cff)"/><stop offset=".2" style="stop-color:var(--a3,#b65cf0)"/><stop offset=".4" style="stop-color:var(--a2,#ff4fd8)"/><stop offset=".6" stop-color="#9664ff"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" style="stop-color:var(--a1,#7c5cff)"/>${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : `<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${EW * 1.6} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs><g fill="url(#egrad)">${eq}</g></svg>`;
 }
 drawLogo("WINDUP-BOARD");
 document.querySelectorAll("[data-ic]").forEach(el => { el.outerHTML = icon(el.dataset.ic); });
