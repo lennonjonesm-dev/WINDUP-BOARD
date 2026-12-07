@@ -1,5 +1,37 @@
 [
  {
+  "version": "2.3.0",
+  "date": "2026-12-07",
+  "title": "Setup checker",
+  "items": [
+   [
+    "shield",
+    "Setup checker",
+    "Settings → Run setup check (or Check on the PC). It tests everything and tells you exactly what to fix."
+   ],
+   [
+    "wave",
+    "Real cable test",
+    "Plays a short quiet beep into VB-Cable and listens for it coming out the other end, so you know Discord can hear your sounds."
+   ],
+   [
+    "mic",
+    "Mic test",
+    "Checks your real mic is picked (not the cable, which causes echo) and that it can hear you."
+   ],
+   [
+    "wand",
+    "One-tap fixes",
+    "Most problems have a Fix button on the PC: pick CABLE Input, start the engine, turn your mic on and more."
+   ],
+   [
+    "alert",
+    "Catches the sneaky stuff",
+    "Engine open twice (double sounds), hotkeys clashing with other apps, games not using the cable, no phone connected."
+   ]
+  ]
+ },
+ {
   "version": "2.2.0",
   "date": "2026-12-06",
   "title": "The big one",

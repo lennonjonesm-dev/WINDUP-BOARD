@@ -194,6 +194,31 @@ button.ghost:active{transform:scale(.96)}
 .board{position:relative}
 .stats,.bleepstate{animation:cardin .4s ease backwards}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.chkbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:5px 10px;font:700 12px var(--head);cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .2s}
+.chkbtn .ic{width:15px;height:15px;color:#22e3a0}
+.chkbtn:hover{transform:translateY(-1px);border-color:#22e3a0}
+.chkpanel{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);animation:cardin .35s ease}
+.chkcard{width:min(720px,100%);max-height:100%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.chkhead{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;margin-bottom:14px}
+.chkhead b{font:800 22px var(--head);letter-spacing:-.01em}.chkhead small{grid-column:2;color:var(--dim);font-size:13px}
+.chkhead>span{grid-row:span 2}
+.chkspin{width:40px;height:40px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--a2);animation:spinr .8s linear infinite}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.chkbig{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;animation:tilepop .45s cubic-bezier(.34,1.56,.64,1)}
+.chkbig .ic{width:26px;height:26px}
+.chkbig.ok{background:linear-gradient(135deg,#13b67c,#22e3a0)}.chkbig.warn{background:linear-gradient(135deg,#f59e0b,#ffc24b)}.chkbig.fail{background:linear-gradient(135deg,#e11d48,#ff5c7a)}
+.chksay{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;margin-bottom:12px;font:700 14px var(--head);color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));animation:livedot 1.2s ease-in-out infinite}
+.chksay .ic{width:18px;height:18px}
+.chklist{display:flex;flex-direction:column;gap:8px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--input);animation:cardin .4s ease backwards}
+.chk .ci{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;color:#fff}
+.chk .ci .ic{width:17px;height:17px}
+.chk.ok .ci{background:#16b97d}.chk.warn .ci{background:#f2a20c}.chk.fail .ci{background:#e5334f}.chk.info .ci{background:#3b82f6}
+.chk.fail{border-color:rgba(229,51,79,.45)}.chk.warn{border-color:rgba(242,162,12,.4)}
+.chk b{display:block;font:800 14px var(--head);margin-bottom:2px}.chk span{font-size:13px;color:var(--dim);line-height:1.45}
+.chkfix{margin-top:8px;padding:6px 11px!important;font-size:12px!important}
+.chkfix .ic{width:14px;height:14px}
 html.calm *,html.calm *::before,html.calm *::after{animation-play-state:paused!important;transition:none!important}
 html.calm .card{backdrop-filter:none}
 #extrasCard .url b{font-size:12.5px;word-break:break-all;font-family:var(--body)}
@@ -212,6 +237,7 @@ html[data-theme=light]{--orb1:color-mix(in srgb,var(--a1) 20%,transparent);--orb
     <div class="heroline"><div id="eqLine" class="eqline"></div><span class="powered">powered by <b>RhavaApps</b></span></div>
     <div class="herobar">
       <span class="tag">PC ENGINE</span>
+      <button class="chkbtn" id="chkBtn" title="Check my setup"><i data-ic="shield"></i>Check</button>
       <div id="conn" class="pill"><i></i><span>Connecting</span></div>
       <div class="seg" id="themeSeg" title="Appearance">
         <button data-t="auto" title="Auto"><i data-ic="contrast"></i></button><button data-t="light" title="Light"><i data-ic="sun"></i></button><button data-t="dark" title="Dark"><i data-ic="moon"></i></button>
@@ -354,6 +380,14 @@ html[data-theme=light]{--orb1:color-mix(in srgb,var(--a1) 20%,transparent);--orb
   <div class="foot">Powered by RhavaApps</div>
 </aside>
 <main class="board">
+  <div id="chkPanel" class="chkpanel" hidden>
+    <div class="chkcard">
+      <div class="chkhead" id="chkHead"></div>
+      <div class="chksay" id="chkSay" hidden><i data-ic="mic"></i> Say something now, e.g. "testing, testing"</div>
+      <div class="chklist" id="chkList"></div>
+      <div class="row" style="margin-top:14px"><button class="ghost" id="chkAgain" onclick="runCheck()"><i data-ic="refresh"></i>Check again</button><button class="start" id="chkClose" style="max-width:160px">Done</button></div>
+    </div>
+  </div>
   <div id="boardOff" class="boardoff">
     <div id="bigLogo" class="biglogo"></div>
     <div class="bo-ic"><i data-ic="phone"></i></div>
@@ -394,6 +428,7 @@ function connect() {
   es.addEventListener("state", e => { const d = JSON.parse(e.data); combos = d.combos || []; setSounds(d.sounds); setSettings(d.settings); });
   es.addEventListener("combos", e => { combos = JSON.parse(e.data).combos || []; });
   es.addEventListener("settings", e => setSettings(JSON.parse(e.data)));
+  es.addEventListener("runcheck", () => runCheck());
   es.addEventListener("clip-request", e => makeClip(JSON.parse(e.data)));
   es.addEventListener("sounds", e => setSounds(JSON.parse(e.data).sounds));
   es.addEventListener("play", e => play(JSON.parse(e.data).id));
@@ -803,6 +838,9 @@ const ICONS = {
   eyeOff:'<path d="M3 3l18 18M10.6 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   refresh:'<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  xcircle:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
   moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   contrast:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>',
@@ -1311,6 +1349,137 @@ const copyBtn = (btn, text) => { navigator.clipboard.writeText(text).then(() => 
 $("trigCopy").onclick = () => copyBtn($("trigCopy"), $("trigUrl").textContent);
 $("ovCopy").onclick = () => copyBtn($("ovCopy"), "http://localhost:8765/overlay");
 function applyAccent(a) { document.documentElement.dataset.accent = a || "purple"; }
+
+
+// ---------- Setup checker ----------
+// Runs real tests (including a loopback test through VB-Cable) and explains anything that's wrong.
+// Results also go to the phone (Settings → Run setup check).
+let checking = false;
+const CHK_ICON = {ok: "check", warn: "alert", fail: "xcircle", info: "info", run: "refresh"};
+function chkRender(items, done, note) {
+  const fails = items.filter(i => i.state === "fail").length, warns = items.filter(i => i.state === "warn").length;
+  $("chkHead").innerHTML = !done ? `<span class="chkspin"></span><b>Checking your setup…</b><small>${note || ""}</small>`
+    : fails ? `<span class="chkbig fail">${icon("xcircle")}</span><b>${fails} thing${fails > 1 ? "s" : ""} to fix</b><small>${warns ? warns + " more worth a look · " : ""}fixes are below</small>`
+    : warns ? `<span class="chkbig warn">${icon("alert")}</span><b>Nearly there</b><small>${warns} thing${warns > 1 ? "s" : ""} worth a look</small>`
+    : `<span class="chkbig ok">${icon("check")}</span><b>Everything looks good</b><small>Your sounds should reach Discord and games</small>`;
+  $("chkList").innerHTML = items.map((it, k) => `<div class="chk ${it.state}" style="--k:${k}"><span class="ci">${icon(CHK_ICON[it.state] || "info")}</span>
+    <div><b>${it.title}</b><span>${it.msg || ""}</span>${it.fix ? `<button class="ghost chkfix" data-k="${k}">${icon("wand")}${it.fix.label}</button>` : ""}</div></div>`).join("");
+  $("chkList").querySelectorAll(".chkfix").forEach(b => b.onclick = async () => { const it = items[+b.dataset.k]; b.disabled = true; try { await it.fix.run(); } catch (e) {} setTimeout(runCheck, 600); });
+}
+function chkPost(items, done) {
+  const plain = items.map(({id, title, state, msg, fix}) => ({id, title, state, msg: (msg || "").replace(/<[^>]+>/g, ""), fix: fix ? fix.label : ""}));
+  fetch("/api/check-result", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({items: plain, done})}).catch(() => {});
+}
+const pickSel = (selId, test) => { const sel = $(selId), o = [...sel.options].find(o => o.value && test(o.textContent)); if (o) { sel.value = o.value; sel.dispatchEvent(new Event("change")); return true; } return false; };
+async function toneThroughCable(cableOutId) {
+  // Plays a quiet 0.5s tone into the cable and listens on CABLE Output for it (others may hear a short blip).
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: {deviceId: {exact: cableOutId}, echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); }
+  catch (e) { return {ok: false, why: "couldn't open CABLE Output to listen (" + e.name + ")"}; }
+  const src = ctxOut.createMediaStreamSource(stream), an = ctxOut.createAnalyser(); an.fftSize = 4096; src.connect(an);
+  const bin = Math.round(1180 / (ctxOut.sampleRate / an.fftSize)), d = new Float32Array(an.frequencyBinCount);
+  const level = () => { an.getFloatFrequencyData(d); return Math.max(d[bin - 1], d[bin], d[bin + 1]); };
+  await new Promise(r => setTimeout(r, 350)); const before = level();
+  const o = ctxOut.createOscillator(), g = ctxOut.createGain(); o.frequency.value = 1180; g.gain.value = 0.06;
+  o.connect(g).connect(ctxOut.destination); o.start(); 
+  let best = -200; for (let k = 0; k < 8; k++) { await new Promise(r => setTimeout(r, 60)); best = Math.max(best, level()); }
+  o.stop(); stream.getTracks().forEach(t => t.stop()); src.disconnect();
+  return {ok: best > before + 18 && best > -75, before, best};
+}
+async function runCheck() {
+  if (checking) return; checking = true;
+  $("chkPanel").hidden = false; document.body.classList.add("checking");
+  const items = [], add = it => { items.push(it); chkRender(items, false); chkPost(items, false); };
+  let info = {}; try { info = await fetch("/api/info").then(r => r.json()); } catch (e) {}
+  let devs = []; try { devs = await navigator.mediaDevices.enumerateDevices(); } catch (e) {}
+  const outs = devs.filter(d => d.kind === "audiooutput"), ins = devs.filter(d => d.kind === "audioinput");
+  const label = (list, id) => (list.find(d => d.deviceId === id) || {}).label || "";
+  const cableIn = outs.find(d => /cable input/i.test(d.label)), cableOut = ins.find(d => /cable output/i.test(d.label) && d.deviceId !== "default" && d.deviceId !== "communications");
+  const isChrome = /Chrome\//.test(navigator.userAgent) && !/Edg\//.test(navigator.userAgent);
+
+  add(isChrome ? {id: "browser", title: "Browser", state: "ok", msg: "Google Chrome: everything is supported."}
+    : {id: "browser", title: "Browser", state: "warn", msg: "Sounds work here, but the swear bleeper, voice commands and triggers need Google Chrome."});
+  if (!running) {
+    add({id: "engine", title: "Engine", state: "fail", msg: "The engine isn't started, so nothing can play.", fix: {label: "Start engine", run: async () => { $("startBtn").click(); await new Promise(r => setTimeout(r, 2500)); }}});
+    chkRender(items, true); chkPost(items, true); checking = false; return;
+  }
+  add({id: "engine", title: "Engine", state: "ok", msg: "Running."});
+  if ((info.engines || 1) > 1) add({id: "tabs", title: "Engine open twice", state: "warn", msg: `The engine is open in ${info.engines} tabs or windows, so every sound plays ${info.engines} times. Close the extra ones.`});
+  if (!cableIn) {
+    add({id: "cable", title: "VB-Cable", state: "fail", msg: "VB-Cable isn't installed (or the PC hasn't restarted since). Without it, sounds can't reach Discord or games.", fix: {label: "Get VB-Cable", run: async () => window.open("https://vb-audio.com/Cable/", "_blank")}});
+  } else {
+    add({id: "cable", title: "VB-Cable", state: "ok", msg: "Installed."});
+    const outLabel = label(outs, S.out);
+    if (!/cable input/i.test(outLabel)) add({id: "out", title: "Send sounds to", state: "fail", msg: `Set to "${outLabel || "System default"}", so only you hear the sounds.`, fix: {label: "Use CABLE Input", run: async () => pickSel("outSel", t => /cable input/i.test(t))}});
+    else {
+      add({id: "out", title: "Send sounds to", state: "ok", msg: "CABLE Input."});
+      if (!S.sendVol) add({id: "vol", title: "Sound volume", state: "fail", msg: "The send volume is at 0%.", fix: {label: "Set to 100%", run: async () => { $("sendVol").value = 100; $("sendVol").dispatchEvent(new Event("input")); }}});
+      if (cableOut) {
+        chkRender(items, false, "Playing a short test beep through the cable…");
+        const r = await toneThroughCable(cableOut.deviceId);
+        add(r.ok ? {id: "loop", title: "Cable test", state: "ok", msg: "A test beep went into CABLE Input and came out of CABLE Output. The audio path works."}
+          : {id: "loop", title: "Cable test", state: "fail", msg: r.why ? "Test couldn't run: " + r.why + "." : "The test beep didn't come out of CABLE Output. Check CABLE Input and CABLE Output aren't disabled or muted in Windows Sound settings, and restart the PC if you just installed VB-Cable."});
+      }
+    }
+  }
+  // microphone
+  const defIn = ins.find(d => d.deviceId === "default"), comIn = ins.find(d => d.deviceId === "communications");
+  const micLabel = S.mic ? label(ins, S.mic) : (defIn ? defIn.label : "System default mic");
+  if (!S.micOn) add({id: "mic", title: "Your voice", state: "warn", msg: "\"Mix my microphone in\" is off. If Discord or your game uses CABLE Output as the mic, people won't hear you talk.", fix: {label: "Turn it on", run: async () => { $("micOn").checked = true; $("micOn").dispatchEvent(new Event("change")); }}});
+  else if (/cable output/i.test(micLabel)) add({id: "mic", title: "Your voice", state: "fail", msg: `Your mic is "${micLabel}". That's the cable itself, which makes an echo loop. Pick your real headset mic.`, fix: {label: "Pick my headset mic", run: async () => pickSel("micSel", t => !/cable|default|stereo mix/i.test(t))}});
+  else {
+    chkRender(items, false, "Say something into your mic now…");
+    $("chkSay").hidden = false;
+    let peak = 0; const t0 = performance.now(), buf = new Float32Array(2048);
+    while (performance.now() - t0 < 3200) { if (analyser) { analyser.getFloatTimeDomainData(buf); let s2 = 0; for (const x of buf) s2 += x * x; peak = Math.max(peak, Math.sqrt(s2 / buf.length)); } await new Promise(r => setTimeout(r, 80)); }
+    $("chkSay").hidden = true;
+    add(peak > 0.012 ? {id: "mic", title: "Your voice", state: "ok", msg: `Heard you on "${micLabel}".`}
+      : {id: "mic", title: "Your voice", state: "warn", msg: `Didn't hear anything on "${micLabel}". Check it's the right mic, it isn't muted, and that you spoke during the test.`});
+  }
+  // monitor
+  if (S.monOn) {
+    const monLabel = label(outs, S.mon);
+    if (/cable input/i.test(monLabel)) add({id: "mon", title: "Hearing the sounds yourself", state: "fail", msg: "\"Let me hear the sounds\" is set to the cable, so sounds go out twice.", fix: {label: "Use my headset", run: async () => pickSel("monSel", t => !/cable/i.test(t))}});
+    else add({id: "mon", title: "Hearing the sounds yourself", state: "ok", msg: `You hear them on "${monLabel || "System default"}".`});
+  } else add({id: "mon", title: "Hearing the sounds yourself", state: "info", msg: "Off, so you won't hear the sounds you play (others still will)."});
+  // games that use the Windows default mic
+  if (cableIn) {
+    const d = defIn && /cable output/i.test(defIn.label), c = comIn && /cable output/i.test(comIn.label);
+    add(d && c ? {id: "games", title: "Games (Windows default mic)", state: "ok", msg: "CABLE Output is your Windows default and communications mic, so games like R6 hear your sounds."}
+      : {id: "games", title: "Games (Windows default mic)", state: "info", msg: "Games that use the Windows default mic won't hear your sounds yet. In Control Panel → Sound → Recording, right-click CABLE Output → Set as Default Device and Set as Default Communication Device."});
+  }
+  // clip that
+  if (S.capOn) {
+    const capLabel = label(ins, S.cap) || (defIn ? defIn.label : "");
+    add(/cable output|microphone|mic\b|headset mic/i.test(capLabel) && !/stereo mix|sonar|stream|loopback/i.test(capLabel)
+      ? {id: "clip", title: "Clip that", state: "warn", msg: `Recording from "${capLabel}", which looks like a mic, so clips will mostly be your own voice. Pick Stereo Mix, Sonar Stream or CABLE-A Output.`}
+      : {id: "clip", title: "Clip that", state: "ok", msg: `Recording from "${capLabel || "System default"}".`});
+  }
+  // speech features
+  if (swearFilter || voiceCommands || (voiceTriggers && triggers.length)) {
+    add(!SR ? {id: "speech", title: "Bleeper / voice commands", state: "fail", msg: "This browser can't do speech recognition. Open the engine in Google Chrome."}
+      : recErr ? {id: "speech", title: "Bleeper / voice commands", state: "fail", msg: recErr}
+      : {id: "speech", title: "Bleeper / voice commands", state: recOn ? "ok" : "warn", msg: recOn ? "Listening." : "Starting… if this stays, check Chrome is allowed to use the mic and you're online."});
+  }
+  // phone, network, hotkeys, updates
+  const boards = Math.max(0, (info.boards || 0) - (!$("board").hidden ? 1 : 0));
+  add(/^127\./.test(info.ip || "") ? {id: "net", title: "Network", state: "fail", msg: "This PC isn't on a network, so your phone can't connect. Connect to Wi-Fi or Ethernet and restart WindUP-Board."}
+    : boards ? {id: "phone", title: "Phone", state: "ok", msg: `${boards} phone${boards > 1 ? "s" : ""} connected.`}
+    : {id: "phone", title: "Phone", state: "info", msg: `No phone connected right now. Open ${info.url || "the address in the black window"} on your phone (same Wi-Fi).`});
+  if (info.hotkeys && info.hotkeys.windows) {
+    const hf = info.hotkeys.failed || [];
+    add(hf.length ? {id: "keys", title: "Hotkeys", state: "warn", msg: `${hf.join(", ")} ${hf.length > 1 ? "are" : "is"} already used by another app. Pick different keys.`}
+      : {id: "keys", title: "Hotkeys", state: info.hotkeys.set ? "ok" : "info", msg: info.hotkeys.set ? `${info.hotkeys.set} hotkey${info.hotkeys.set > 1 ? "s" : ""} ready.` : "None set. Hold a sound on your phone → Effects & hotkey."});
+  }
+  const up = (info.update || {}).state;
+  add(up === "current" || up === "updated" ? {id: "upd", title: "Updates", state: "ok", msg: `Version ${info.version}, up to date.`}
+    : up === "offline" || up === "failed" ? {id: "upd", title: "Updates", state: "warn", msg: `Version ${info.version}. Couldn't check for updates last time it started (no internet?).`}
+    : {id: "upd", title: "Updates", state: "info", msg: `Version ${info.version}. Auto-update isn't set up.`});
+  add({id: "discord", title: "Discord (check yourself)", state: "info", msg: "Voice & Video: Input = CABLE Output, Output = your headset, Noise Suppression = None, automatic sensitivity off and the slider low. On push to talk, hold the key while sounds play."});
+  chkRender(items, true); chkPost(items, true); checking = false;
+}
+$("chkBtn").onclick = runCheck;
+$("chkClose").onclick = () => { $("chkPanel").hidden = true; document.body.classList.remove("checking"); };
 
 // ---------- Restart server ----------
 let restartArm = 0;

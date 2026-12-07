@@ -540,6 +540,28 @@ html[data-theme=light]{--orb1:color-mix(in srgb,var(--a1) 22%,transparent);--orb
 .nw span{font-size:13px;color:var(--dim);line-height:1.4}
 html.guest #bleepBtn,html.guest #editBtn,html.guest #setBtn,html.guest #micBtn,html.guest #clipBtn,html.guest #fxBtn,html.guest #addBtn{display:none!important}
 html.guest .heroline::after{content:"GUEST";margin-left:8px;font:800 10px var(--head);letter-spacing:.12em;padding:3px 7px;border-radius:6px;background:linear-gradient(135deg,#22d3ee,var(--a1));color:#fff}
+
+.chkrun{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;margin:2px 0 14px;border-radius:18px;border:1px solid color-mix(in srgb,#22e3a0 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#22e3a0 14%,transparent),transparent);color:inherit}
+.chkrun .cr-i{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#13b67c,#22e3a0);color:#fff}
+.chkrun .cr-i .ic{width:22px;height:22px}
+.chkrun b{display:block;font:800 15px var(--head)}.chkrun small{display:block;font-size:12.5px;color:var(--dim);margin-top:2px;line-height:1.35}
+.chkrun:active{transform:scale(.98)}
+.chkhead{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;margin-bottom:12px}
+.chkhead b{font:800 20px var(--head)}.chkhead small{grid-column:2;color:var(--dim);font-size:13px}
+.chkhead>span{grid-row:span 2}
+.chkspin{width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--a2);animation:spinr .8s linear infinite}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.chkbig{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;animation:tilepop .45s cubic-bezier(.34,1.56,.64,1)}
+.chkbig .ic{width:24px;height:24px;color:#fff!important}
+.chkbig.ok{background:linear-gradient(135deg,#13b67c,#22e3a0)}.chkbig.warn{background:linear-gradient(135deg,#f59e0b,#ffc24b)}.chkbig.fail{background:linear-gradient(135deg,#e11d48,#ff5c7a)}
+.chklist{display:flex;flex-direction:column;gap:7px;max-height:56vh;overflow:auto}
+.chk{display:flex;gap:11px;align-items:flex-start;padding:11px;border-radius:15px;border:1px solid var(--line);background:var(--glass,rgba(255,255,255,.04));animation:padin .4s ease backwards;animation-delay:calc(var(--k) * 30ms)}
+.chk .ci{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;color:#fff}
+.chk .ci .ic{width:16px;height:16px;color:#fff!important}
+.chk.ok .ci{background:#16b97d}.chk.warn .ci{background:#f2a20c}.chk.fail .ci{background:#e5334f}.chk.info .ci{background:#3b82f6}
+.chk.fail{border-color:rgba(229,51,79,.45)}.chk.warn{border-color:rgba(242,162,12,.4)}
+.chk b{display:block;font:800 14px var(--head);margin-bottom:2px}.chk span{font-size:13px;color:var(--dim);line-height:1.45}
+.pfix{display:inline-block;margin-top:6px;font-style:normal;font:700 11.5px var(--head);padding:4px 8px;border-radius:8px;background:var(--line)}
 </style>
 </head>
 <body>
@@ -611,6 +633,15 @@ html.guest .heroline::after{content:"GUEST";margin-left:8px;font:800 10px var(--
   <div class="btns"><button class="btn danger" id="cDel" hidden>Delete</button><button class="btn" id="cTest"><i class="ix" data-ic="play"></i> Test</button><button class="btn primary" id="cSave">Save combo</button></div>
 </div></dialog>
 
+<!-- setup check sheet -->
+<dialog id="chkSheet"><div class="sheet">
+  <div class="grab"></div>
+  <div class="chkhead" id="pChkHead"></div>
+  <div class="chklist" id="pChkList"></div>
+  <div class="small" style="margin-top:10px">Fix buttons work on the PC engine page, where the full results are shown too.</div>
+  <div class="btns"><button class="btn" id="pChkAgain">Check again</button><button class="btn primary" data-close>Done</button></div>
+</div></dialog>
+
 <!-- what's new sheet -->
 <dialog id="newSheet"><div class="sheet">
   <div class="grab"></div>
@@ -657,6 +688,7 @@ html.guest .heroline::after{content:"GUEST";margin-left:8px;font:800 10px var(--
 <dialog id="setSheet"><div class="sheet">
   <div class="grab"></div>
   <h2>Settings</h2>
+  <button class="chkrun" id="chkRun"><span class="cr-i"><i class="ix" data-ic="shield"></i></span><span><b>Run setup check</b><small>Tests the cable, your mic, Discord routing and more, then tells you what to fix</small></span></button>
   <div class="field"><label>Clip length</label>
     <div class="bigval"><span id="clipVal">10</span> <small>seconds</small></div>
     <div class="lenrow" id="lenRow"></div>
@@ -834,6 +866,9 @@ const ICONS = {
   contrast:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>',
   bleep:'<rect x="3" y="7" width="18" height="10" rx="3"/><path d="M7 12h1M10.5 10.5v3M14 9.5v5M17 12h.01"/>',
   refresh:'<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  xcircle:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
   check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', checkCircle:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
   alert:'<path d="M12 3.5l9.2 16.5H2.8z"/><path d="M12 10v4M12 17h.01"/>', wrong:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
   keyboard:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/>',
@@ -941,6 +976,7 @@ function connect() {
   es.onerror = () => { connected = false; renderStatus(); };
   es.addEventListener("state", e => { const d = JSON.parse(e.data); sounds = d.sounds; combos = d.combos || []; stats = d.stats || {}; status = d.status; engines = d.engines; setSettings(d.settings); renderAll(); });
   es.addEventListener("combos", e => { combos = JSON.parse(e.data).combos || []; renderAll(); });
+  es.addEventListener("checkresult", e => { if ($("chkSheet").open) pChkRender(JSON.parse(e.data)); });
   es.addEventListener("settings", e => setSettings(JSON.parse(e.data)));
   es.addEventListener("clip-ready", e => onClipReady(JSON.parse(e.data)));
   es.addEventListener("clip-error", e => { const d = JSON.parse(e.data); if (d.req === clipReq) { clipDone(); toast(d.error, 4500); } });
@@ -1689,6 +1725,23 @@ async function whatsNew() {
 }
 setTimeout(whatsNew, 1400);
 try { applyAccent(localStorage.getItem("sb-accent")); } catch (e) {}
+// ---------- Setup check (runs on the PC, results stream here) ----------
+const P_ICON = {ok: "check", warn: "alert", fail: "xcircle", info: "info"};
+function pChkRender(r) {
+  const items = r.items || [], done = r.done;
+  const f = items.filter(i => i.state === "fail").length, w = items.filter(i => i.state === "warn").length;
+  $("pChkHead").innerHTML = !done ? `<span class="chkspin"></span><b>Checking…</b><small>${items.some(i => i.id === "loop") || items.length < 6 ? "Testing the cable and your mic. Say something if asked on the PC." : "Nearly done"}</small>`
+    : f ? `<span class="chkbig fail">${icon("xcircle")}</span><b>${f} thing${f > 1 ? "s" : ""} to fix</b><small>${w ? w + " more worth a look" : "See below"}</small>`
+    : w ? `<span class="chkbig warn">${icon("alert")}</span><b>Nearly there</b><small>${w} worth a look</small>`
+    : `<span class="chkbig ok">${icon("check")}</span><b>All good</b><small>Your sounds should reach Discord and games</small>`;
+  $("pChkList").innerHTML = items.map((it, k) => `<div class="chk ${esc(it.state)}" style="--k:${k}"><span class="ci">${icon(P_ICON[it.state] || "info")}</span><div><b>${esc(it.title)}</b><span>${esc(it.msg)}</span>${it.fix ? `<em class="pfix">Fix on PC: ${esc(it.fix)}</em>` : ""}</div></div>`).join("");
+}
+async function pRunCheck() {
+  pChkRender({items: [], done: false}); $("chkSheet").showModal();
+  try { await api("/api/check-request", {}); } catch (e) { $("pChkHead").innerHTML = `<span class="chkbig fail">${icon("xcircle")}</span><b>Can't run the check</b><small>${esc(e.message)}</small>`; }
+}
+$("chkRun").onclick = () => { $("setSheet").close(); pRunCheck(); };
+$("pChkAgain").onclick = pRunCheck;
 $("fxBtn").onclick = () => { renderFx(); vtRender(curSettings); $("fxSheet").showModal(); };
 $("fxTiles").onclick = e => { const b = e.target.closest(".fxt"); if (!b) return; buzz(10); fxState.voiceFx = b.dataset.fx; renderFx(); saveWords({voiceFx: b.dataset.fx}); };
 let fxTimer;

@@ -291,6 +291,14 @@ def find(sid):
     return next((s for s in sounds if s["id"] == sid), None)
 
 
+HOTKEY_FAILED = []
+last_check = {}
+
+
+def boards_count():
+    return sum(1 for r in list(listeners.values()) if r == "board")
+
+
 def engines_count():
     return sum(1 for r in listeners.values() if r == "engine")
 
@@ -645,7 +653,10 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/state":
             return self.send_json(snapshot())
         if p == "/api/info":
-            return self.send_json({"url": f"http://{lan_ip()}:{PORT}/", "version": app_version(), "update": update_status()})
+            return self.send_json({"url": f"http://{lan_ip()}:{PORT}/", "version": app_version(), "update": update_status(),
+                                   "engines": engines_count(), "boards": boards_count(), "ip": lan_ip(),
+                                   "hotkeys": {"set": len(hotkey_map()), "failed": list(HOTKEY_FAILED), "windows": sys.platform == "win32"},
+                                   "lastCheck": last_check})
         if p == "/api/events":
             return self.sse(parse_qs(u.query).get("role", ["board"])[0])
         if p.startswith("/sounds/"):
@@ -939,6 +950,23 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json({"ok": True})
                 restart_server()
                 return
+            if p == "/api/check-request":
+                if not engines_count():
+                    return self.send_json({"error": "Open the PC engine (localhost:8765/engine in Chrome) and press Start first"}, 409)
+                broadcast("runcheck", {"from": "phone"})
+                log("Running the setup check...", "info")
+                return self.send_json({"ok": True})
+            if p == "/api/check-result":
+                last_check.clear()
+                last_check.update({"at": int(time.time()), "items": data.get("items", [])[:40], "done": bool(data.get("done"))})
+                broadcast("checkresult", last_check)
+                if data.get("done"):
+                    items = last_check["items"]
+                    bad = sum(1 for i in items if i.get("state") == "fail")
+                    warn = sum(1 for i in items if i.get("state") == "warn")
+                    good = sum(1 for i in items if i.get("state") == "ok")
+                    log(f"Setup check: {good} ok, {warn} to look at, {bad} to fix", "ok" if not bad else "warn")
+                return self.send_json({"ok": True})
             if p == "/api/voicecmd":
                 said = re.sub(r"[^\w '*-]", "", str(data.get("said", "")))[:80]
                 did = re.sub(r"[^\w '*:().-]", "", str(data.get("did", "")))[:80]
@@ -1189,12 +1217,14 @@ def hotkey_thread():
         for hid in list(registered):
             user32.UnregisterHotKey(None, hid)
         registered.clear()
+        HOTKEY_FAILED.clear()
         for n, (combo, sid) in enumerate(hotkey_map().items(), start=1):
             parts = combo.upper().split("+")
             mods = sum(MODS.get(p, 0) for p in parts[:-1]) | 0x4000  # MOD_NOREPEAT
             if user32.RegisterHotKey(None, n, mods, VK.get(parts[-1], 0)):
                 registered[n] = sid
             else:
+                HOTKEY_FAILED.append(combo)
                 log(f"Hotkey {combo} is already used by another app - pick a different one", "warn")
         if registered:
             log(f"{len(registered)} hotkey(s) ready", "ok")
